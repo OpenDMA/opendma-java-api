@@ -394,6 +394,7 @@ public class OdmaStaticClassHierarchy {
         registerPropertyInfo(OdmaCommonNames.CLASS_CHOICEVALUE, OdmaCommonNames.PROPERTY_DATETIMEVALUE, new OdmaStaticSystemPropertyInfoChoiceValueDateTimeValue());
         registerPropertyInfo(OdmaCommonNames.CLASS_CHOICEVALUE, OdmaCommonNames.PROPERTY_BINARYVALUE, new OdmaStaticSystemPropertyInfoChoiceValueBinaryValue());
         registerPropertyInfo(OdmaCommonNames.CLASS_CHOICEVALUE, OdmaCommonNames.PROPERTY_REFERENCEVALUE, new OdmaStaticSystemPropertyInfoChoiceValueReferenceValue());
+        registerPropertyInfo(OdmaCommonNames.CLASS_REPOSITORY, OdmaCommonNames.PROPERTY_REPOSITORYID, new OdmaStaticSystemPropertyInfoRepositoryRepositoryId());
         registerPropertyInfo(OdmaCommonNames.CLASS_REPOSITORY, OdmaCommonNames.PROPERTY_NAME, new OdmaStaticSystemPropertyInfoRepositoryName());
         registerPropertyInfo(OdmaCommonNames.CLASS_REPOSITORY, OdmaCommonNames.PROPERTY_DISPLAYNAME, new OdmaStaticSystemPropertyInfoRepositoryDisplayName());
         registerPropertyInfo(OdmaCommonNames.CLASS_REPOSITORY, OdmaCommonNames.PROPERTY_ROOTCLASS, new OdmaStaticSystemPropertyInfoRepositoryRootClass());
@@ -500,6 +501,7 @@ public class OdmaStaticClassHierarchy {
 
         declaredAspects = new ArrayList<OdmaClass>();
         declaredProperties = new ArrayList<OdmaPropertyInfo>();
+        declaredProperties.add(getPropertyInfo(OdmaCommonNames.CLASS_REPOSITORY, OdmaCommonNames.PROPERTY_REPOSITORYID));
         declaredProperties.add(getPropertyInfo(OdmaCommonNames.CLASS_REPOSITORY, OdmaCommonNames.PROPERTY_NAME));
         declaredProperties.add(getPropertyInfo(OdmaCommonNames.CLASS_REPOSITORY, OdmaCommonNames.PROPERTY_DISPLAYNAME));
         declaredProperties.add(getPropertyInfo(OdmaCommonNames.CLASS_REPOSITORY, OdmaCommonNames.PROPERTY_ROOTCLASS));

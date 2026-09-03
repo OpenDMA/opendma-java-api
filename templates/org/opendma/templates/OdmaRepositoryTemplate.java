@@ -22,6 +22,28 @@ public class OdmaRepositoryTemplate extends OdmaObjectTemplate implements OdmaRe
     // The following template code is available as OdmaRepositoryTemplate
 
     /**
+     * Returns unique repository identifier.<br>
+     * Shortcut for <code>getProperty(OdmaTypes.PROPERTY_REPOSITORYID).getString()</code>.
+     * 
+     * <p>Property opendma:<b>RepositoryId</b>: String<br/>
+     * [SingleValue] [ReadOnly] [Required]<br/>
+     * This identifier must be immutable during the lifetime of this repository. You can use it to refer to this repository and retrieve it again at a later time.</p>
+     * 
+     * @return unique repository identifier
+     */
+    public String getRepositoryId() {
+        try {
+            return getProperty(OdmaCommonNames.PROPERTY_REPOSITORYID).getString();
+        }
+        catch(OdmaInvalidDataTypeException oidte) {
+            throw new OdmaRuntimeException("Invalid data type of system property",oidte);
+        }
+        catch(OdmaPropertyNotFoundException oonfe) {
+            throw new OdmaRuntimeException("Predefined system property missing",oonfe);
+        }
+    }
+
+    /**
      * Returns the internal technical name of this repository.<br>
      * Shortcut for <code>getProperty(OdmaTypes.PROPERTY_NAME).getString()</code>.
      * 

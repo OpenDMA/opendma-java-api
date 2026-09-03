@@ -5028,6 +5028,118 @@ public class OdmaTechnologyCompatibilityKit {
         OdmaClass clazz = obj.getOdmaClass();
         Iterable<OdmaPropertyInfo> declaredProperties = clazz != null ? clazz.getDeclaredProperties() : null;
         Iterable<OdmaPropertyInfo> allProperties = clazz != null ? clazz.getProperties() : null;
+        // opendma:RepositoryId
+        OdmaQName qnameRepositoryId = new OdmaQName("opendma","RepositoryId");
+        try {
+            OdmaProperty propRepositoryId = obj.getProperty(qnameRepositoryId);
+            if(propRepositoryId.getName() == null) {
+                result.add("Property opendma:RepositoryId qname is null");
+            }
+            if(!"opendma".equals(propRepositoryId.getName().getNamespace())) {
+                result.add("Property opendma:RepositoryId qname namespace is not 'opendma', found instead'"+propRepositoryId.getName().getNamespace()+"'");
+            }
+            if(!"RepositoryId".equals(propRepositoryId.getName().getName())) {
+                result.add("Property opendma:RepositoryId qname name is not 'RepositoryId', found instead'"+propRepositoryId.getName().getName()+"'");
+            }
+            if(propRepositoryId.getType() != OdmaType.STRING) {
+                result.add("Property opendma:RepositoryId type is not 'STRING'");
+            }
+            if(propRepositoryId.isMultiValue() != false) {
+                result.add("Property opendma:RepositoryId MultiValue is not 'false'");
+            }
+            if(!propRepositoryId.isReadOnly()) {
+                result.add("Property opendma:RepositoryId ReadOnly must be 'true'");
+            }
+            if(propRepositoryId.getValue() == null) {
+                result.add("Property opendma:RepositoryId is required but value is null");
+            }
+        } catch(OdmaPropertyNotFoundException pnfe) {
+            result.add("Missing property opendma:RepositoryId");
+        }
+        if(clazz != null && (new OdmaQName("opendma","Repository")).equals(clazz.getQName())) {
+            OdmaPropertyInfo piDeclaredRepositoryId = null;
+            if(declaredProperties != null) {
+                for(OdmaPropertyInfo pi : declaredProperties) {
+                    if(qnameRepositoryId.equals(pi.getQName())) {
+                        if(piDeclaredRepositoryId == null) {
+                            piDeclaredRepositoryId = pi;
+                        } else {
+                            result.add("Declared properties in class have multiple property info objects with qname opendma:RepositoryId");
+                        }
+                    }
+                }
+            }
+            if(piDeclaredRepositoryId == null) {
+                result.add("Declared properties in class have no property info object with qname opendma:RepositoryId");
+            }
+            if(piDeclaredRepositoryId != null) {
+                if(!"opendma".equals(piDeclaredRepositoryId.getNamespace())) {
+                    result.add("Property info for opendma:RepositoryId in declared properties qname namespace is not 'opendma'");
+                }
+                if(!"RepositoryId".equals(piDeclaredRepositoryId.getName())) {
+                    result.add("Property info for opendma:RepositoryId in declared properties qname name is not 'RepositoryId'");
+                }
+                if(piDeclaredRepositoryId.getDataType() != 1) {
+                    result.add("Property info for opendma:RepositoryId in declared properties data type is not '1'");
+                }
+                if(piDeclaredRepositoryId.isMultiValue() != false) {
+                    result.add("Property info for opendma:RepositoryId in declared properties MultiValue is not 'false'");
+                }
+                if(piDeclaredRepositoryId.isReadOnly() != true) {
+                    result.add("Property info for opendma:RepositoryId in declared properties ReadOnly is not 'true'");
+                }
+                if(piDeclaredRepositoryId.isHidden() != false) {
+                    result.add("Property info for opendma:RepositoryId in declared properties Hidden is not 'false'");
+                }
+                if(piDeclaredRepositoryId.isRequired() != true) {
+                result.add("Property info for opendma:RepositoryId in declared properties Required is not 'true'");
+                }
+                if(piDeclaredRepositoryId.isSystem() != true) {
+                    result.add("Property info for opendma:RepositoryId in declared properties System is not 'true'");
+                }
+            }
+        }
+        OdmaPropertyInfo piAllRepositoryId = null;
+        if(allProperties != null) {
+            for(OdmaPropertyInfo pi : allProperties) {
+                if(qnameRepositoryId.equals(pi.getQName())) {
+                    if(piAllRepositoryId == null) {
+                        piAllRepositoryId = pi;
+                    } else {
+                        result.add("All properties in class have multiple property info objects with qname opendma:RepositoryId");
+                    }
+                }
+            }
+        }
+        if(piAllRepositoryId == null) {
+            result.add("All properties in class have no property info object with qname opendma:RepositoryId");
+        }
+        if(piAllRepositoryId != null) {
+            if(!"opendma".equals(piAllRepositoryId.getNamespace())) {
+                result.add("Property info for opendma:RepositoryId in all properties qname namespace is not 'opendma'");
+            }
+            if(!"RepositoryId".equals(piAllRepositoryId.getName())) {
+                result.add("Property info for opendma:RepositoryId in all properties qname name is not 'RepositoryId'");
+            }
+            if(piAllRepositoryId.getDataType() != 1) {
+                result.add("Property info for opendma:RepositoryId in all properties data type is not '1'");
+            }
+            if(piAllRepositoryId.isMultiValue() != false) {
+                result.add("Property info for opendma:RepositoryId in all properties MultiValue is not 'false'");
+            }
+            if(piAllRepositoryId.isReadOnly() != true) {
+                result.add("Property info for opendma:RepositoryId in all properties ReadOnly is not 'true'");
+            }
+            if(piAllRepositoryId.isHidden() != false) {
+                result.add("Property info for opendma:RepositoryId in all properties Hidden is not 'false'");
+            }
+            if(piAllRepositoryId.isRequired() != true) {
+                result.add("Property info for opendma:RepositoryId in all properties Required is not 'true'");
+            }
+            if(piAllRepositoryId.isSystem() != true) {
+                result.add("Property info for opendma:RepositoryId in all properties System is not 'true'");
+            }
+        }
         // opendma:Name
         OdmaQName qnameName = new OdmaQName("opendma","Name");
         try {

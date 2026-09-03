@@ -11,6 +11,18 @@ import org.opendma.exceptions.OdmaAccessDeniedException;
 public interface OdmaRepository extends OdmaObject {
 
     /**
+     * Returns unique repository identifier.<br/>
+     * Shortcut for <code>getProperty(OdmaTypes.PROPERTY_REPOSITORYID).getString()</code>.
+     * 
+     * <p>Property opendma:<b>RepositoryId</b>: String<br/>
+     * [SingleValue] [ReadOnly] [Required]<br/>
+     * This identifier must be immutable during the lifetime of this repository. You can use it to refer to this repository and retrieve it again at a later time.</p>
+     * 
+     * @return unique repository identifier
+     */
+    String getRepositoryId();
+
+    /**
      * Returns the internal technical name of this repository.<br/>
      * Shortcut for <code>getProperty(OdmaTypes.PROPERTY_NAME).getString()</code>.
      * 

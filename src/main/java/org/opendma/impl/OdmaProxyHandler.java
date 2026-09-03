@@ -78,6 +78,7 @@ public class OdmaProxyHandler implements InvocationHandler {
         PROPERTY_MAP.put("setBinaryValue", new PropertyMapping(OdmaCommonNames.PROPERTY_BINARYVALUE, OdmaType.BINARY, false));
         PROPERTY_MAP.put("getReferenceValue", new PropertyMapping(OdmaCommonNames.PROPERTY_REFERENCEVALUE, OdmaType.REFERENCE, false));
         PROPERTY_MAP.put("setReferenceValue", new PropertyMapping(OdmaCommonNames.PROPERTY_REFERENCEVALUE, OdmaType.REFERENCE, false));
+        PROPERTY_MAP.put("getRepositoryId", new PropertyMapping(OdmaCommonNames.PROPERTY_REPOSITORYID, OdmaType.STRING, false));
         PROPERTY_MAP.put("getRootClass", new PropertyMapping(OdmaCommonNames.PROPERTY_ROOTCLASS, OdmaType.REFERENCE, false));
         PROPERTY_MAP.put("getRootAspects", new PropertyMapping(OdmaCommonNames.PROPERTY_ROOTASPECTS, OdmaType.REFERENCE, true));
         PROPERTY_MAP.put("getRootFolder", new PropertyMapping(OdmaCommonNames.PROPERTY_ROOTFOLDER, OdmaType.REFERENCE, false));

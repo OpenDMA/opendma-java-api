@@ -144,6 +144,9 @@ public class OdmaCommonNames {
     /** qualified name of the OpenDMA system class <code>Repository</code> */
     public static final OdmaQName CLASS_REPOSITORY = new OdmaQName("opendma", "Repository");
 
+    /** qualified name of the OpenDMA system property <code>RepositoryId</code> */
+    public static final OdmaQName PROPERTY_REPOSITORYID = new OdmaQName("opendma", "RepositoryId");
+
     // Property Name already defined previously
 
     // Property DisplayName already defined previously
