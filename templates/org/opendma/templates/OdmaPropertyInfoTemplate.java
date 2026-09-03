@@ -494,6 +494,27 @@ public class OdmaPropertyInfoTemplate extends OdmaObjectTemplate implements Odma
     }
 
     /**
+     * Returns Indicates if this property can be part of a filter expression.<br>
+     * Shortcut for <code>getProperty(OdmaTypes.PROPERTY_FILTERABLE).getBoolean()</code>.
+     * 
+     * <p>Property opendma:<b>Filterable</b>: Boolean<br/>
+     * [SingleValue] [ReadOnly] [Required]</p>
+     * 
+     * @return Indicates if this property can be part of a filter expression
+     */
+    public Boolean isFilterable() {
+        try {
+            return getProperty(OdmaCommonNames.PROPERTY_FILTERABLE).getBoolean();
+        }
+        catch(OdmaInvalidDataTypeException oidte) {
+            throw new OdmaRuntimeException("Invalid data type of system property",oidte);
+        }
+        catch(OdmaPropertyNotFoundException oonfe) {
+            throw new OdmaRuntimeException("Predefined system property missing",oonfe);
+        }
+    }
+
+    /**
      * Returns List of opendma:ChoiceValue instances each describing one valid value for this property.<br>
      * Shortcut for <code>getProperty(OdmaTypes.PROPERTY_CHOICES).getReferenceIterable()</code>.
      * 

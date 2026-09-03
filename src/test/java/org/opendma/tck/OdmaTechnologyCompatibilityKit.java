@@ -2491,6 +2491,118 @@ public class OdmaTechnologyCompatibilityKit {
                 result.add("Property info for opendma:Searchable in all properties System is not 'true'");
             }
         }
+        // opendma:FullTextSearchable
+        OdmaQName qnameFullTextSearchable = new OdmaQName("opendma","FullTextSearchable");
+        try {
+            OdmaProperty propFullTextSearchable = obj.getProperty(qnameFullTextSearchable);
+            if(propFullTextSearchable.getName() == null) {
+                result.add("Property opendma:FullTextSearchable qname is null");
+            }
+            if(!"opendma".equals(propFullTextSearchable.getName().getNamespace())) {
+                result.add("Property opendma:FullTextSearchable qname namespace is not 'opendma', found instead'"+propFullTextSearchable.getName().getNamespace()+"'");
+            }
+            if(!"FullTextSearchable".equals(propFullTextSearchable.getName().getName())) {
+                result.add("Property opendma:FullTextSearchable qname name is not 'FullTextSearchable', found instead'"+propFullTextSearchable.getName().getName()+"'");
+            }
+            if(propFullTextSearchable.getType() != OdmaType.BOOLEAN) {
+                result.add("Property opendma:FullTextSearchable type is not 'BOOLEAN'");
+            }
+            if(propFullTextSearchable.isMultiValue() != false) {
+                result.add("Property opendma:FullTextSearchable MultiValue is not 'false'");
+            }
+            if(!propFullTextSearchable.isReadOnly()) {
+                result.add("Property opendma:FullTextSearchable ReadOnly must be 'true'");
+            }
+            if(propFullTextSearchable.getValue() == null) {
+                result.add("Property opendma:FullTextSearchable is required but value is null");
+            }
+        } catch(OdmaPropertyNotFoundException pnfe) {
+            result.add("Missing property opendma:FullTextSearchable");
+        }
+        if(clazz != null && (new OdmaQName("opendma","Class")).equals(clazz.getQName())) {
+            OdmaPropertyInfo piDeclaredFullTextSearchable = null;
+            if(declaredProperties != null) {
+                for(OdmaPropertyInfo pi : declaredProperties) {
+                    if(qnameFullTextSearchable.equals(pi.getQName())) {
+                        if(piDeclaredFullTextSearchable == null) {
+                            piDeclaredFullTextSearchable = pi;
+                        } else {
+                            result.add("Declared properties in class have multiple property info objects with qname opendma:FullTextSearchable");
+                        }
+                    }
+                }
+            }
+            if(piDeclaredFullTextSearchable == null) {
+                result.add("Declared properties in class have no property info object with qname opendma:FullTextSearchable");
+            }
+            if(piDeclaredFullTextSearchable != null) {
+                if(!"opendma".equals(piDeclaredFullTextSearchable.getNamespace())) {
+                    result.add("Property info for opendma:FullTextSearchable in declared properties qname namespace is not 'opendma'");
+                }
+                if(!"FullTextSearchable".equals(piDeclaredFullTextSearchable.getName())) {
+                    result.add("Property info for opendma:FullTextSearchable in declared properties qname name is not 'FullTextSearchable'");
+                }
+                if(piDeclaredFullTextSearchable.getDataType() != 7) {
+                    result.add("Property info for opendma:FullTextSearchable in declared properties data type is not '7'");
+                }
+                if(piDeclaredFullTextSearchable.isMultiValue() != false) {
+                    result.add("Property info for opendma:FullTextSearchable in declared properties MultiValue is not 'false'");
+                }
+                if(piDeclaredFullTextSearchable.isReadOnly() != true) {
+                    result.add("Property info for opendma:FullTextSearchable in declared properties ReadOnly is not 'true'");
+                }
+                if(piDeclaredFullTextSearchable.isHidden() != false) {
+                    result.add("Property info for opendma:FullTextSearchable in declared properties Hidden is not 'false'");
+                }
+                if(piDeclaredFullTextSearchable.isRequired() != true) {
+                result.add("Property info for opendma:FullTextSearchable in declared properties Required is not 'true'");
+                }
+                if(piDeclaredFullTextSearchable.isSystem() != true) {
+                    result.add("Property info for opendma:FullTextSearchable in declared properties System is not 'true'");
+                }
+            }
+        }
+        OdmaPropertyInfo piAllFullTextSearchable = null;
+        if(allProperties != null) {
+            for(OdmaPropertyInfo pi : allProperties) {
+                if(qnameFullTextSearchable.equals(pi.getQName())) {
+                    if(piAllFullTextSearchable == null) {
+                        piAllFullTextSearchable = pi;
+                    } else {
+                        result.add("All properties in class have multiple property info objects with qname opendma:FullTextSearchable");
+                    }
+                }
+            }
+        }
+        if(piAllFullTextSearchable == null) {
+            result.add("All properties in class have no property info object with qname opendma:FullTextSearchable");
+        }
+        if(piAllFullTextSearchable != null) {
+            if(!"opendma".equals(piAllFullTextSearchable.getNamespace())) {
+                result.add("Property info for opendma:FullTextSearchable in all properties qname namespace is not 'opendma'");
+            }
+            if(!"FullTextSearchable".equals(piAllFullTextSearchable.getName())) {
+                result.add("Property info for opendma:FullTextSearchable in all properties qname name is not 'FullTextSearchable'");
+            }
+            if(piAllFullTextSearchable.getDataType() != 7) {
+                result.add("Property info for opendma:FullTextSearchable in all properties data type is not '7'");
+            }
+            if(piAllFullTextSearchable.isMultiValue() != false) {
+                result.add("Property info for opendma:FullTextSearchable in all properties MultiValue is not 'false'");
+            }
+            if(piAllFullTextSearchable.isReadOnly() != true) {
+                result.add("Property info for opendma:FullTextSearchable in all properties ReadOnly is not 'true'");
+            }
+            if(piAllFullTextSearchable.isHidden() != false) {
+                result.add("Property info for opendma:FullTextSearchable in all properties Hidden is not 'false'");
+            }
+            if(piAllFullTextSearchable.isRequired() != true) {
+                result.add("Property info for opendma:FullTextSearchable in all properties Required is not 'true'");
+            }
+            if(piAllFullTextSearchable.isSystem() != true) {
+                result.add("Property info for opendma:FullTextSearchable in all properties System is not 'true'");
+            }
+        }
         // opendma:SubClasses
         OdmaQName qnameSubClasses = new OdmaQName("opendma","SubClasses");
         try {
@@ -3710,6 +3822,118 @@ public class OdmaTechnologyCompatibilityKit {
             }
             if(piAllSystem.isSystem() != true) {
                 result.add("Property info for opendma:System in all properties System is not 'true'");
+            }
+        }
+        // opendma:Filterable
+        OdmaQName qnameFilterable = new OdmaQName("opendma","Filterable");
+        try {
+            OdmaProperty propFilterable = obj.getProperty(qnameFilterable);
+            if(propFilterable.getName() == null) {
+                result.add("Property opendma:Filterable qname is null");
+            }
+            if(!"opendma".equals(propFilterable.getName().getNamespace())) {
+                result.add("Property opendma:Filterable qname namespace is not 'opendma', found instead'"+propFilterable.getName().getNamespace()+"'");
+            }
+            if(!"Filterable".equals(propFilterable.getName().getName())) {
+                result.add("Property opendma:Filterable qname name is not 'Filterable', found instead'"+propFilterable.getName().getName()+"'");
+            }
+            if(propFilterable.getType() != OdmaType.BOOLEAN) {
+                result.add("Property opendma:Filterable type is not 'BOOLEAN'");
+            }
+            if(propFilterable.isMultiValue() != false) {
+                result.add("Property opendma:Filterable MultiValue is not 'false'");
+            }
+            if(!propFilterable.isReadOnly()) {
+                result.add("Property opendma:Filterable ReadOnly must be 'true'");
+            }
+            if(propFilterable.getValue() == null) {
+                result.add("Property opendma:Filterable is required but value is null");
+            }
+        } catch(OdmaPropertyNotFoundException pnfe) {
+            result.add("Missing property opendma:Filterable");
+        }
+        if(clazz != null && (new OdmaQName("opendma","PropertyInfo")).equals(clazz.getQName())) {
+            OdmaPropertyInfo piDeclaredFilterable = null;
+            if(declaredProperties != null) {
+                for(OdmaPropertyInfo pi : declaredProperties) {
+                    if(qnameFilterable.equals(pi.getQName())) {
+                        if(piDeclaredFilterable == null) {
+                            piDeclaredFilterable = pi;
+                        } else {
+                            result.add("Declared properties in class have multiple property info objects with qname opendma:Filterable");
+                        }
+                    }
+                }
+            }
+            if(piDeclaredFilterable == null) {
+                result.add("Declared properties in class have no property info object with qname opendma:Filterable");
+            }
+            if(piDeclaredFilterable != null) {
+                if(!"opendma".equals(piDeclaredFilterable.getNamespace())) {
+                    result.add("Property info for opendma:Filterable in declared properties qname namespace is not 'opendma'");
+                }
+                if(!"Filterable".equals(piDeclaredFilterable.getName())) {
+                    result.add("Property info for opendma:Filterable in declared properties qname name is not 'Filterable'");
+                }
+                if(piDeclaredFilterable.getDataType() != 7) {
+                    result.add("Property info for opendma:Filterable in declared properties data type is not '7'");
+                }
+                if(piDeclaredFilterable.isMultiValue() != false) {
+                    result.add("Property info for opendma:Filterable in declared properties MultiValue is not 'false'");
+                }
+                if(piDeclaredFilterable.isReadOnly() != true) {
+                    result.add("Property info for opendma:Filterable in declared properties ReadOnly is not 'true'");
+                }
+                if(piDeclaredFilterable.isHidden() != false) {
+                    result.add("Property info for opendma:Filterable in declared properties Hidden is not 'false'");
+                }
+                if(piDeclaredFilterable.isRequired() != true) {
+                result.add("Property info for opendma:Filterable in declared properties Required is not 'true'");
+                }
+                if(piDeclaredFilterable.isSystem() != true) {
+                    result.add("Property info for opendma:Filterable in declared properties System is not 'true'");
+                }
+            }
+        }
+        OdmaPropertyInfo piAllFilterable = null;
+        if(allProperties != null) {
+            for(OdmaPropertyInfo pi : allProperties) {
+                if(qnameFilterable.equals(pi.getQName())) {
+                    if(piAllFilterable == null) {
+                        piAllFilterable = pi;
+                    } else {
+                        result.add("All properties in class have multiple property info objects with qname opendma:Filterable");
+                    }
+                }
+            }
+        }
+        if(piAllFilterable == null) {
+            result.add("All properties in class have no property info object with qname opendma:Filterable");
+        }
+        if(piAllFilterable != null) {
+            if(!"opendma".equals(piAllFilterable.getNamespace())) {
+                result.add("Property info for opendma:Filterable in all properties qname namespace is not 'opendma'");
+            }
+            if(!"Filterable".equals(piAllFilterable.getName())) {
+                result.add("Property info for opendma:Filterable in all properties qname name is not 'Filterable'");
+            }
+            if(piAllFilterable.getDataType() != 7) {
+                result.add("Property info for opendma:Filterable in all properties data type is not '7'");
+            }
+            if(piAllFilterable.isMultiValue() != false) {
+                result.add("Property info for opendma:Filterable in all properties MultiValue is not 'false'");
+            }
+            if(piAllFilterable.isReadOnly() != true) {
+                result.add("Property info for opendma:Filterable in all properties ReadOnly is not 'true'");
+            }
+            if(piAllFilterable.isHidden() != false) {
+                result.add("Property info for opendma:Filterable in all properties Hidden is not 'false'");
+            }
+            if(piAllFilterable.isRequired() != true) {
+                result.add("Property info for opendma:Filterable in all properties Required is not 'true'");
+            }
+            if(piAllFilterable.isSystem() != true) {
+                result.add("Property info for opendma:Filterable in all properties System is not 'true'");
             }
         }
         // opendma:Choices

@@ -66,6 +66,9 @@ public class OdmaCommonNames {
     /** qualified name of the OpenDMA system property <code>Searchable</code> */
     public static final OdmaQName PROPERTY_SEARCHABLE = new OdmaQName("opendma", "Searchable");
 
+    /** qualified name of the OpenDMA system property <code>FullTextSearchable</code> */
+    public static final OdmaQName PROPERTY_FULLTEXTSEARCHABLE = new OdmaQName("opendma", "FullTextSearchable");
+
     /** qualified name of the OpenDMA system property <code>SubClasses</code> */
     public static final OdmaQName PROPERTY_SUBCLASSES = new OdmaQName("opendma", "SubClasses");
 
@@ -98,6 +101,9 @@ public class OdmaCommonNames {
     // Property Hidden already defined previously
 
     // Property System already defined previously
+
+    /** qualified name of the OpenDMA system property <code>Filterable</code> */
+    public static final OdmaQName PROPERTY_FILTERABLE = new OdmaQName("opendma", "Filterable");
 
     /** qualified name of the OpenDMA system property <code>Choices</code> */
     public static final OdmaQName PROPERTY_CHOICES = new OdmaQName("opendma", "Choices");

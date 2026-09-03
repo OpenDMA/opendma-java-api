@@ -11,7 +11,7 @@ import org.opendma.impl.OdmaPropertyImpl;
 
 public class OdmaStaticSystemPropertyInfoVersionCollectionInProgress extends OdmaStaticSystemPropertyInfo {
 
-    public OdmaStaticSystemPropertyInfoVersionCollectionInProgress() throws OdmaInvalidDataTypeException, OdmaAccessDeniedException {
+    public OdmaStaticSystemPropertyInfoVersionCollectionInProgress(boolean filterable) throws OdmaInvalidDataTypeException, OdmaAccessDeniedException {
         properties.put(OdmaCommonNames.PROPERTY_NAME,OdmaPropertyImpl.fromValue(OdmaCommonNames.PROPERTY_NAME,OdmaCommonNames.PROPERTY_INPROGRESS.getName(),OdmaType.STRING,false,true));
         properties.put(OdmaCommonNames.PROPERTY_NAMESPACE,OdmaPropertyImpl.fromValue(OdmaCommonNames.PROPERTY_NAMESPACE,OdmaCommonNames.PROPERTY_INPROGRESS.getNamespace(),OdmaType.STRING,false,true));
         properties.put(OdmaCommonNames.PROPERTY_DISPLAYNAME,OdmaPropertyImpl.fromValue(OdmaCommonNames.PROPERTY_DISPLAYNAME,OdmaCommonNames.PROPERTY_INPROGRESS.getName(),OdmaType.STRING,false,true));
@@ -22,6 +22,7 @@ public class OdmaStaticSystemPropertyInfoVersionCollectionInProgress extends Odm
         properties.put(OdmaCommonNames.PROPERTY_READONLY,OdmaPropertyImpl.fromValue(OdmaCommonNames.PROPERTY_READONLY,Boolean.TRUE,OdmaType.BOOLEAN,false,true));
         properties.put(OdmaCommonNames.PROPERTY_HIDDEN,OdmaPropertyImpl.fromValue(OdmaCommonNames.PROPERTY_HIDDEN,Boolean.FALSE,OdmaType.BOOLEAN,false,true));
         properties.put(OdmaCommonNames.PROPERTY_SYSTEM,OdmaPropertyImpl.fromValue(OdmaCommonNames.PROPERTY_SYSTEM,Boolean.TRUE,OdmaType.BOOLEAN,false,true));
+        properties.put(OdmaCommonNames.PROPERTY_FILTERABLE,OdmaPropertyImpl.fromValue(OdmaCommonNames.PROPERTY_FILTERABLE,(filterable?Boolean.TRUE:Boolean.FALSE),OdmaType.BOOLEAN,false,true));
         properties.put(OdmaCommonNames.PROPERTY_CHOICES,OdmaPropertyImpl.fromValue(OdmaCommonNames.PROPERTY_CHOICES,Collections.unmodifiableList(new ArrayList<OdmaObject>(0)),OdmaType.REFERENCE,true,true));
     }
 

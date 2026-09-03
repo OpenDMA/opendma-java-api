@@ -279,6 +279,17 @@ public interface OdmaPropertyInfo extends OdmaObject {
     void setSystem(Boolean newValue) throws OdmaAccessDeniedException;
 
     /**
+     * Returns Indicates if this property can be part of a filter expression.<br/>
+     * Shortcut for <code>getProperty(OdmaTypes.PROPERTY_FILTERABLE).getBoolean()</code>.
+     * 
+     * <p>Property opendma:<b>Filterable</b>: Boolean<br/>
+     * [SingleValue] [ReadOnly] [Required]</p>
+     * 
+     * @return Indicates if this property can be part of a filter expression
+     */
+    Boolean isFilterable();
+
+    /**
      * Returns List of opendma:ChoiceValue instances each describing one valid value for this property.<br/>
      * Shortcut for <code>getProperty(OdmaTypes.PROPERTY_CHOICES).getReferenceIterable()</code>.
      * 

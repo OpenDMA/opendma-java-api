@@ -46,6 +46,7 @@ public class OdmaProxyHandler implements InvocationHandler {
         PROPERTY_MAP.put("setSystem", new PropertyMapping(OdmaCommonNames.PROPERTY_SYSTEM, OdmaType.BOOLEAN, false));
         PROPERTY_MAP.put("isRetrievable", new PropertyMapping(OdmaCommonNames.PROPERTY_RETRIEVABLE, OdmaType.BOOLEAN, false));
         PROPERTY_MAP.put("isSearchable", new PropertyMapping(OdmaCommonNames.PROPERTY_SEARCHABLE, OdmaType.BOOLEAN, false));
+        PROPERTY_MAP.put("isFullTextSearchable", new PropertyMapping(OdmaCommonNames.PROPERTY_FULLTEXTSEARCHABLE, OdmaType.BOOLEAN, false));
         PROPERTY_MAP.put("getSubClasses", new PropertyMapping(OdmaCommonNames.PROPERTY_SUBCLASSES, OdmaType.REFERENCE, true));
         PROPERTY_MAP.put("getDataType", new PropertyMapping(OdmaCommonNames.PROPERTY_DATATYPE, OdmaType.INTEGER, false));
         PROPERTY_MAP.put("setDataType", new PropertyMapping(OdmaCommonNames.PROPERTY_DATATYPE, OdmaType.INTEGER, false));
@@ -57,6 +58,7 @@ public class OdmaProxyHandler implements InvocationHandler {
         PROPERTY_MAP.put("setRequired", new PropertyMapping(OdmaCommonNames.PROPERTY_REQUIRED, OdmaType.BOOLEAN, false));
         PROPERTY_MAP.put("isReadOnly", new PropertyMapping(OdmaCommonNames.PROPERTY_READONLY, OdmaType.BOOLEAN, false));
         PROPERTY_MAP.put("setReadOnly", new PropertyMapping(OdmaCommonNames.PROPERTY_READONLY, OdmaType.BOOLEAN, false));
+        PROPERTY_MAP.put("isFilterable", new PropertyMapping(OdmaCommonNames.PROPERTY_FILTERABLE, OdmaType.BOOLEAN, false));
         PROPERTY_MAP.put("getChoices", new PropertyMapping(OdmaCommonNames.PROPERTY_CHOICES, OdmaType.REFERENCE, true));
         PROPERTY_MAP.put("getStringValue", new PropertyMapping(OdmaCommonNames.PROPERTY_STRINGVALUE, OdmaType.STRING, false));
         PROPERTY_MAP.put("setStringValue", new PropertyMapping(OdmaCommonNames.PROPERTY_STRINGVALUE, OdmaType.STRING, false));

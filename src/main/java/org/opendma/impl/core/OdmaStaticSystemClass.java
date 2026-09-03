@@ -457,6 +457,27 @@ public abstract class OdmaStaticSystemClass extends OdmaStaticSystemObject imple
     }
 
     /**
+     * Returns Indicates if instances of this class can be retrieved in a full-text search expression (FTSE).<br>
+     * Shortcut for <code>getProperty(OdmaTypes.PROPERTY_FULLTEXTSEARCHABLE).getBoolean()</code>.
+     * 
+     * <p>Property opendma:<b>FullTextSearchable</b>: Boolean<br/>
+     * [SingleValue] [ReadOnly] [Required]</p>
+     * 
+     * @return Indicates if instances of this class can be retrieved in a full-text search expression (FTSE)
+     */
+    public Boolean isFullTextSearchable() {
+        try {
+            return getProperty(OdmaCommonNames.PROPERTY_FULLTEXTSEARCHABLE).getBoolean();
+        }
+        catch(OdmaInvalidDataTypeException oidte) {
+            throw new OdmaRuntimeException("Invalid data type of system property",oidte);
+        }
+        catch(OdmaPropertyNotFoundException oonfe) {
+            throw new OdmaRuntimeException("Predefined system property missing",oonfe);
+        }
+    }
+
+    /**
      * Returns List of classes or aspects that extend this class.<br>
      * Shortcut for <code>getProperty(OdmaTypes.PROPERTY_SUBCLASSES).getReferenceIterable()</code>.
      * 

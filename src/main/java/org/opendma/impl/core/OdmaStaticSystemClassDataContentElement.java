@@ -11,7 +11,7 @@ import org.opendma.impl.OdmaPropertyImpl;
 public class OdmaStaticSystemClassDataContentElement extends OdmaStaticSystemClass
 {
 
-    public OdmaStaticSystemClassDataContentElement(OdmaStaticSystemClass superClass, Iterable<OdmaClass> subClasses, Iterable<OdmaClass> includedAspects, Iterable<OdmaPropertyInfo> declaredProperties, boolean retrievable, boolean searchable) throws OdmaInvalidDataTypeException, OdmaAccessDeniedException
+    public OdmaStaticSystemClassDataContentElement(OdmaStaticSystemClass superClass, Iterable<OdmaClass> subClasses, Iterable<OdmaClass> includedAspects, Iterable<OdmaPropertyInfo> declaredProperties, boolean retrievable, boolean searchable, boolean fullTextSearchable) throws OdmaInvalidDataTypeException, OdmaAccessDeniedException
     {
         super(subClasses);
         properties.put(OdmaCommonNames.PROPERTY_NAME,OdmaPropertyImpl.fromValue(OdmaCommonNames.PROPERTY_NAME,OdmaCommonNames.CLASS_DATACONTENTELEMENT.getName(),OdmaType.STRING,false,true));
@@ -25,6 +25,7 @@ public class OdmaStaticSystemClassDataContentElement extends OdmaStaticSystemCla
         properties.put(OdmaCommonNames.PROPERTY_SYSTEM,OdmaPropertyImpl.fromValue(OdmaCommonNames.PROPERTY_SYSTEM,Boolean.TRUE,OdmaType.BOOLEAN,false,true));
         properties.put(OdmaCommonNames.PROPERTY_RETRIEVABLE,OdmaPropertyImpl.fromValue(OdmaCommonNames.PROPERTY_RETRIEVABLE,(retrievable?Boolean.TRUE:Boolean.FALSE),OdmaType.BOOLEAN,false,true));
         properties.put(OdmaCommonNames.PROPERTY_SEARCHABLE,OdmaPropertyImpl.fromValue(OdmaCommonNames.PROPERTY_SEARCHABLE,(searchable?Boolean.TRUE:Boolean.FALSE),OdmaType.BOOLEAN,false,true));
+        properties.put(OdmaCommonNames.PROPERTY_FULLTEXTSEARCHABLE,OdmaPropertyImpl.fromValue(OdmaCommonNames.PROPERTY_FULLTEXTSEARCHABLE,(fullTextSearchable?Boolean.TRUE:Boolean.FALSE),OdmaType.BOOLEAN,false,true));
         buildProperties();
     }
 

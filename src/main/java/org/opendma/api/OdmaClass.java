@@ -228,6 +228,17 @@ public interface OdmaClass extends OdmaObject {
     Boolean isSearchable();
 
     /**
+     * Returns Indicates if instances of this class can be retrieved in a full-text search expression (FTSE).<br/>
+     * Shortcut for <code>getProperty(OdmaTypes.PROPERTY_FULLTEXTSEARCHABLE).getBoolean()</code>.
+     * 
+     * <p>Property opendma:<b>FullTextSearchable</b>: Boolean<br/>
+     * [SingleValue] [ReadOnly] [Required]</p>
+     * 
+     * @return Indicates if instances of this class can be retrieved in a full-text search expression (FTSE)
+     */
+    Boolean isFullTextSearchable();
+
+    /**
      * Returns List of classes or aspects that extend this class.<br/>
      * Shortcut for <code>getProperty(OdmaTypes.PROPERTY_SUBCLASSES).getReferenceIterable()</code>.
      * 
