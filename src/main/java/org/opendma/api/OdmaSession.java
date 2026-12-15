@@ -74,13 +74,17 @@ public interface OdmaSession {
     /**
      * Returns the <code>{@link OdmaClass}</code> object for the class or aspect identified by the given qualified name.
      * 
-     * @param classOrAspectName the qualified name of the aspect or class to return
+     * @param repositoryId
+     *            the id of the repository to retrieve the object from
+     * 
+     * @param classOrAspectName
+     *            the qualified name of the aspect or class to return
      * 
      * @return the <code>{@link OdmaClass}</code> object for the class or aspect identified by the given qualified name
      * 
      * @throws OdmaObjectNotFoundException if no class or aspect with the given qualified name exists or the current account has no access
      */
-    OdmaClass getType(OdmaQName classOrAspectName) throws OdmaObjectNotFoundException;
+    OdmaClass getType(OdmaId repositoryId, OdmaQName classOrAspectName) throws OdmaObjectNotFoundException;
     
     /**
      * Performs a search operation against a repository and returns the result.
