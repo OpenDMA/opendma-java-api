@@ -12,7 +12,7 @@ public interface OdmaRepository extends OdmaObject {
 
     /**
      * Returns unique repository identifier.<br/>
-     * Shortcut for <code>getProperty(OdmaTypes.PROPERTY_REPOSITORYID).getString()</code>.
+     * Shortcut for <code>getProperty(OdmaTypes.PROPERTY_REPOSITORYID).getId()</code>.
      * 
      * <p>Property opendma:<b>RepositoryId</b>: String<br/>
      * [SingleValue] [ReadOnly] [Required]<br/>
@@ -20,7 +20,7 @@ public interface OdmaRepository extends OdmaObject {
      * 
      * @return unique repository identifier
      */
-    String getRepositoryId();
+    OdmaId getRepositoryId();
 
     /**
      * Returns the internal technical name of this repository.<br/>

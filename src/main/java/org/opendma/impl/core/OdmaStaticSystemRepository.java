@@ -19,16 +19,17 @@ import org.opendma.impl.OdmaPropertyImpl;
 
 public class OdmaStaticSystemRepository extends OdmaStaticSystemObject implements OdmaRepository {
 
-    protected OdmaStaticSystemRepository(Map<OdmaQName, OdmaProperty> externalProperties, String name, String displayName, OdmaId id, OdmaGuid guid, OdmaClass rootClass, Iterable<OdmaClass> rootAspects) throws OdmaInvalidDataTypeException, OdmaAccessDeniedException {
+    protected OdmaStaticSystemRepository(Map<OdmaQName, OdmaProperty> externalProperties, String name, String displayName, OdmaId repositoryId, OdmaId repositoryObjectId, OdmaClass rootClass, Iterable<OdmaClass> rootAspects) throws OdmaInvalidDataTypeException, OdmaAccessDeniedException {
         properties = externalProperties;
         properties.put(OdmaCommonNames.PROPERTY_NAME,OdmaPropertyImpl.fromValue(OdmaCommonNames.PROPERTY_NAME,name,OdmaType.STRING,false,true));
         properties.put(OdmaCommonNames.PROPERTY_DISPLAYNAME,OdmaPropertyImpl.fromValue(OdmaCommonNames.PROPERTY_DISPLAYNAME,displayName,OdmaType.STRING,false,true));
         properties.put(OdmaCommonNames.PROPERTY_ROOTCLASS,OdmaPropertyImpl.fromValue(OdmaCommonNames.PROPERTY_ROOTCLASS,rootClass,OdmaType.REFERENCE,false,true));
         properties.put(OdmaCommonNames.PROPERTY_ROOTASPECTS,OdmaPropertyImpl.fromValue(OdmaCommonNames.PROPERTY_ROOTASPECTS,rootAspects,OdmaType.REFERENCE,true,true));
         properties.put(OdmaCommonNames.PROPERTY_ROOTFOLDER,OdmaPropertyImpl.fromValue(OdmaCommonNames.PROPERTY_ROOTFOLDER,null,OdmaType.REFERENCE,false,true));
-        properties.put(OdmaCommonNames.PROPERTY_ID,OdmaPropertyImpl.fromValue(OdmaCommonNames.PROPERTY_ID,id,OdmaType.ID,false,true));
-        properties.put(OdmaCommonNames.PROPERTY_GUID,OdmaPropertyImpl.fromValue(OdmaCommonNames.PROPERTY_GUID,guid,OdmaType.GUID,false,true));
+        properties.put(OdmaCommonNames.PROPERTY_ID,OdmaPropertyImpl.fromValue(OdmaCommonNames.PROPERTY_ID,repositoryObjectId,OdmaType.ID,false,true));
+        properties.put(OdmaCommonNames.PROPERTY_GUID,OdmaPropertyImpl.fromValue(OdmaCommonNames.PROPERTY_GUID,new OdmaGuid(repositoryObjectId, repositoryId),OdmaType.GUID,false,true));
         properties.put(OdmaCommonNames.PROPERTY_REPOSITORY,OdmaPropertyImpl.fromValue(OdmaCommonNames.PROPERTY_REPOSITORY,this,OdmaType.REFERENCE,false,true));
+        properties.put(OdmaCommonNames.PROPERTY_REPOSITORYID,OdmaPropertyImpl.fromValue(OdmaCommonNames.PROPERTY_REPOSITORYID,repositoryId,OdmaType.ID,false,true));
     }
 
     // ----- Object specific property access -------------------------------------------------------
@@ -38,7 +39,7 @@ public class OdmaStaticSystemRepository extends OdmaStaticSystemObject implement
 
     /**
      * Returns unique repository identifier.<br>
-     * Shortcut for <code>getProperty(OdmaTypes.PROPERTY_REPOSITORYID).getString()</code>.
+     * Shortcut for <code>getProperty(OdmaTypes.PROPERTY_REPOSITORYID).getId()</code>.
      * 
      * <p>Property opendma:<b>RepositoryId</b>: String<br/>
      * [SingleValue] [ReadOnly] [Required]<br/>
@@ -46,9 +47,9 @@ public class OdmaStaticSystemRepository extends OdmaStaticSystemObject implement
      * 
      * @return unique repository identifier
      */
-    public String getRepositoryId() {
+    public OdmaId getRepositoryId() {
         try {
-            return getProperty(OdmaCommonNames.PROPERTY_REPOSITORYID).getString();
+            return getProperty(OdmaCommonNames.PROPERTY_REPOSITORYID).getId();
         }
         catch(OdmaInvalidDataTypeException oidte) {
             throw new OdmaRuntimeException("Invalid data type of system property",oidte);

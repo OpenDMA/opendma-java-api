@@ -5,6 +5,7 @@ import org.opendma.api.OdmaCommonNames;
 import org.opendma.exceptions.OdmaInvalidDataTypeException;
 import org.opendma.exceptions.OdmaPropertyNotFoundException;
 import org.opendma.exceptions.OdmaRuntimeException;
+import org.opendma.api.OdmaId;
 import org.opendma.exceptions.OdmaAccessDeniedException;
 import org.opendma.api.OdmaClass;
 import org.opendma.api.OdmaFolder;
@@ -23,7 +24,7 @@ public class OdmaRepositoryTemplate extends OdmaObjectTemplate implements OdmaRe
 
     /**
      * Returns unique repository identifier.<br>
-     * Shortcut for <code>getProperty(OdmaTypes.PROPERTY_REPOSITORYID).getString()</code>.
+     * Shortcut for <code>getProperty(OdmaTypes.PROPERTY_REPOSITORYID).getId()</code>.
      * 
      * <p>Property opendma:<b>RepositoryId</b>: String<br/>
      * [SingleValue] [ReadOnly] [Required]<br/>
@@ -31,9 +32,9 @@ public class OdmaRepositoryTemplate extends OdmaObjectTemplate implements OdmaRe
      * 
      * @return unique repository identifier
      */
-    public String getRepositoryId() {
+    public OdmaId getRepositoryId() {
         try {
-            return getProperty(OdmaCommonNames.PROPERTY_REPOSITORYID).getString();
+            return getProperty(OdmaCommonNames.PROPERTY_REPOSITORYID).getId();
         }
         catch(OdmaInvalidDataTypeException oidte) {
             throw new OdmaRuntimeException("Invalid data type of system property",oidte);

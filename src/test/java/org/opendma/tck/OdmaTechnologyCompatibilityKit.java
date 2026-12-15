@@ -5265,8 +5265,8 @@ public class OdmaTechnologyCompatibilityKit {
             if(!"RepositoryId".equals(propRepositoryId.getName().getName())) {
                 result.add("Property opendma:RepositoryId qname name is not 'RepositoryId', found instead'"+propRepositoryId.getName().getName()+"'");
             }
-            if(propRepositoryId.getType() != OdmaType.STRING) {
-                result.add("Property opendma:RepositoryId type is not 'STRING'");
+            if(propRepositoryId.getType() != OdmaType.ID) {
+                result.add("Property opendma:RepositoryId type is not 'ID'");
             }
             if(propRepositoryId.isMultiValue() != false) {
                 result.add("Property opendma:RepositoryId MultiValue is not 'false'");
@@ -5303,8 +5303,8 @@ public class OdmaTechnologyCompatibilityKit {
                 if(!"RepositoryId".equals(piDeclaredRepositoryId.getName())) {
                     result.add("Property info for opendma:RepositoryId in declared properties qname name is not 'RepositoryId'");
                 }
-                if(piDeclaredRepositoryId.getDataType() != 1) {
-                    result.add("Property info for opendma:RepositoryId in declared properties data type is not '1'");
+                if(piDeclaredRepositoryId.getDataType() != 100) {
+                    result.add("Property info for opendma:RepositoryId in declared properties data type is not '100'");
                 }
                 if(piDeclaredRepositoryId.isMultiValue() != false) {
                     result.add("Property info for opendma:RepositoryId in declared properties MultiValue is not 'false'");
@@ -5345,8 +5345,8 @@ public class OdmaTechnologyCompatibilityKit {
             if(!"RepositoryId".equals(piAllRepositoryId.getName())) {
                 result.add("Property info for opendma:RepositoryId in all properties qname name is not 'RepositoryId'");
             }
-            if(piAllRepositoryId.getDataType() != 1) {
-                result.add("Property info for opendma:RepositoryId in all properties data type is not '1'");
+            if(piAllRepositoryId.getDataType() != 100) {
+                result.add("Property info for opendma:RepositoryId in all properties data type is not '100'");
             }
             if(piAllRepositoryId.isMultiValue() != false) {
                 result.add("Property info for opendma:RepositoryId in all properties MultiValue is not 'false'");

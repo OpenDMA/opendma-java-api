@@ -155,7 +155,7 @@ public class OdmaStaticClassHierarchy {
     }
 
     protected void buildRepositoryObject(String name, String displayName, OdmaId repositoryObjectId) throws OdmaInvalidDataTypeException, OdmaAccessDeniedException {
-        OdmaStaticSystemRepository repo = new OdmaStaticSystemRepository(repositoryObjectProperties, name, displayName, repositoryObjectId, new OdmaGuid(repositoryObjectId, repositoryId), getClassInfo(OdmaCommonNames.CLASS_OBJECT), rootAspects);
+        OdmaStaticSystemRepository repo = new OdmaStaticSystemRepository(repositoryObjectProperties, name, displayName, repositoryId, repositoryObjectId, getClassInfo(OdmaCommonNames.CLASS_OBJECT), rootAspects);
         repo.patchClass(getClassInfo(OdmaCommonNames.CLASS_REPOSITORY));
         repositoryObject = repo;
         setRepositoryObject();
