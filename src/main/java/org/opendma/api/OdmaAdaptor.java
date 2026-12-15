@@ -27,8 +27,8 @@ public interface OdmaAdaptor
     /** connection parameter for the endpoint */
     public static final String PARAM_ENDPOINT = "endpoint";
 
-    /**  qualified name of the JWT token type */
-    public static final OdmaQName TOKEN_TYPE_JWT = new OdmaQName("web", "jwt");
+    /**  qualified name of an OAuth 2.0 access token intended for the OpenDMA API, whether opaque or JWT */
+    public static final OdmaQName TOKEN_TYPE_OAUTH2_ACCESS = new OdmaQName("oauth", "access");
 
     /**
      * Attempts to establish a session with the document management system through this adaptor.
