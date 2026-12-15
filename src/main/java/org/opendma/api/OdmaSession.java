@@ -10,7 +10,13 @@ import org.opendma.exceptions.OdmaQuerySyntaxException;
  * It is typically established for a defined account with an instance of a document management system.
  */
 public interface OdmaSession {
-    
+
+    /** qualified name of the OpenDMA Full-Text Search Expression as defined in Section III.1 */
+    public static final OdmaQName QUERY_LANG_FULL_TEXT_SEARCH_EXPRESSION = new OdmaQName("opendma", "ftse");
+
+    /** qualified name of the OpenDMA Object Search Expression as defined in Section III.2 */
+    public static final OdmaQName QUERY_OBJECT_SEARCH_EXPRESSION = new OdmaQName("opendma", "ose");
+
     /**
      * Returns a list of repository <code>{@link OdmaId}</code>s the account has access to.
      * 
@@ -30,7 +36,7 @@ public interface OdmaSession {
     OdmaRepository getRepository(OdmaId repositoryId) throws OdmaObjectNotFoundException;
     
     /**
-     * Returns the object of the given class identified by the given ID in the given repository.
+     * Returns the object identified by the given ID in the given repository.
      * 
      * @param repositoryId
      *            the id of the repository to retrieve the object from
@@ -41,11 +47,40 @@ public interface OdmaSession {
      * @param propertyNames
      *            array of qualified property names to retrieve from the server or <code>null</code> to retrieve all
      * 
-     * @return the object of the given class identified by the given ID in the given repository.
+     * @return the object identified by the given ID in the given repository.
      * 
      * @throws OdmaObjectNotFoundException if no object with this ID exists or the account has no access
      */
     OdmaObject getObject(OdmaId repositoryId, OdmaId objectId, OdmaQName[] propertyNames) throws OdmaObjectNotFoundException;
+    
+    /**
+     * Returns the object identified by the given path in the given repository.
+     * 
+     * @param repositoryId
+     *            the id of the repository to retrieve the object from
+     * 
+     * @param path
+     *            the path to the object to return
+     * 
+     * @param propertyNames
+     *            array of qualified property names to retrieve from the server or <code>null</code> to retrieve all
+     * 
+     * @return the object identified by the given path in the given repository.
+     * 
+     * @throws OdmaObjectNotFoundException if no object with this path exists or the account has no access
+     */
+    OdmaObject getObjectByPath(OdmaId repositoryId, String path, OdmaQName[] propertyNames) throws OdmaObjectNotFoundException;
+    
+    /**
+     * Returns the <code>{@link OdmaClass}</code> object for the class or aspect identified by the given qualified name.
+     * 
+     * @param classOrAspectName the qualified name of the aspect or class to return
+     * 
+     * @return the <code>{@link OdmaClass}</code> object for the class or aspect identified by the given qualified name
+     * 
+     * @throws OdmaObjectNotFoundException if no class or aspect with the given qualified name exists or the current account has no access
+     */
+    OdmaClass getType(OdmaQName classOrAspectName) throws OdmaObjectNotFoundException;
     
     /**
      * Performs a search operation against a repository and returns the result.
