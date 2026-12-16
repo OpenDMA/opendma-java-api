@@ -1278,6 +1278,9 @@ public class OdmaTechnologyCompatibilityKit {
             if(propNamespace.isMultiValue() != false) {
                 result.add("Property opendma:Namespace MultiValue is not 'false'");
             }
+            if(propNamespace.getValue() == null) {
+                result.add("Property opendma:Namespace is required but value is null");
+            }
         } catch(OdmaPropertyNotFoundException pnfe) {
             result.add("Missing property opendma:Namespace");
         }
@@ -1316,8 +1319,8 @@ public class OdmaTechnologyCompatibilityKit {
                 if(piDeclaredNamespace.isHidden() != false) {
                     result.add("Property info for opendma:Namespace in declared properties Hidden is not 'false'");
                 }
-                if(piDeclaredNamespace.isRequired() != false) {
-                result.add("Property info for opendma:Namespace in declared properties Required is not 'false'");
+                if(piDeclaredNamespace.isRequired() != true) {
+                result.add("Property info for opendma:Namespace in declared properties Required is not 'true'");
                 }
                 if(piDeclaredNamespace.isSystem() != true) {
                     result.add("Property info for opendma:Namespace in declared properties System is not 'true'");
@@ -1358,8 +1361,8 @@ public class OdmaTechnologyCompatibilityKit {
             if(piAllNamespace.isHidden() != false) {
                 result.add("Property info for opendma:Namespace in all properties Hidden is not 'false'");
             }
-            if(piAllNamespace.isRequired() != false) {
-                result.add("Property info for opendma:Namespace in all properties Required is not 'false'");
+            if(piAllNamespace.isRequired() != true) {
+                result.add("Property info for opendma:Namespace in all properties Required is not 'true'");
             }
             if(piAllNamespace.isSystem() != true) {
                 result.add("Property info for opendma:Namespace in all properties System is not 'true'");
@@ -2862,6 +2865,9 @@ public class OdmaTechnologyCompatibilityKit {
             if(propNamespace.isMultiValue() != false) {
                 result.add("Property opendma:Namespace MultiValue is not 'false'");
             }
+            if(propNamespace.getValue() == null) {
+                result.add("Property opendma:Namespace is required but value is null");
+            }
         } catch(OdmaPropertyNotFoundException pnfe) {
             result.add("Missing property opendma:Namespace");
         }
@@ -2900,8 +2906,8 @@ public class OdmaTechnologyCompatibilityKit {
                 if(piDeclaredNamespace.isHidden() != false) {
                     result.add("Property info for opendma:Namespace in declared properties Hidden is not 'false'");
                 }
-                if(piDeclaredNamespace.isRequired() != false) {
-                result.add("Property info for opendma:Namespace in declared properties Required is not 'false'");
+                if(piDeclaredNamespace.isRequired() != true) {
+                result.add("Property info for opendma:Namespace in declared properties Required is not 'true'");
                 }
                 if(piDeclaredNamespace.isSystem() != true) {
                     result.add("Property info for opendma:Namespace in declared properties System is not 'true'");
@@ -2942,8 +2948,8 @@ public class OdmaTechnologyCompatibilityKit {
             if(piAllNamespace.isHidden() != false) {
                 result.add("Property info for opendma:Namespace in all properties Hidden is not 'false'");
             }
-            if(piAllNamespace.isRequired() != false) {
-                result.add("Property info for opendma:Namespace in all properties Required is not 'false'");
+            if(piAllNamespace.isRequired() != true) {
+                result.add("Property info for opendma:Namespace in all properties Required is not 'true'");
             }
             if(piAllNamespace.isSystem() != true) {
                 result.add("Property info for opendma:Namespace in all properties System is not 'true'");
@@ -5931,6 +5937,124 @@ public class OdmaTechnologyCompatibilityKit {
             }
             if(piAllRootFolder.isSystem() != true) {
                 result.add("Property info for opendma:RootFolder in all properties System is not 'true'");
+            }
+        }
+        // opendma:AllLegalHolds
+        OdmaQName qnameAllLegalHolds = new OdmaQName("opendma","AllLegalHolds");
+        try {
+            OdmaProperty propAllLegalHolds = obj.getProperty(qnameAllLegalHolds);
+            if(propAllLegalHolds.getName() == null) {
+                result.add("Property opendma:AllLegalHolds qname is null");
+            }
+            if(!"opendma".equals(propAllLegalHolds.getName().getNamespace())) {
+                result.add("Property opendma:AllLegalHolds qname namespace is not 'opendma', found instead'"+propAllLegalHolds.getName().getNamespace()+"'");
+            }
+            if(!"AllLegalHolds".equals(propAllLegalHolds.getName().getName())) {
+                result.add("Property opendma:AllLegalHolds qname name is not 'AllLegalHolds', found instead'"+propAllLegalHolds.getName().getName()+"'");
+            }
+            if(propAllLegalHolds.getType() != OdmaType.REFERENCE) {
+                result.add("Property opendma:AllLegalHolds type is not 'REFERENCE'");
+            }
+            if(propAllLegalHolds.isMultiValue() != true) {
+                result.add("Property opendma:AllLegalHolds MultiValue is not 'true'");
+            }
+            if(!propAllLegalHolds.isReadOnly()) {
+                result.add("Property opendma:AllLegalHolds ReadOnly must be 'true'");
+            }
+            if(propAllLegalHolds.getValue() == null) {
+                result.add("Property opendma:AllLegalHolds is multi-valued but value is null");
+            }
+        } catch(OdmaPropertyNotFoundException pnfe) {
+            result.add("Missing property opendma:AllLegalHolds");
+        }
+        if(clazz != null && (new OdmaQName("opendma","Repository")).equals(clazz.getQName())) {
+            OdmaPropertyInfo piDeclaredAllLegalHolds = null;
+            if(declaredProperties != null) {
+                for(OdmaPropertyInfo pi : declaredProperties) {
+                    if(qnameAllLegalHolds.equals(pi.getQName())) {
+                        if(piDeclaredAllLegalHolds == null) {
+                            piDeclaredAllLegalHolds = pi;
+                        } else {
+                            result.add("Declared properties in class have multiple property info objects with qname opendma:AllLegalHolds");
+                        }
+                    }
+                }
+            }
+            if(piDeclaredAllLegalHolds == null) {
+                result.add("Declared properties in class have no property info object with qname opendma:AllLegalHolds");
+            }
+            if(piDeclaredAllLegalHolds != null) {
+                if(!"opendma".equals(piDeclaredAllLegalHolds.getNamespace())) {
+                    result.add("Property info for opendma:AllLegalHolds in declared properties qname namespace is not 'opendma'");
+                }
+                if(!"AllLegalHolds".equals(piDeclaredAllLegalHolds.getName())) {
+                    result.add("Property info for opendma:AllLegalHolds in declared properties qname name is not 'AllLegalHolds'");
+                }
+                if(piDeclaredAllLegalHolds.getDataType() != 10) {
+                    result.add("Property info for opendma:AllLegalHolds in declared properties data type is not '10'");
+                }
+                if(piDeclaredAllLegalHolds.isMultiValue() != true) {
+                    result.add("Property info for opendma:AllLegalHolds in declared properties MultiValue is not 'true'");
+                }
+                if(piDeclaredAllLegalHolds.isReadOnly() != true) {
+                    result.add("Property info for opendma:AllLegalHolds in declared properties ReadOnly is not 'true'");
+                }
+                if(!(new OdmaQName("opendma","LegalHold")).equals(piDeclaredAllLegalHolds.getReferenceClass().getQName())) {
+                    result.add("Property info for opendma:AllLegalHolds in declared properties ReadOnly is not 'true'");
+                }
+                if(piDeclaredAllLegalHolds.isHidden() != false) {
+                    result.add("Property info for opendma:AllLegalHolds in declared properties Hidden is not 'false'");
+                }
+                if(piDeclaredAllLegalHolds.isRequired() != false) {
+                result.add("Property info for opendma:AllLegalHolds in declared properties Required is not 'false'");
+                }
+                if(piDeclaredAllLegalHolds.isSystem() != true) {
+                    result.add("Property info for opendma:AllLegalHolds in declared properties System is not 'true'");
+                }
+            }
+        }
+        OdmaPropertyInfo piAllAllLegalHolds = null;
+        if(allProperties != null) {
+            for(OdmaPropertyInfo pi : allProperties) {
+                if(qnameAllLegalHolds.equals(pi.getQName())) {
+                    if(piAllAllLegalHolds == null) {
+                        piAllAllLegalHolds = pi;
+                    } else {
+                        result.add("All properties in class have multiple property info objects with qname opendma:AllLegalHolds");
+                    }
+                }
+            }
+        }
+        if(piAllAllLegalHolds == null) {
+            result.add("All properties in class have no property info object with qname opendma:AllLegalHolds");
+        }
+        if(piAllAllLegalHolds != null) {
+            if(!"opendma".equals(piAllAllLegalHolds.getNamespace())) {
+                result.add("Property info for opendma:AllLegalHolds in all properties qname namespace is not 'opendma'");
+            }
+            if(!"AllLegalHolds".equals(piAllAllLegalHolds.getName())) {
+                result.add("Property info for opendma:AllLegalHolds in all properties qname name is not 'AllLegalHolds'");
+            }
+            if(piAllAllLegalHolds.getDataType() != 10) {
+                result.add("Property info for opendma:AllLegalHolds in all properties data type is not '10'");
+            }
+            if(piAllAllLegalHolds.isMultiValue() != true) {
+                result.add("Property info for opendma:AllLegalHolds in all properties MultiValue is not 'true'");
+            }
+            if(piAllAllLegalHolds.isReadOnly() != true) {
+                result.add("Property info for opendma:AllLegalHolds in all properties ReadOnly is not 'true'");
+            }
+            if(!(new OdmaQName("opendma","LegalHold")).equals(piAllAllLegalHolds.getReferenceClass().getQName())) {
+                result.add("Property info for opendma:AllLegalHolds in all properties ReadOnly is not 'true'");
+            }
+            if(piAllAllLegalHolds.isHidden() != false) {
+                result.add("Property info for opendma:AllLegalHolds in all properties Hidden is not 'false'");
+            }
+            if(piAllAllLegalHolds.isRequired() != false) {
+                result.add("Property info for opendma:AllLegalHolds in all properties Required is not 'false'");
+            }
+            if(piAllAllLegalHolds.isSystem() != true) {
+                result.add("Property info for opendma:AllLegalHolds in all properties System is not 'true'");
             }
         }
         return result;
@@ -9973,6 +10097,4102 @@ public class OdmaTechnologyCompatibilityKit {
             }
             if(piAllContainable.isSystem() != true) {
                 result.add("Property info for opendma:Containable in all properties System is not 'true'");
+            }
+        }
+        return result;
+    }
+
+    public static List<String> verifyOdmaCompositeDocument(OdmaObject obj) {
+        LinkedList<String> result = new LinkedList<>();
+        if(!(obj instanceof OdmaCompositeDocument)) {
+            result.add("Does not implement OdmaCompositeDocument interface");
+        }
+        result.addAll(verifyObjectBaseline(obj));
+        result.addAll(verifyOdmaDocument(obj));
+        OdmaClass clazz = obj.getOdmaClass();
+        Iterable<OdmaPropertyInfo> declaredProperties = clazz != null ? clazz.getDeclaredProperties() : null;
+        Iterable<OdmaPropertyInfo> allProperties = clazz != null ? clazz.getProperties() : null;
+        // opendma:Components
+        OdmaQName qnameComponents = new OdmaQName("opendma","Components");
+        try {
+            OdmaProperty propComponents = obj.getProperty(qnameComponents);
+            if(propComponents.getName() == null) {
+                result.add("Property opendma:Components qname is null");
+            }
+            if(!"opendma".equals(propComponents.getName().getNamespace())) {
+                result.add("Property opendma:Components qname namespace is not 'opendma', found instead'"+propComponents.getName().getNamespace()+"'");
+            }
+            if(!"Components".equals(propComponents.getName().getName())) {
+                result.add("Property opendma:Components qname name is not 'Components', found instead'"+propComponents.getName().getName()+"'");
+            }
+            if(propComponents.getType() != OdmaType.REFERENCE) {
+                result.add("Property opendma:Components type is not 'REFERENCE'");
+            }
+            if(propComponents.isMultiValue() != true) {
+                result.add("Property opendma:Components MultiValue is not 'true'");
+            }
+            if(!propComponents.isReadOnly()) {
+                result.add("Property opendma:Components ReadOnly must be 'true'");
+            }
+            if(propComponents.getValue() == null) {
+                result.add("Property opendma:Components is multi-valued but value is null");
+            }
+        } catch(OdmaPropertyNotFoundException pnfe) {
+            result.add("Missing property opendma:Components");
+        }
+        if(clazz != null && (new OdmaQName("opendma","CompositeDocument")).equals(clazz.getQName())) {
+            OdmaPropertyInfo piDeclaredComponents = null;
+            if(declaredProperties != null) {
+                for(OdmaPropertyInfo pi : declaredProperties) {
+                    if(qnameComponents.equals(pi.getQName())) {
+                        if(piDeclaredComponents == null) {
+                            piDeclaredComponents = pi;
+                        } else {
+                            result.add("Declared properties in class have multiple property info objects with qname opendma:Components");
+                        }
+                    }
+                }
+            }
+            if(piDeclaredComponents == null) {
+                result.add("Declared properties in class have no property info object with qname opendma:Components");
+            }
+            if(piDeclaredComponents != null) {
+                if(!"opendma".equals(piDeclaredComponents.getNamespace())) {
+                    result.add("Property info for opendma:Components in declared properties qname namespace is not 'opendma'");
+                }
+                if(!"Components".equals(piDeclaredComponents.getName())) {
+                    result.add("Property info for opendma:Components in declared properties qname name is not 'Components'");
+                }
+                if(piDeclaredComponents.getDataType() != 10) {
+                    result.add("Property info for opendma:Components in declared properties data type is not '10'");
+                }
+                if(piDeclaredComponents.isMultiValue() != true) {
+                    result.add("Property info for opendma:Components in declared properties MultiValue is not 'true'");
+                }
+                if(piDeclaredComponents.isReadOnly() != true) {
+                    result.add("Property info for opendma:Components in declared properties ReadOnly is not 'true'");
+                }
+                if(!(new OdmaQName("opendma","Document")).equals(piDeclaredComponents.getReferenceClass().getQName())) {
+                    result.add("Property info for opendma:Components in declared properties ReadOnly is not 'true'");
+                }
+                if(piDeclaredComponents.isHidden() != false) {
+                    result.add("Property info for opendma:Components in declared properties Hidden is not 'false'");
+                }
+                if(piDeclaredComponents.isRequired() != false) {
+                result.add("Property info for opendma:Components in declared properties Required is not 'false'");
+                }
+                if(piDeclaredComponents.isSystem() != true) {
+                    result.add("Property info for opendma:Components in declared properties System is not 'true'");
+                }
+            }
+        }
+        OdmaPropertyInfo piAllComponents = null;
+        if(allProperties != null) {
+            for(OdmaPropertyInfo pi : allProperties) {
+                if(qnameComponents.equals(pi.getQName())) {
+                    if(piAllComponents == null) {
+                        piAllComponents = pi;
+                    } else {
+                        result.add("All properties in class have multiple property info objects with qname opendma:Components");
+                    }
+                }
+            }
+        }
+        if(piAllComponents == null) {
+            result.add("All properties in class have no property info object with qname opendma:Components");
+        }
+        if(piAllComponents != null) {
+            if(!"opendma".equals(piAllComponents.getNamespace())) {
+                result.add("Property info for opendma:Components in all properties qname namespace is not 'opendma'");
+            }
+            if(!"Components".equals(piAllComponents.getName())) {
+                result.add("Property info for opendma:Components in all properties qname name is not 'Components'");
+            }
+            if(piAllComponents.getDataType() != 10) {
+                result.add("Property info for opendma:Components in all properties data type is not '10'");
+            }
+            if(piAllComponents.isMultiValue() != true) {
+                result.add("Property info for opendma:Components in all properties MultiValue is not 'true'");
+            }
+            if(piAllComponents.isReadOnly() != true) {
+                result.add("Property info for opendma:Components in all properties ReadOnly is not 'true'");
+            }
+            if(!(new OdmaQName("opendma","Document")).equals(piAllComponents.getReferenceClass().getQName())) {
+                result.add("Property info for opendma:Components in all properties ReadOnly is not 'true'");
+            }
+            if(piAllComponents.isHidden() != false) {
+                result.add("Property info for opendma:Components in all properties Hidden is not 'false'");
+            }
+            if(piAllComponents.isRequired() != false) {
+                result.add("Property info for opendma:Components in all properties Required is not 'false'");
+            }
+            if(piAllComponents.isSystem() != true) {
+                result.add("Property info for opendma:Components in all properties System is not 'true'");
+            }
+        }
+        // opendma:ComponentLinks
+        OdmaQName qnameComponentLinks = new OdmaQName("opendma","ComponentLinks");
+        try {
+            OdmaProperty propComponentLinks = obj.getProperty(qnameComponentLinks);
+            if(propComponentLinks.getName() == null) {
+                result.add("Property opendma:ComponentLinks qname is null");
+            }
+            if(!"opendma".equals(propComponentLinks.getName().getNamespace())) {
+                result.add("Property opendma:ComponentLinks qname namespace is not 'opendma', found instead'"+propComponentLinks.getName().getNamespace()+"'");
+            }
+            if(!"ComponentLinks".equals(propComponentLinks.getName().getName())) {
+                result.add("Property opendma:ComponentLinks qname name is not 'ComponentLinks', found instead'"+propComponentLinks.getName().getName()+"'");
+            }
+            if(propComponentLinks.getType() != OdmaType.REFERENCE) {
+                result.add("Property opendma:ComponentLinks type is not 'REFERENCE'");
+            }
+            if(propComponentLinks.isMultiValue() != true) {
+                result.add("Property opendma:ComponentLinks MultiValue is not 'true'");
+            }
+            if(!propComponentLinks.isReadOnly()) {
+                result.add("Property opendma:ComponentLinks ReadOnly must be 'true'");
+            }
+            if(propComponentLinks.getValue() == null) {
+                result.add("Property opendma:ComponentLinks is multi-valued but value is null");
+            }
+        } catch(OdmaPropertyNotFoundException pnfe) {
+            result.add("Missing property opendma:ComponentLinks");
+        }
+        if(clazz != null && (new OdmaQName("opendma","CompositeDocument")).equals(clazz.getQName())) {
+            OdmaPropertyInfo piDeclaredComponentLinks = null;
+            if(declaredProperties != null) {
+                for(OdmaPropertyInfo pi : declaredProperties) {
+                    if(qnameComponentLinks.equals(pi.getQName())) {
+                        if(piDeclaredComponentLinks == null) {
+                            piDeclaredComponentLinks = pi;
+                        } else {
+                            result.add("Declared properties in class have multiple property info objects with qname opendma:ComponentLinks");
+                        }
+                    }
+                }
+            }
+            if(piDeclaredComponentLinks == null) {
+                result.add("Declared properties in class have no property info object with qname opendma:ComponentLinks");
+            }
+            if(piDeclaredComponentLinks != null) {
+                if(!"opendma".equals(piDeclaredComponentLinks.getNamespace())) {
+                    result.add("Property info for opendma:ComponentLinks in declared properties qname namespace is not 'opendma'");
+                }
+                if(!"ComponentLinks".equals(piDeclaredComponentLinks.getName())) {
+                    result.add("Property info for opendma:ComponentLinks in declared properties qname name is not 'ComponentLinks'");
+                }
+                if(piDeclaredComponentLinks.getDataType() != 10) {
+                    result.add("Property info for opendma:ComponentLinks in declared properties data type is not '10'");
+                }
+                if(piDeclaredComponentLinks.isMultiValue() != true) {
+                    result.add("Property info for opendma:ComponentLinks in declared properties MultiValue is not 'true'");
+                }
+                if(piDeclaredComponentLinks.isReadOnly() != true) {
+                    result.add("Property info for opendma:ComponentLinks in declared properties ReadOnly is not 'true'");
+                }
+                if(!(new OdmaQName("opendma","ComponentLink")).equals(piDeclaredComponentLinks.getReferenceClass().getQName())) {
+                    result.add("Property info for opendma:ComponentLinks in declared properties ReadOnly is not 'true'");
+                }
+                if(piDeclaredComponentLinks.isHidden() != false) {
+                    result.add("Property info for opendma:ComponentLinks in declared properties Hidden is not 'false'");
+                }
+                if(piDeclaredComponentLinks.isRequired() != false) {
+                result.add("Property info for opendma:ComponentLinks in declared properties Required is not 'false'");
+                }
+                if(piDeclaredComponentLinks.isSystem() != true) {
+                    result.add("Property info for opendma:ComponentLinks in declared properties System is not 'true'");
+                }
+            }
+        }
+        OdmaPropertyInfo piAllComponentLinks = null;
+        if(allProperties != null) {
+            for(OdmaPropertyInfo pi : allProperties) {
+                if(qnameComponentLinks.equals(pi.getQName())) {
+                    if(piAllComponentLinks == null) {
+                        piAllComponentLinks = pi;
+                    } else {
+                        result.add("All properties in class have multiple property info objects with qname opendma:ComponentLinks");
+                    }
+                }
+            }
+        }
+        if(piAllComponentLinks == null) {
+            result.add("All properties in class have no property info object with qname opendma:ComponentLinks");
+        }
+        if(piAllComponentLinks != null) {
+            if(!"opendma".equals(piAllComponentLinks.getNamespace())) {
+                result.add("Property info for opendma:ComponentLinks in all properties qname namespace is not 'opendma'");
+            }
+            if(!"ComponentLinks".equals(piAllComponentLinks.getName())) {
+                result.add("Property info for opendma:ComponentLinks in all properties qname name is not 'ComponentLinks'");
+            }
+            if(piAllComponentLinks.getDataType() != 10) {
+                result.add("Property info for opendma:ComponentLinks in all properties data type is not '10'");
+            }
+            if(piAllComponentLinks.isMultiValue() != true) {
+                result.add("Property info for opendma:ComponentLinks in all properties MultiValue is not 'true'");
+            }
+            if(piAllComponentLinks.isReadOnly() != true) {
+                result.add("Property info for opendma:ComponentLinks in all properties ReadOnly is not 'true'");
+            }
+            if(!(new OdmaQName("opendma","ComponentLink")).equals(piAllComponentLinks.getReferenceClass().getQName())) {
+                result.add("Property info for opendma:ComponentLinks in all properties ReadOnly is not 'true'");
+            }
+            if(piAllComponentLinks.isHidden() != false) {
+                result.add("Property info for opendma:ComponentLinks in all properties Hidden is not 'false'");
+            }
+            if(piAllComponentLinks.isRequired() != false) {
+                result.add("Property info for opendma:ComponentLinks in all properties Required is not 'false'");
+            }
+            if(piAllComponentLinks.isSystem() != true) {
+                result.add("Property info for opendma:ComponentLinks in all properties System is not 'true'");
+            }
+        }
+        return result;
+    }
+
+    public static List<String> verifyOdmaComponentLink(OdmaObject obj) {
+        LinkedList<String> result = new LinkedList<>();
+        if(!(obj instanceof OdmaComponentLink)) {
+            result.add("Does not implement OdmaComponentLink interface");
+        }
+        result.addAll(verifyObjectBaseline(obj));
+        result.addAll(verifyOdmaObject(obj));
+        OdmaClass clazz = obj.getOdmaClass();
+        Iterable<OdmaPropertyInfo> declaredProperties = clazz != null ? clazz.getDeclaredProperties() : null;
+        Iterable<OdmaPropertyInfo> allProperties = clazz != null ? clazz.getProperties() : null;
+        // opendma:ParentComposite
+        OdmaQName qnameParentComposite = new OdmaQName("opendma","ParentComposite");
+        try {
+            OdmaProperty propParentComposite = obj.getProperty(qnameParentComposite);
+            if(propParentComposite.getName() == null) {
+                result.add("Property opendma:ParentComposite qname is null");
+            }
+            if(!"opendma".equals(propParentComposite.getName().getNamespace())) {
+                result.add("Property opendma:ParentComposite qname namespace is not 'opendma', found instead'"+propParentComposite.getName().getNamespace()+"'");
+            }
+            if(!"ParentComposite".equals(propParentComposite.getName().getName())) {
+                result.add("Property opendma:ParentComposite qname name is not 'ParentComposite', found instead'"+propParentComposite.getName().getName()+"'");
+            }
+            if(propParentComposite.getType() != OdmaType.REFERENCE) {
+                result.add("Property opendma:ParentComposite type is not 'REFERENCE'");
+            }
+            if(propParentComposite.isMultiValue() != false) {
+                result.add("Property opendma:ParentComposite MultiValue is not 'false'");
+            }
+            if(propParentComposite.getValue() == null) {
+                result.add("Property opendma:ParentComposite is required but value is null");
+            }
+        } catch(OdmaPropertyNotFoundException pnfe) {
+            result.add("Missing property opendma:ParentComposite");
+        }
+        if(clazz != null && (new OdmaQName("opendma","ComponentLink")).equals(clazz.getQName())) {
+            OdmaPropertyInfo piDeclaredParentComposite = null;
+            if(declaredProperties != null) {
+                for(OdmaPropertyInfo pi : declaredProperties) {
+                    if(qnameParentComposite.equals(pi.getQName())) {
+                        if(piDeclaredParentComposite == null) {
+                            piDeclaredParentComposite = pi;
+                        } else {
+                            result.add("Declared properties in class have multiple property info objects with qname opendma:ParentComposite");
+                        }
+                    }
+                }
+            }
+            if(piDeclaredParentComposite == null) {
+                result.add("Declared properties in class have no property info object with qname opendma:ParentComposite");
+            }
+            if(piDeclaredParentComposite != null) {
+                if(!"opendma".equals(piDeclaredParentComposite.getNamespace())) {
+                    result.add("Property info for opendma:ParentComposite in declared properties qname namespace is not 'opendma'");
+                }
+                if(!"ParentComposite".equals(piDeclaredParentComposite.getName())) {
+                    result.add("Property info for opendma:ParentComposite in declared properties qname name is not 'ParentComposite'");
+                }
+                if(piDeclaredParentComposite.getDataType() != 10) {
+                    result.add("Property info for opendma:ParentComposite in declared properties data type is not '10'");
+                }
+                if(piDeclaredParentComposite.isMultiValue() != false) {
+                    result.add("Property info for opendma:ParentComposite in declared properties MultiValue is not 'false'");
+                }
+                if(piDeclaredParentComposite.isReadOnly() != false) {
+                    result.add("Property info for opendma:ParentComposite in declared properties ReadOnly is not 'false'");
+                }
+                if(!(new OdmaQName("opendma","CompositeDocument")).equals(piDeclaredParentComposite.getReferenceClass().getQName())) {
+                    result.add("Property info for opendma:ParentComposite in declared properties ReadOnly is not 'false'");
+                }
+                if(piDeclaredParentComposite.isHidden() != false) {
+                    result.add("Property info for opendma:ParentComposite in declared properties Hidden is not 'false'");
+                }
+                if(piDeclaredParentComposite.isRequired() != true) {
+                result.add("Property info for opendma:ParentComposite in declared properties Required is not 'true'");
+                }
+                if(piDeclaredParentComposite.isSystem() != true) {
+                    result.add("Property info for opendma:ParentComposite in declared properties System is not 'true'");
+                }
+            }
+        }
+        OdmaPropertyInfo piAllParentComposite = null;
+        if(allProperties != null) {
+            for(OdmaPropertyInfo pi : allProperties) {
+                if(qnameParentComposite.equals(pi.getQName())) {
+                    if(piAllParentComposite == null) {
+                        piAllParentComposite = pi;
+                    } else {
+                        result.add("All properties in class have multiple property info objects with qname opendma:ParentComposite");
+                    }
+                }
+            }
+        }
+        if(piAllParentComposite == null) {
+            result.add("All properties in class have no property info object with qname opendma:ParentComposite");
+        }
+        if(piAllParentComposite != null) {
+            if(!"opendma".equals(piAllParentComposite.getNamespace())) {
+                result.add("Property info for opendma:ParentComposite in all properties qname namespace is not 'opendma'");
+            }
+            if(!"ParentComposite".equals(piAllParentComposite.getName())) {
+                result.add("Property info for opendma:ParentComposite in all properties qname name is not 'ParentComposite'");
+            }
+            if(piAllParentComposite.getDataType() != 10) {
+                result.add("Property info for opendma:ParentComposite in all properties data type is not '10'");
+            }
+            if(piAllParentComposite.isMultiValue() != false) {
+                result.add("Property info for opendma:ParentComposite in all properties MultiValue is not 'false'");
+            }
+            if(piAllParentComposite.isReadOnly() != false) {
+                result.add("Property info for opendma:ParentComposite in all properties ReadOnly is not 'false'");
+            }
+            if(!(new OdmaQName("opendma","CompositeDocument")).equals(piAllParentComposite.getReferenceClass().getQName())) {
+                result.add("Property info for opendma:ParentComposite in all properties ReadOnly is not 'false'");
+            }
+            if(piAllParentComposite.isHidden() != false) {
+                result.add("Property info for opendma:ParentComposite in all properties Hidden is not 'false'");
+            }
+            if(piAllParentComposite.isRequired() != true) {
+                result.add("Property info for opendma:ParentComposite in all properties Required is not 'true'");
+            }
+            if(piAllParentComposite.isSystem() != true) {
+                result.add("Property info for opendma:ParentComposite in all properties System is not 'true'");
+            }
+        }
+        // opendma:Component
+        OdmaQName qnameComponent = new OdmaQName("opendma","Component");
+        try {
+            OdmaProperty propComponent = obj.getProperty(qnameComponent);
+            if(propComponent.getName() == null) {
+                result.add("Property opendma:Component qname is null");
+            }
+            if(!"opendma".equals(propComponent.getName().getNamespace())) {
+                result.add("Property opendma:Component qname namespace is not 'opendma', found instead'"+propComponent.getName().getNamespace()+"'");
+            }
+            if(!"Component".equals(propComponent.getName().getName())) {
+                result.add("Property opendma:Component qname name is not 'Component', found instead'"+propComponent.getName().getName()+"'");
+            }
+            if(propComponent.getType() != OdmaType.REFERENCE) {
+                result.add("Property opendma:Component type is not 'REFERENCE'");
+            }
+            if(propComponent.isMultiValue() != false) {
+                result.add("Property opendma:Component MultiValue is not 'false'");
+            }
+            if(propComponent.getValue() == null) {
+                result.add("Property opendma:Component is required but value is null");
+            }
+        } catch(OdmaPropertyNotFoundException pnfe) {
+            result.add("Missing property opendma:Component");
+        }
+        if(clazz != null && (new OdmaQName("opendma","ComponentLink")).equals(clazz.getQName())) {
+            OdmaPropertyInfo piDeclaredComponent = null;
+            if(declaredProperties != null) {
+                for(OdmaPropertyInfo pi : declaredProperties) {
+                    if(qnameComponent.equals(pi.getQName())) {
+                        if(piDeclaredComponent == null) {
+                            piDeclaredComponent = pi;
+                        } else {
+                            result.add("Declared properties in class have multiple property info objects with qname opendma:Component");
+                        }
+                    }
+                }
+            }
+            if(piDeclaredComponent == null) {
+                result.add("Declared properties in class have no property info object with qname opendma:Component");
+            }
+            if(piDeclaredComponent != null) {
+                if(!"opendma".equals(piDeclaredComponent.getNamespace())) {
+                    result.add("Property info for opendma:Component in declared properties qname namespace is not 'opendma'");
+                }
+                if(!"Component".equals(piDeclaredComponent.getName())) {
+                    result.add("Property info for opendma:Component in declared properties qname name is not 'Component'");
+                }
+                if(piDeclaredComponent.getDataType() != 10) {
+                    result.add("Property info for opendma:Component in declared properties data type is not '10'");
+                }
+                if(piDeclaredComponent.isMultiValue() != false) {
+                    result.add("Property info for opendma:Component in declared properties MultiValue is not 'false'");
+                }
+                if(piDeclaredComponent.isReadOnly() != false) {
+                    result.add("Property info for opendma:Component in declared properties ReadOnly is not 'false'");
+                }
+                if(!(new OdmaQName("opendma","Document")).equals(piDeclaredComponent.getReferenceClass().getQName())) {
+                    result.add("Property info for opendma:Component in declared properties ReadOnly is not 'false'");
+                }
+                if(piDeclaredComponent.isHidden() != false) {
+                    result.add("Property info for opendma:Component in declared properties Hidden is not 'false'");
+                }
+                if(piDeclaredComponent.isRequired() != true) {
+                result.add("Property info for opendma:Component in declared properties Required is not 'true'");
+                }
+                if(piDeclaredComponent.isSystem() != true) {
+                    result.add("Property info for opendma:Component in declared properties System is not 'true'");
+                }
+            }
+        }
+        OdmaPropertyInfo piAllComponent = null;
+        if(allProperties != null) {
+            for(OdmaPropertyInfo pi : allProperties) {
+                if(qnameComponent.equals(pi.getQName())) {
+                    if(piAllComponent == null) {
+                        piAllComponent = pi;
+                    } else {
+                        result.add("All properties in class have multiple property info objects with qname opendma:Component");
+                    }
+                }
+            }
+        }
+        if(piAllComponent == null) {
+            result.add("All properties in class have no property info object with qname opendma:Component");
+        }
+        if(piAllComponent != null) {
+            if(!"opendma".equals(piAllComponent.getNamespace())) {
+                result.add("Property info for opendma:Component in all properties qname namespace is not 'opendma'");
+            }
+            if(!"Component".equals(piAllComponent.getName())) {
+                result.add("Property info for opendma:Component in all properties qname name is not 'Component'");
+            }
+            if(piAllComponent.getDataType() != 10) {
+                result.add("Property info for opendma:Component in all properties data type is not '10'");
+            }
+            if(piAllComponent.isMultiValue() != false) {
+                result.add("Property info for opendma:Component in all properties MultiValue is not 'false'");
+            }
+            if(piAllComponent.isReadOnly() != false) {
+                result.add("Property info for opendma:Component in all properties ReadOnly is not 'false'");
+            }
+            if(!(new OdmaQName("opendma","Document")).equals(piAllComponent.getReferenceClass().getQName())) {
+                result.add("Property info for opendma:Component in all properties ReadOnly is not 'false'");
+            }
+            if(piAllComponent.isHidden() != false) {
+                result.add("Property info for opendma:Component in all properties Hidden is not 'false'");
+            }
+            if(piAllComponent.isRequired() != true) {
+                result.add("Property info for opendma:Component in all properties Required is not 'true'");
+            }
+            if(piAllComponent.isSystem() != true) {
+                result.add("Property info for opendma:Component in all properties System is not 'true'");
+            }
+        }
+        // opendma:ComponentOrder
+        OdmaQName qnameComponentOrder = new OdmaQName("opendma","ComponentOrder");
+        try {
+            OdmaProperty propComponentOrder = obj.getProperty(qnameComponentOrder);
+            if(propComponentOrder.getName() == null) {
+                result.add("Property opendma:ComponentOrder qname is null");
+            }
+            if(!"opendma".equals(propComponentOrder.getName().getNamespace())) {
+                result.add("Property opendma:ComponentOrder qname namespace is not 'opendma', found instead'"+propComponentOrder.getName().getNamespace()+"'");
+            }
+            if(!"ComponentOrder".equals(propComponentOrder.getName().getName())) {
+                result.add("Property opendma:ComponentOrder qname name is not 'ComponentOrder', found instead'"+propComponentOrder.getName().getName()+"'");
+            }
+            if(propComponentOrder.getType() != OdmaType.INTEGER) {
+                result.add("Property opendma:ComponentOrder type is not 'INTEGER'");
+            }
+            if(propComponentOrder.isMultiValue() != false) {
+                result.add("Property opendma:ComponentOrder MultiValue is not 'false'");
+            }
+            if(propComponentOrder.getValue() == null) {
+                result.add("Property opendma:ComponentOrder is required but value is null");
+            }
+        } catch(OdmaPropertyNotFoundException pnfe) {
+            result.add("Missing property opendma:ComponentOrder");
+        }
+        if(clazz != null && (new OdmaQName("opendma","ComponentLink")).equals(clazz.getQName())) {
+            OdmaPropertyInfo piDeclaredComponentOrder = null;
+            if(declaredProperties != null) {
+                for(OdmaPropertyInfo pi : declaredProperties) {
+                    if(qnameComponentOrder.equals(pi.getQName())) {
+                        if(piDeclaredComponentOrder == null) {
+                            piDeclaredComponentOrder = pi;
+                        } else {
+                            result.add("Declared properties in class have multiple property info objects with qname opendma:ComponentOrder");
+                        }
+                    }
+                }
+            }
+            if(piDeclaredComponentOrder == null) {
+                result.add("Declared properties in class have no property info object with qname opendma:ComponentOrder");
+            }
+            if(piDeclaredComponentOrder != null) {
+                if(!"opendma".equals(piDeclaredComponentOrder.getNamespace())) {
+                    result.add("Property info for opendma:ComponentOrder in declared properties qname namespace is not 'opendma'");
+                }
+                if(!"ComponentOrder".equals(piDeclaredComponentOrder.getName())) {
+                    result.add("Property info for opendma:ComponentOrder in declared properties qname name is not 'ComponentOrder'");
+                }
+                if(piDeclaredComponentOrder.getDataType() != 2) {
+                    result.add("Property info for opendma:ComponentOrder in declared properties data type is not '2'");
+                }
+                if(piDeclaredComponentOrder.isMultiValue() != false) {
+                    result.add("Property info for opendma:ComponentOrder in declared properties MultiValue is not 'false'");
+                }
+                if(piDeclaredComponentOrder.isReadOnly() != false) {
+                    result.add("Property info for opendma:ComponentOrder in declared properties ReadOnly is not 'false'");
+                }
+                if(piDeclaredComponentOrder.isHidden() != false) {
+                    result.add("Property info for opendma:ComponentOrder in declared properties Hidden is not 'false'");
+                }
+                if(piDeclaredComponentOrder.isRequired() != true) {
+                result.add("Property info for opendma:ComponentOrder in declared properties Required is not 'true'");
+                }
+                if(piDeclaredComponentOrder.isSystem() != true) {
+                    result.add("Property info for opendma:ComponentOrder in declared properties System is not 'true'");
+                }
+            }
+        }
+        OdmaPropertyInfo piAllComponentOrder = null;
+        if(allProperties != null) {
+            for(OdmaPropertyInfo pi : allProperties) {
+                if(qnameComponentOrder.equals(pi.getQName())) {
+                    if(piAllComponentOrder == null) {
+                        piAllComponentOrder = pi;
+                    } else {
+                        result.add("All properties in class have multiple property info objects with qname opendma:ComponentOrder");
+                    }
+                }
+            }
+        }
+        if(piAllComponentOrder == null) {
+            result.add("All properties in class have no property info object with qname opendma:ComponentOrder");
+        }
+        if(piAllComponentOrder != null) {
+            if(!"opendma".equals(piAllComponentOrder.getNamespace())) {
+                result.add("Property info for opendma:ComponentOrder in all properties qname namespace is not 'opendma'");
+            }
+            if(!"ComponentOrder".equals(piAllComponentOrder.getName())) {
+                result.add("Property info for opendma:ComponentOrder in all properties qname name is not 'ComponentOrder'");
+            }
+            if(piAllComponentOrder.getDataType() != 2) {
+                result.add("Property info for opendma:ComponentOrder in all properties data type is not '2'");
+            }
+            if(piAllComponentOrder.isMultiValue() != false) {
+                result.add("Property info for opendma:ComponentOrder in all properties MultiValue is not 'false'");
+            }
+            if(piAllComponentOrder.isReadOnly() != false) {
+                result.add("Property info for opendma:ComponentOrder in all properties ReadOnly is not 'false'");
+            }
+            if(piAllComponentOrder.isHidden() != false) {
+                result.add("Property info for opendma:ComponentOrder in all properties Hidden is not 'false'");
+            }
+            if(piAllComponentOrder.isRequired() != true) {
+                result.add("Property info for opendma:ComponentOrder in all properties Required is not 'true'");
+            }
+            if(piAllComponentOrder.isSystem() != true) {
+                result.add("Property info for opendma:ComponentOrder in all properties System is not 'true'");
+            }
+        }
+        return result;
+    }
+
+    public static List<String> verifyOdmaLegalHold(OdmaObject obj) {
+        LinkedList<String> result = new LinkedList<>();
+        if(!(obj instanceof OdmaLegalHold)) {
+            result.add("Does not implement OdmaLegalHold interface");
+        }
+        result.addAll(verifyObjectBaseline(obj));
+        result.addAll(verifyOdmaObject(obj));
+        OdmaClass clazz = obj.getOdmaClass();
+        Iterable<OdmaPropertyInfo> declaredProperties = clazz != null ? clazz.getDeclaredProperties() : null;
+        Iterable<OdmaPropertyInfo> allProperties = clazz != null ? clazz.getProperties() : null;
+        // opendma:HoldTitle
+        OdmaQName qnameHoldTitle = new OdmaQName("opendma","HoldTitle");
+        try {
+            OdmaProperty propHoldTitle = obj.getProperty(qnameHoldTitle);
+            if(propHoldTitle.getName() == null) {
+                result.add("Property opendma:HoldTitle qname is null");
+            }
+            if(!"opendma".equals(propHoldTitle.getName().getNamespace())) {
+                result.add("Property opendma:HoldTitle qname namespace is not 'opendma', found instead'"+propHoldTitle.getName().getNamespace()+"'");
+            }
+            if(!"HoldTitle".equals(propHoldTitle.getName().getName())) {
+                result.add("Property opendma:HoldTitle qname name is not 'HoldTitle', found instead'"+propHoldTitle.getName().getName()+"'");
+            }
+            if(propHoldTitle.getType() != OdmaType.STRING) {
+                result.add("Property opendma:HoldTitle type is not 'STRING'");
+            }
+            if(propHoldTitle.isMultiValue() != false) {
+                result.add("Property opendma:HoldTitle MultiValue is not 'false'");
+            }
+            if(propHoldTitle.getValue() == null) {
+                result.add("Property opendma:HoldTitle is required but value is null");
+            }
+        } catch(OdmaPropertyNotFoundException pnfe) {
+            result.add("Missing property opendma:HoldTitle");
+        }
+        if(clazz != null && (new OdmaQName("opendma","LegalHold")).equals(clazz.getQName())) {
+            OdmaPropertyInfo piDeclaredHoldTitle = null;
+            if(declaredProperties != null) {
+                for(OdmaPropertyInfo pi : declaredProperties) {
+                    if(qnameHoldTitle.equals(pi.getQName())) {
+                        if(piDeclaredHoldTitle == null) {
+                            piDeclaredHoldTitle = pi;
+                        } else {
+                            result.add("Declared properties in class have multiple property info objects with qname opendma:HoldTitle");
+                        }
+                    }
+                }
+            }
+            if(piDeclaredHoldTitle == null) {
+                result.add("Declared properties in class have no property info object with qname opendma:HoldTitle");
+            }
+            if(piDeclaredHoldTitle != null) {
+                if(!"opendma".equals(piDeclaredHoldTitle.getNamespace())) {
+                    result.add("Property info for opendma:HoldTitle in declared properties qname namespace is not 'opendma'");
+                }
+                if(!"HoldTitle".equals(piDeclaredHoldTitle.getName())) {
+                    result.add("Property info for opendma:HoldTitle in declared properties qname name is not 'HoldTitle'");
+                }
+                if(piDeclaredHoldTitle.getDataType() != 1) {
+                    result.add("Property info for opendma:HoldTitle in declared properties data type is not '1'");
+                }
+                if(piDeclaredHoldTitle.isMultiValue() != false) {
+                    result.add("Property info for opendma:HoldTitle in declared properties MultiValue is not 'false'");
+                }
+                if(piDeclaredHoldTitle.isReadOnly() != false) {
+                    result.add("Property info for opendma:HoldTitle in declared properties ReadOnly is not 'false'");
+                }
+                if(piDeclaredHoldTitle.isHidden() != false) {
+                    result.add("Property info for opendma:HoldTitle in declared properties Hidden is not 'false'");
+                }
+                if(piDeclaredHoldTitle.isRequired() != true) {
+                result.add("Property info for opendma:HoldTitle in declared properties Required is not 'true'");
+                }
+                if(piDeclaredHoldTitle.isSystem() != true) {
+                    result.add("Property info for opendma:HoldTitle in declared properties System is not 'true'");
+                }
+            }
+        }
+        OdmaPropertyInfo piAllHoldTitle = null;
+        if(allProperties != null) {
+            for(OdmaPropertyInfo pi : allProperties) {
+                if(qnameHoldTitle.equals(pi.getQName())) {
+                    if(piAllHoldTitle == null) {
+                        piAllHoldTitle = pi;
+                    } else {
+                        result.add("All properties in class have multiple property info objects with qname opendma:HoldTitle");
+                    }
+                }
+            }
+        }
+        if(piAllHoldTitle == null) {
+            result.add("All properties in class have no property info object with qname opendma:HoldTitle");
+        }
+        if(piAllHoldTitle != null) {
+            if(!"opendma".equals(piAllHoldTitle.getNamespace())) {
+                result.add("Property info for opendma:HoldTitle in all properties qname namespace is not 'opendma'");
+            }
+            if(!"HoldTitle".equals(piAllHoldTitle.getName())) {
+                result.add("Property info for opendma:HoldTitle in all properties qname name is not 'HoldTitle'");
+            }
+            if(piAllHoldTitle.getDataType() != 1) {
+                result.add("Property info for opendma:HoldTitle in all properties data type is not '1'");
+            }
+            if(piAllHoldTitle.isMultiValue() != false) {
+                result.add("Property info for opendma:HoldTitle in all properties MultiValue is not 'false'");
+            }
+            if(piAllHoldTitle.isReadOnly() != false) {
+                result.add("Property info for opendma:HoldTitle in all properties ReadOnly is not 'false'");
+            }
+            if(piAllHoldTitle.isHidden() != false) {
+                result.add("Property info for opendma:HoldTitle in all properties Hidden is not 'false'");
+            }
+            if(piAllHoldTitle.isRequired() != true) {
+                result.add("Property info for opendma:HoldTitle in all properties Required is not 'true'");
+            }
+            if(piAllHoldTitle.isSystem() != true) {
+                result.add("Property info for opendma:HoldTitle in all properties System is not 'true'");
+            }
+        }
+        // opendma:HoldDescription
+        OdmaQName qnameHoldDescription = new OdmaQName("opendma","HoldDescription");
+        try {
+            OdmaProperty propHoldDescription = obj.getProperty(qnameHoldDescription);
+            if(propHoldDescription.getName() == null) {
+                result.add("Property opendma:HoldDescription qname is null");
+            }
+            if(!"opendma".equals(propHoldDescription.getName().getNamespace())) {
+                result.add("Property opendma:HoldDescription qname namespace is not 'opendma', found instead'"+propHoldDescription.getName().getNamespace()+"'");
+            }
+            if(!"HoldDescription".equals(propHoldDescription.getName().getName())) {
+                result.add("Property opendma:HoldDescription qname name is not 'HoldDescription', found instead'"+propHoldDescription.getName().getName()+"'");
+            }
+            if(propHoldDescription.getType() != OdmaType.STRING) {
+                result.add("Property opendma:HoldDescription type is not 'STRING'");
+            }
+            if(propHoldDescription.isMultiValue() != false) {
+                result.add("Property opendma:HoldDescription MultiValue is not 'false'");
+            }
+        } catch(OdmaPropertyNotFoundException pnfe) {
+            result.add("Missing property opendma:HoldDescription");
+        }
+        if(clazz != null && (new OdmaQName("opendma","LegalHold")).equals(clazz.getQName())) {
+            OdmaPropertyInfo piDeclaredHoldDescription = null;
+            if(declaredProperties != null) {
+                for(OdmaPropertyInfo pi : declaredProperties) {
+                    if(qnameHoldDescription.equals(pi.getQName())) {
+                        if(piDeclaredHoldDescription == null) {
+                            piDeclaredHoldDescription = pi;
+                        } else {
+                            result.add("Declared properties in class have multiple property info objects with qname opendma:HoldDescription");
+                        }
+                    }
+                }
+            }
+            if(piDeclaredHoldDescription == null) {
+                result.add("Declared properties in class have no property info object with qname opendma:HoldDescription");
+            }
+            if(piDeclaredHoldDescription != null) {
+                if(!"opendma".equals(piDeclaredHoldDescription.getNamespace())) {
+                    result.add("Property info for opendma:HoldDescription in declared properties qname namespace is not 'opendma'");
+                }
+                if(!"HoldDescription".equals(piDeclaredHoldDescription.getName())) {
+                    result.add("Property info for opendma:HoldDescription in declared properties qname name is not 'HoldDescription'");
+                }
+                if(piDeclaredHoldDescription.getDataType() != 1) {
+                    result.add("Property info for opendma:HoldDescription in declared properties data type is not '1'");
+                }
+                if(piDeclaredHoldDescription.isMultiValue() != false) {
+                    result.add("Property info for opendma:HoldDescription in declared properties MultiValue is not 'false'");
+                }
+                if(piDeclaredHoldDescription.isReadOnly() != false) {
+                    result.add("Property info for opendma:HoldDescription in declared properties ReadOnly is not 'false'");
+                }
+                if(piDeclaredHoldDescription.isHidden() != false) {
+                    result.add("Property info for opendma:HoldDescription in declared properties Hidden is not 'false'");
+                }
+                if(piDeclaredHoldDescription.isRequired() != false) {
+                result.add("Property info for opendma:HoldDescription in declared properties Required is not 'false'");
+                }
+                if(piDeclaredHoldDescription.isSystem() != true) {
+                    result.add("Property info for opendma:HoldDescription in declared properties System is not 'true'");
+                }
+            }
+        }
+        OdmaPropertyInfo piAllHoldDescription = null;
+        if(allProperties != null) {
+            for(OdmaPropertyInfo pi : allProperties) {
+                if(qnameHoldDescription.equals(pi.getQName())) {
+                    if(piAllHoldDescription == null) {
+                        piAllHoldDescription = pi;
+                    } else {
+                        result.add("All properties in class have multiple property info objects with qname opendma:HoldDescription");
+                    }
+                }
+            }
+        }
+        if(piAllHoldDescription == null) {
+            result.add("All properties in class have no property info object with qname opendma:HoldDescription");
+        }
+        if(piAllHoldDescription != null) {
+            if(!"opendma".equals(piAllHoldDescription.getNamespace())) {
+                result.add("Property info for opendma:HoldDescription in all properties qname namespace is not 'opendma'");
+            }
+            if(!"HoldDescription".equals(piAllHoldDescription.getName())) {
+                result.add("Property info for opendma:HoldDescription in all properties qname name is not 'HoldDescription'");
+            }
+            if(piAllHoldDescription.getDataType() != 1) {
+                result.add("Property info for opendma:HoldDescription in all properties data type is not '1'");
+            }
+            if(piAllHoldDescription.isMultiValue() != false) {
+                result.add("Property info for opendma:HoldDescription in all properties MultiValue is not 'false'");
+            }
+            if(piAllHoldDescription.isReadOnly() != false) {
+                result.add("Property info for opendma:HoldDescription in all properties ReadOnly is not 'false'");
+            }
+            if(piAllHoldDescription.isHidden() != false) {
+                result.add("Property info for opendma:HoldDescription in all properties Hidden is not 'false'");
+            }
+            if(piAllHoldDescription.isRequired() != false) {
+                result.add("Property info for opendma:HoldDescription in all properties Required is not 'false'");
+            }
+            if(piAllHoldDescription.isSystem() != true) {
+                result.add("Property info for opendma:HoldDescription in all properties System is not 'true'");
+            }
+        }
+        // opendma:HoldObjects
+        OdmaQName qnameHoldObjects = new OdmaQName("opendma","HoldObjects");
+        try {
+            OdmaProperty propHoldObjects = obj.getProperty(qnameHoldObjects);
+            if(propHoldObjects.getName() == null) {
+                result.add("Property opendma:HoldObjects qname is null");
+            }
+            if(!"opendma".equals(propHoldObjects.getName().getNamespace())) {
+                result.add("Property opendma:HoldObjects qname namespace is not 'opendma', found instead'"+propHoldObjects.getName().getNamespace()+"'");
+            }
+            if(!"HoldObjects".equals(propHoldObjects.getName().getName())) {
+                result.add("Property opendma:HoldObjects qname name is not 'HoldObjects', found instead'"+propHoldObjects.getName().getName()+"'");
+            }
+            if(propHoldObjects.getType() != OdmaType.REFERENCE) {
+                result.add("Property opendma:HoldObjects type is not 'REFERENCE'");
+            }
+            if(propHoldObjects.isMultiValue() != true) {
+                result.add("Property opendma:HoldObjects MultiValue is not 'true'");
+            }
+            if(!propHoldObjects.isReadOnly()) {
+                result.add("Property opendma:HoldObjects ReadOnly must be 'true'");
+            }
+            if(propHoldObjects.getValue() == null) {
+                result.add("Property opendma:HoldObjects is multi-valued but value is null");
+            }
+        } catch(OdmaPropertyNotFoundException pnfe) {
+            result.add("Missing property opendma:HoldObjects");
+        }
+        if(clazz != null && (new OdmaQName("opendma","LegalHold")).equals(clazz.getQName())) {
+            OdmaPropertyInfo piDeclaredHoldObjects = null;
+            if(declaredProperties != null) {
+                for(OdmaPropertyInfo pi : declaredProperties) {
+                    if(qnameHoldObjects.equals(pi.getQName())) {
+                        if(piDeclaredHoldObjects == null) {
+                            piDeclaredHoldObjects = pi;
+                        } else {
+                            result.add("Declared properties in class have multiple property info objects with qname opendma:HoldObjects");
+                        }
+                    }
+                }
+            }
+            if(piDeclaredHoldObjects == null) {
+                result.add("Declared properties in class have no property info object with qname opendma:HoldObjects");
+            }
+            if(piDeclaredHoldObjects != null) {
+                if(!"opendma".equals(piDeclaredHoldObjects.getNamespace())) {
+                    result.add("Property info for opendma:HoldObjects in declared properties qname namespace is not 'opendma'");
+                }
+                if(!"HoldObjects".equals(piDeclaredHoldObjects.getName())) {
+                    result.add("Property info for opendma:HoldObjects in declared properties qname name is not 'HoldObjects'");
+                }
+                if(piDeclaredHoldObjects.getDataType() != 10) {
+                    result.add("Property info for opendma:HoldObjects in declared properties data type is not '10'");
+                }
+                if(piDeclaredHoldObjects.isMultiValue() != true) {
+                    result.add("Property info for opendma:HoldObjects in declared properties MultiValue is not 'true'");
+                }
+                if(piDeclaredHoldObjects.isReadOnly() != true) {
+                    result.add("Property info for opendma:HoldObjects in declared properties ReadOnly is not 'true'");
+                }
+                if(!(new OdmaQName("opendma","Holdable")).equals(piDeclaredHoldObjects.getReferenceClass().getQName())) {
+                    result.add("Property info for opendma:HoldObjects in declared properties ReadOnly is not 'true'");
+                }
+                if(piDeclaredHoldObjects.isHidden() != false) {
+                    result.add("Property info for opendma:HoldObjects in declared properties Hidden is not 'false'");
+                }
+                if(piDeclaredHoldObjects.isRequired() != false) {
+                result.add("Property info for opendma:HoldObjects in declared properties Required is not 'false'");
+                }
+                if(piDeclaredHoldObjects.isSystem() != true) {
+                    result.add("Property info for opendma:HoldObjects in declared properties System is not 'true'");
+                }
+            }
+        }
+        OdmaPropertyInfo piAllHoldObjects = null;
+        if(allProperties != null) {
+            for(OdmaPropertyInfo pi : allProperties) {
+                if(qnameHoldObjects.equals(pi.getQName())) {
+                    if(piAllHoldObjects == null) {
+                        piAllHoldObjects = pi;
+                    } else {
+                        result.add("All properties in class have multiple property info objects with qname opendma:HoldObjects");
+                    }
+                }
+            }
+        }
+        if(piAllHoldObjects == null) {
+            result.add("All properties in class have no property info object with qname opendma:HoldObjects");
+        }
+        if(piAllHoldObjects != null) {
+            if(!"opendma".equals(piAllHoldObjects.getNamespace())) {
+                result.add("Property info for opendma:HoldObjects in all properties qname namespace is not 'opendma'");
+            }
+            if(!"HoldObjects".equals(piAllHoldObjects.getName())) {
+                result.add("Property info for opendma:HoldObjects in all properties qname name is not 'HoldObjects'");
+            }
+            if(piAllHoldObjects.getDataType() != 10) {
+                result.add("Property info for opendma:HoldObjects in all properties data type is not '10'");
+            }
+            if(piAllHoldObjects.isMultiValue() != true) {
+                result.add("Property info for opendma:HoldObjects in all properties MultiValue is not 'true'");
+            }
+            if(piAllHoldObjects.isReadOnly() != true) {
+                result.add("Property info for opendma:HoldObjects in all properties ReadOnly is not 'true'");
+            }
+            if(!(new OdmaQName("opendma","Holdable")).equals(piAllHoldObjects.getReferenceClass().getQName())) {
+                result.add("Property info for opendma:HoldObjects in all properties ReadOnly is not 'true'");
+            }
+            if(piAllHoldObjects.isHidden() != false) {
+                result.add("Property info for opendma:HoldObjects in all properties Hidden is not 'false'");
+            }
+            if(piAllHoldObjects.isRequired() != false) {
+                result.add("Property info for opendma:HoldObjects in all properties Required is not 'false'");
+            }
+            if(piAllHoldObjects.isSystem() != true) {
+                result.add("Property info for opendma:HoldObjects in all properties System is not 'true'");
+            }
+        }
+        // opendma:HoldLinks
+        OdmaQName qnameHoldLinks = new OdmaQName("opendma","HoldLinks");
+        try {
+            OdmaProperty propHoldLinks = obj.getProperty(qnameHoldLinks);
+            if(propHoldLinks.getName() == null) {
+                result.add("Property opendma:HoldLinks qname is null");
+            }
+            if(!"opendma".equals(propHoldLinks.getName().getNamespace())) {
+                result.add("Property opendma:HoldLinks qname namespace is not 'opendma', found instead'"+propHoldLinks.getName().getNamespace()+"'");
+            }
+            if(!"HoldLinks".equals(propHoldLinks.getName().getName())) {
+                result.add("Property opendma:HoldLinks qname name is not 'HoldLinks', found instead'"+propHoldLinks.getName().getName()+"'");
+            }
+            if(propHoldLinks.getType() != OdmaType.REFERENCE) {
+                result.add("Property opendma:HoldLinks type is not 'REFERENCE'");
+            }
+            if(propHoldLinks.isMultiValue() != true) {
+                result.add("Property opendma:HoldLinks MultiValue is not 'true'");
+            }
+            if(!propHoldLinks.isReadOnly()) {
+                result.add("Property opendma:HoldLinks ReadOnly must be 'true'");
+            }
+            if(propHoldLinks.getValue() == null) {
+                result.add("Property opendma:HoldLinks is multi-valued but value is null");
+            }
+        } catch(OdmaPropertyNotFoundException pnfe) {
+            result.add("Missing property opendma:HoldLinks");
+        }
+        if(clazz != null && (new OdmaQName("opendma","LegalHold")).equals(clazz.getQName())) {
+            OdmaPropertyInfo piDeclaredHoldLinks = null;
+            if(declaredProperties != null) {
+                for(OdmaPropertyInfo pi : declaredProperties) {
+                    if(qnameHoldLinks.equals(pi.getQName())) {
+                        if(piDeclaredHoldLinks == null) {
+                            piDeclaredHoldLinks = pi;
+                        } else {
+                            result.add("Declared properties in class have multiple property info objects with qname opendma:HoldLinks");
+                        }
+                    }
+                }
+            }
+            if(piDeclaredHoldLinks == null) {
+                result.add("Declared properties in class have no property info object with qname opendma:HoldLinks");
+            }
+            if(piDeclaredHoldLinks != null) {
+                if(!"opendma".equals(piDeclaredHoldLinks.getNamespace())) {
+                    result.add("Property info for opendma:HoldLinks in declared properties qname namespace is not 'opendma'");
+                }
+                if(!"HoldLinks".equals(piDeclaredHoldLinks.getName())) {
+                    result.add("Property info for opendma:HoldLinks in declared properties qname name is not 'HoldLinks'");
+                }
+                if(piDeclaredHoldLinks.getDataType() != 10) {
+                    result.add("Property info for opendma:HoldLinks in declared properties data type is not '10'");
+                }
+                if(piDeclaredHoldLinks.isMultiValue() != true) {
+                    result.add("Property info for opendma:HoldLinks in declared properties MultiValue is not 'true'");
+                }
+                if(piDeclaredHoldLinks.isReadOnly() != true) {
+                    result.add("Property info for opendma:HoldLinks in declared properties ReadOnly is not 'true'");
+                }
+                if(!(new OdmaQName("opendma","HoldLink")).equals(piDeclaredHoldLinks.getReferenceClass().getQName())) {
+                    result.add("Property info for opendma:HoldLinks in declared properties ReadOnly is not 'true'");
+                }
+                if(piDeclaredHoldLinks.isHidden() != false) {
+                    result.add("Property info for opendma:HoldLinks in declared properties Hidden is not 'false'");
+                }
+                if(piDeclaredHoldLinks.isRequired() != false) {
+                result.add("Property info for opendma:HoldLinks in declared properties Required is not 'false'");
+                }
+                if(piDeclaredHoldLinks.isSystem() != true) {
+                    result.add("Property info for opendma:HoldLinks in declared properties System is not 'true'");
+                }
+            }
+        }
+        OdmaPropertyInfo piAllHoldLinks = null;
+        if(allProperties != null) {
+            for(OdmaPropertyInfo pi : allProperties) {
+                if(qnameHoldLinks.equals(pi.getQName())) {
+                    if(piAllHoldLinks == null) {
+                        piAllHoldLinks = pi;
+                    } else {
+                        result.add("All properties in class have multiple property info objects with qname opendma:HoldLinks");
+                    }
+                }
+            }
+        }
+        if(piAllHoldLinks == null) {
+            result.add("All properties in class have no property info object with qname opendma:HoldLinks");
+        }
+        if(piAllHoldLinks != null) {
+            if(!"opendma".equals(piAllHoldLinks.getNamespace())) {
+                result.add("Property info for opendma:HoldLinks in all properties qname namespace is not 'opendma'");
+            }
+            if(!"HoldLinks".equals(piAllHoldLinks.getName())) {
+                result.add("Property info for opendma:HoldLinks in all properties qname name is not 'HoldLinks'");
+            }
+            if(piAllHoldLinks.getDataType() != 10) {
+                result.add("Property info for opendma:HoldLinks in all properties data type is not '10'");
+            }
+            if(piAllHoldLinks.isMultiValue() != true) {
+                result.add("Property info for opendma:HoldLinks in all properties MultiValue is not 'true'");
+            }
+            if(piAllHoldLinks.isReadOnly() != true) {
+                result.add("Property info for opendma:HoldLinks in all properties ReadOnly is not 'true'");
+            }
+            if(!(new OdmaQName("opendma","HoldLink")).equals(piAllHoldLinks.getReferenceClass().getQName())) {
+                result.add("Property info for opendma:HoldLinks in all properties ReadOnly is not 'true'");
+            }
+            if(piAllHoldLinks.isHidden() != false) {
+                result.add("Property info for opendma:HoldLinks in all properties Hidden is not 'false'");
+            }
+            if(piAllHoldLinks.isRequired() != false) {
+                result.add("Property info for opendma:HoldLinks in all properties Required is not 'false'");
+            }
+            if(piAllHoldLinks.isSystem() != true) {
+                result.add("Property info for opendma:HoldLinks in all properties System is not 'true'");
+            }
+        }
+        return result;
+    }
+
+    public static List<String> verifyOdmaHoldLink(OdmaObject obj) {
+        LinkedList<String> result = new LinkedList<>();
+        if(!(obj instanceof OdmaHoldLink)) {
+            result.add("Does not implement OdmaHoldLink interface");
+        }
+        result.addAll(verifyObjectBaseline(obj));
+        result.addAll(verifyOdmaObject(obj));
+        OdmaClass clazz = obj.getOdmaClass();
+        Iterable<OdmaPropertyInfo> declaredProperties = clazz != null ? clazz.getDeclaredProperties() : null;
+        Iterable<OdmaPropertyInfo> allProperties = clazz != null ? clazz.getProperties() : null;
+        // opendma:LegalHold
+        OdmaQName qnameLegalHold = new OdmaQName("opendma","LegalHold");
+        try {
+            OdmaProperty propLegalHold = obj.getProperty(qnameLegalHold);
+            if(propLegalHold.getName() == null) {
+                result.add("Property opendma:LegalHold qname is null");
+            }
+            if(!"opendma".equals(propLegalHold.getName().getNamespace())) {
+                result.add("Property opendma:LegalHold qname namespace is not 'opendma', found instead'"+propLegalHold.getName().getNamespace()+"'");
+            }
+            if(!"LegalHold".equals(propLegalHold.getName().getName())) {
+                result.add("Property opendma:LegalHold qname name is not 'LegalHold', found instead'"+propLegalHold.getName().getName()+"'");
+            }
+            if(propLegalHold.getType() != OdmaType.REFERENCE) {
+                result.add("Property opendma:LegalHold type is not 'REFERENCE'");
+            }
+            if(propLegalHold.isMultiValue() != false) {
+                result.add("Property opendma:LegalHold MultiValue is not 'false'");
+            }
+            if(propLegalHold.getValue() == null) {
+                result.add("Property opendma:LegalHold is required but value is null");
+            }
+        } catch(OdmaPropertyNotFoundException pnfe) {
+            result.add("Missing property opendma:LegalHold");
+        }
+        if(clazz != null && (new OdmaQName("opendma","HoldLink")).equals(clazz.getQName())) {
+            OdmaPropertyInfo piDeclaredLegalHold = null;
+            if(declaredProperties != null) {
+                for(OdmaPropertyInfo pi : declaredProperties) {
+                    if(qnameLegalHold.equals(pi.getQName())) {
+                        if(piDeclaredLegalHold == null) {
+                            piDeclaredLegalHold = pi;
+                        } else {
+                            result.add("Declared properties in class have multiple property info objects with qname opendma:LegalHold");
+                        }
+                    }
+                }
+            }
+            if(piDeclaredLegalHold == null) {
+                result.add("Declared properties in class have no property info object with qname opendma:LegalHold");
+            }
+            if(piDeclaredLegalHold != null) {
+                if(!"opendma".equals(piDeclaredLegalHold.getNamespace())) {
+                    result.add("Property info for opendma:LegalHold in declared properties qname namespace is not 'opendma'");
+                }
+                if(!"LegalHold".equals(piDeclaredLegalHold.getName())) {
+                    result.add("Property info for opendma:LegalHold in declared properties qname name is not 'LegalHold'");
+                }
+                if(piDeclaredLegalHold.getDataType() != 10) {
+                    result.add("Property info for opendma:LegalHold in declared properties data type is not '10'");
+                }
+                if(piDeclaredLegalHold.isMultiValue() != false) {
+                    result.add("Property info for opendma:LegalHold in declared properties MultiValue is not 'false'");
+                }
+                if(piDeclaredLegalHold.isReadOnly() != false) {
+                    result.add("Property info for opendma:LegalHold in declared properties ReadOnly is not 'false'");
+                }
+                if(!(new OdmaQName("opendma","LegalHold")).equals(piDeclaredLegalHold.getReferenceClass().getQName())) {
+                    result.add("Property info for opendma:LegalHold in declared properties ReadOnly is not 'false'");
+                }
+                if(piDeclaredLegalHold.isHidden() != false) {
+                    result.add("Property info for opendma:LegalHold in declared properties Hidden is not 'false'");
+                }
+                if(piDeclaredLegalHold.isRequired() != true) {
+                result.add("Property info for opendma:LegalHold in declared properties Required is not 'true'");
+                }
+                if(piDeclaredLegalHold.isSystem() != true) {
+                    result.add("Property info for opendma:LegalHold in declared properties System is not 'true'");
+                }
+            }
+        }
+        OdmaPropertyInfo piAllLegalHold = null;
+        if(allProperties != null) {
+            for(OdmaPropertyInfo pi : allProperties) {
+                if(qnameLegalHold.equals(pi.getQName())) {
+                    if(piAllLegalHold == null) {
+                        piAllLegalHold = pi;
+                    } else {
+                        result.add("All properties in class have multiple property info objects with qname opendma:LegalHold");
+                    }
+                }
+            }
+        }
+        if(piAllLegalHold == null) {
+            result.add("All properties in class have no property info object with qname opendma:LegalHold");
+        }
+        if(piAllLegalHold != null) {
+            if(!"opendma".equals(piAllLegalHold.getNamespace())) {
+                result.add("Property info for opendma:LegalHold in all properties qname namespace is not 'opendma'");
+            }
+            if(!"LegalHold".equals(piAllLegalHold.getName())) {
+                result.add("Property info for opendma:LegalHold in all properties qname name is not 'LegalHold'");
+            }
+            if(piAllLegalHold.getDataType() != 10) {
+                result.add("Property info for opendma:LegalHold in all properties data type is not '10'");
+            }
+            if(piAllLegalHold.isMultiValue() != false) {
+                result.add("Property info for opendma:LegalHold in all properties MultiValue is not 'false'");
+            }
+            if(piAllLegalHold.isReadOnly() != false) {
+                result.add("Property info for opendma:LegalHold in all properties ReadOnly is not 'false'");
+            }
+            if(!(new OdmaQName("opendma","LegalHold")).equals(piAllLegalHold.getReferenceClass().getQName())) {
+                result.add("Property info for opendma:LegalHold in all properties ReadOnly is not 'false'");
+            }
+            if(piAllLegalHold.isHidden() != false) {
+                result.add("Property info for opendma:LegalHold in all properties Hidden is not 'false'");
+            }
+            if(piAllLegalHold.isRequired() != true) {
+                result.add("Property info for opendma:LegalHold in all properties Required is not 'true'");
+            }
+            if(piAllLegalHold.isSystem() != true) {
+                result.add("Property info for opendma:LegalHold in all properties System is not 'true'");
+            }
+        }
+        // opendma:HoldObject
+        OdmaQName qnameHoldObject = new OdmaQName("opendma","HoldObject");
+        try {
+            OdmaProperty propHoldObject = obj.getProperty(qnameHoldObject);
+            if(propHoldObject.getName() == null) {
+                result.add("Property opendma:HoldObject qname is null");
+            }
+            if(!"opendma".equals(propHoldObject.getName().getNamespace())) {
+                result.add("Property opendma:HoldObject qname namespace is not 'opendma', found instead'"+propHoldObject.getName().getNamespace()+"'");
+            }
+            if(!"HoldObject".equals(propHoldObject.getName().getName())) {
+                result.add("Property opendma:HoldObject qname name is not 'HoldObject', found instead'"+propHoldObject.getName().getName()+"'");
+            }
+            if(propHoldObject.getType() != OdmaType.REFERENCE) {
+                result.add("Property opendma:HoldObject type is not 'REFERENCE'");
+            }
+            if(propHoldObject.isMultiValue() != false) {
+                result.add("Property opendma:HoldObject MultiValue is not 'false'");
+            }
+            if(propHoldObject.getValue() == null) {
+                result.add("Property opendma:HoldObject is required but value is null");
+            }
+        } catch(OdmaPropertyNotFoundException pnfe) {
+            result.add("Missing property opendma:HoldObject");
+        }
+        if(clazz != null && (new OdmaQName("opendma","HoldLink")).equals(clazz.getQName())) {
+            OdmaPropertyInfo piDeclaredHoldObject = null;
+            if(declaredProperties != null) {
+                for(OdmaPropertyInfo pi : declaredProperties) {
+                    if(qnameHoldObject.equals(pi.getQName())) {
+                        if(piDeclaredHoldObject == null) {
+                            piDeclaredHoldObject = pi;
+                        } else {
+                            result.add("Declared properties in class have multiple property info objects with qname opendma:HoldObject");
+                        }
+                    }
+                }
+            }
+            if(piDeclaredHoldObject == null) {
+                result.add("Declared properties in class have no property info object with qname opendma:HoldObject");
+            }
+            if(piDeclaredHoldObject != null) {
+                if(!"opendma".equals(piDeclaredHoldObject.getNamespace())) {
+                    result.add("Property info for opendma:HoldObject in declared properties qname namespace is not 'opendma'");
+                }
+                if(!"HoldObject".equals(piDeclaredHoldObject.getName())) {
+                    result.add("Property info for opendma:HoldObject in declared properties qname name is not 'HoldObject'");
+                }
+                if(piDeclaredHoldObject.getDataType() != 10) {
+                    result.add("Property info for opendma:HoldObject in declared properties data type is not '10'");
+                }
+                if(piDeclaredHoldObject.isMultiValue() != false) {
+                    result.add("Property info for opendma:HoldObject in declared properties MultiValue is not 'false'");
+                }
+                if(piDeclaredHoldObject.isReadOnly() != false) {
+                    result.add("Property info for opendma:HoldObject in declared properties ReadOnly is not 'false'");
+                }
+                if(!(new OdmaQName("opendma","Holdable")).equals(piDeclaredHoldObject.getReferenceClass().getQName())) {
+                    result.add("Property info for opendma:HoldObject in declared properties ReadOnly is not 'false'");
+                }
+                if(piDeclaredHoldObject.isHidden() != false) {
+                    result.add("Property info for opendma:HoldObject in declared properties Hidden is not 'false'");
+                }
+                if(piDeclaredHoldObject.isRequired() != true) {
+                result.add("Property info for opendma:HoldObject in declared properties Required is not 'true'");
+                }
+                if(piDeclaredHoldObject.isSystem() != true) {
+                    result.add("Property info for opendma:HoldObject in declared properties System is not 'true'");
+                }
+            }
+        }
+        OdmaPropertyInfo piAllHoldObject = null;
+        if(allProperties != null) {
+            for(OdmaPropertyInfo pi : allProperties) {
+                if(qnameHoldObject.equals(pi.getQName())) {
+                    if(piAllHoldObject == null) {
+                        piAllHoldObject = pi;
+                    } else {
+                        result.add("All properties in class have multiple property info objects with qname opendma:HoldObject");
+                    }
+                }
+            }
+        }
+        if(piAllHoldObject == null) {
+            result.add("All properties in class have no property info object with qname opendma:HoldObject");
+        }
+        if(piAllHoldObject != null) {
+            if(!"opendma".equals(piAllHoldObject.getNamespace())) {
+                result.add("Property info for opendma:HoldObject in all properties qname namespace is not 'opendma'");
+            }
+            if(!"HoldObject".equals(piAllHoldObject.getName())) {
+                result.add("Property info for opendma:HoldObject in all properties qname name is not 'HoldObject'");
+            }
+            if(piAllHoldObject.getDataType() != 10) {
+                result.add("Property info for opendma:HoldObject in all properties data type is not '10'");
+            }
+            if(piAllHoldObject.isMultiValue() != false) {
+                result.add("Property info for opendma:HoldObject in all properties MultiValue is not 'false'");
+            }
+            if(piAllHoldObject.isReadOnly() != false) {
+                result.add("Property info for opendma:HoldObject in all properties ReadOnly is not 'false'");
+            }
+            if(!(new OdmaQName("opendma","Holdable")).equals(piAllHoldObject.getReferenceClass().getQName())) {
+                result.add("Property info for opendma:HoldObject in all properties ReadOnly is not 'false'");
+            }
+            if(piAllHoldObject.isHidden() != false) {
+                result.add("Property info for opendma:HoldObject in all properties Hidden is not 'false'");
+            }
+            if(piAllHoldObject.isRequired() != true) {
+                result.add("Property info for opendma:HoldObject in all properties Required is not 'true'");
+            }
+            if(piAllHoldObject.isSystem() != true) {
+                result.add("Property info for opendma:HoldObject in all properties System is not 'true'");
+            }
+        }
+        return result;
+    }
+
+    public static List<String> verifyOdmaHoldable(OdmaObject obj) {
+        LinkedList<String> result = new LinkedList<>();
+        if(!(obj instanceof OdmaHoldable)) {
+            result.add("Does not implement OdmaHoldable interface");
+        }
+        result.addAll(verifyObjectBaseline(obj));
+        result.addAll(verifyOdmaObject(obj));
+        OdmaClass clazz = obj.getOdmaClass();
+        Iterable<OdmaPropertyInfo> declaredProperties = clazz != null ? clazz.getDeclaredProperties() : null;
+        Iterable<OdmaPropertyInfo> allProperties = clazz != null ? clazz.getProperties() : null;
+        // opendma:AppliedLegalHolds
+        OdmaQName qnameAppliedLegalHolds = new OdmaQName("opendma","AppliedLegalHolds");
+        try {
+            OdmaProperty propAppliedLegalHolds = obj.getProperty(qnameAppliedLegalHolds);
+            if(propAppliedLegalHolds.getName() == null) {
+                result.add("Property opendma:AppliedLegalHolds qname is null");
+            }
+            if(!"opendma".equals(propAppliedLegalHolds.getName().getNamespace())) {
+                result.add("Property opendma:AppliedLegalHolds qname namespace is not 'opendma', found instead'"+propAppliedLegalHolds.getName().getNamespace()+"'");
+            }
+            if(!"AppliedLegalHolds".equals(propAppliedLegalHolds.getName().getName())) {
+                result.add("Property opendma:AppliedLegalHolds qname name is not 'AppliedLegalHolds', found instead'"+propAppliedLegalHolds.getName().getName()+"'");
+            }
+            if(propAppliedLegalHolds.getType() != OdmaType.REFERENCE) {
+                result.add("Property opendma:AppliedLegalHolds type is not 'REFERENCE'");
+            }
+            if(propAppliedLegalHolds.isMultiValue() != true) {
+                result.add("Property opendma:AppliedLegalHolds MultiValue is not 'true'");
+            }
+            if(!propAppliedLegalHolds.isReadOnly()) {
+                result.add("Property opendma:AppliedLegalHolds ReadOnly must be 'true'");
+            }
+            if(propAppliedLegalHolds.getValue() == null) {
+                result.add("Property opendma:AppliedLegalHolds is multi-valued but value is null");
+            }
+        } catch(OdmaPropertyNotFoundException pnfe) {
+            result.add("Missing property opendma:AppliedLegalHolds");
+        }
+        if(clazz != null && (new OdmaQName("opendma","Holdable")).equals(clazz.getQName())) {
+            OdmaPropertyInfo piDeclaredAppliedLegalHolds = null;
+            if(declaredProperties != null) {
+                for(OdmaPropertyInfo pi : declaredProperties) {
+                    if(qnameAppliedLegalHolds.equals(pi.getQName())) {
+                        if(piDeclaredAppliedLegalHolds == null) {
+                            piDeclaredAppliedLegalHolds = pi;
+                        } else {
+                            result.add("Declared properties in class have multiple property info objects with qname opendma:AppliedLegalHolds");
+                        }
+                    }
+                }
+            }
+            if(piDeclaredAppliedLegalHolds == null) {
+                result.add("Declared properties in class have no property info object with qname opendma:AppliedLegalHolds");
+            }
+            if(piDeclaredAppliedLegalHolds != null) {
+                if(!"opendma".equals(piDeclaredAppliedLegalHolds.getNamespace())) {
+                    result.add("Property info for opendma:AppliedLegalHolds in declared properties qname namespace is not 'opendma'");
+                }
+                if(!"AppliedLegalHolds".equals(piDeclaredAppliedLegalHolds.getName())) {
+                    result.add("Property info for opendma:AppliedLegalHolds in declared properties qname name is not 'AppliedLegalHolds'");
+                }
+                if(piDeclaredAppliedLegalHolds.getDataType() != 10) {
+                    result.add("Property info for opendma:AppliedLegalHolds in declared properties data type is not '10'");
+                }
+                if(piDeclaredAppliedLegalHolds.isMultiValue() != true) {
+                    result.add("Property info for opendma:AppliedLegalHolds in declared properties MultiValue is not 'true'");
+                }
+                if(piDeclaredAppliedLegalHolds.isReadOnly() != true) {
+                    result.add("Property info for opendma:AppliedLegalHolds in declared properties ReadOnly is not 'true'");
+                }
+                if(!(new OdmaQName("opendma","LegalHold")).equals(piDeclaredAppliedLegalHolds.getReferenceClass().getQName())) {
+                    result.add("Property info for opendma:AppliedLegalHolds in declared properties ReadOnly is not 'true'");
+                }
+                if(piDeclaredAppliedLegalHolds.isHidden() != false) {
+                    result.add("Property info for opendma:AppliedLegalHolds in declared properties Hidden is not 'false'");
+                }
+                if(piDeclaredAppliedLegalHolds.isRequired() != false) {
+                result.add("Property info for opendma:AppliedLegalHolds in declared properties Required is not 'false'");
+                }
+                if(piDeclaredAppliedLegalHolds.isSystem() != true) {
+                    result.add("Property info for opendma:AppliedLegalHolds in declared properties System is not 'true'");
+                }
+            }
+        }
+        OdmaPropertyInfo piAllAppliedLegalHolds = null;
+        if(allProperties != null) {
+            for(OdmaPropertyInfo pi : allProperties) {
+                if(qnameAppliedLegalHolds.equals(pi.getQName())) {
+                    if(piAllAppliedLegalHolds == null) {
+                        piAllAppliedLegalHolds = pi;
+                    } else {
+                        result.add("All properties in class have multiple property info objects with qname opendma:AppliedLegalHolds");
+                    }
+                }
+            }
+        }
+        if(piAllAppliedLegalHolds == null) {
+            result.add("All properties in class have no property info object with qname opendma:AppliedLegalHolds");
+        }
+        if(piAllAppliedLegalHolds != null) {
+            if(!"opendma".equals(piAllAppliedLegalHolds.getNamespace())) {
+                result.add("Property info for opendma:AppliedLegalHolds in all properties qname namespace is not 'opendma'");
+            }
+            if(!"AppliedLegalHolds".equals(piAllAppliedLegalHolds.getName())) {
+                result.add("Property info for opendma:AppliedLegalHolds in all properties qname name is not 'AppliedLegalHolds'");
+            }
+            if(piAllAppliedLegalHolds.getDataType() != 10) {
+                result.add("Property info for opendma:AppliedLegalHolds in all properties data type is not '10'");
+            }
+            if(piAllAppliedLegalHolds.isMultiValue() != true) {
+                result.add("Property info for opendma:AppliedLegalHolds in all properties MultiValue is not 'true'");
+            }
+            if(piAllAppliedLegalHolds.isReadOnly() != true) {
+                result.add("Property info for opendma:AppliedLegalHolds in all properties ReadOnly is not 'true'");
+            }
+            if(!(new OdmaQName("opendma","LegalHold")).equals(piAllAppliedLegalHolds.getReferenceClass().getQName())) {
+                result.add("Property info for opendma:AppliedLegalHolds in all properties ReadOnly is not 'true'");
+            }
+            if(piAllAppliedLegalHolds.isHidden() != false) {
+                result.add("Property info for opendma:AppliedLegalHolds in all properties Hidden is not 'false'");
+            }
+            if(piAllAppliedLegalHolds.isRequired() != false) {
+                result.add("Property info for opendma:AppliedLegalHolds in all properties Required is not 'false'");
+            }
+            if(piAllAppliedLegalHolds.isSystem() != true) {
+                result.add("Property info for opendma:AppliedLegalHolds in all properties System is not 'true'");
+            }
+        }
+        // opendma:LegalHoldLinks
+        OdmaQName qnameLegalHoldLinks = new OdmaQName("opendma","LegalHoldLinks");
+        try {
+            OdmaProperty propLegalHoldLinks = obj.getProperty(qnameLegalHoldLinks);
+            if(propLegalHoldLinks.getName() == null) {
+                result.add("Property opendma:LegalHoldLinks qname is null");
+            }
+            if(!"opendma".equals(propLegalHoldLinks.getName().getNamespace())) {
+                result.add("Property opendma:LegalHoldLinks qname namespace is not 'opendma', found instead'"+propLegalHoldLinks.getName().getNamespace()+"'");
+            }
+            if(!"LegalHoldLinks".equals(propLegalHoldLinks.getName().getName())) {
+                result.add("Property opendma:LegalHoldLinks qname name is not 'LegalHoldLinks', found instead'"+propLegalHoldLinks.getName().getName()+"'");
+            }
+            if(propLegalHoldLinks.getType() != OdmaType.REFERENCE) {
+                result.add("Property opendma:LegalHoldLinks type is not 'REFERENCE'");
+            }
+            if(propLegalHoldLinks.isMultiValue() != true) {
+                result.add("Property opendma:LegalHoldLinks MultiValue is not 'true'");
+            }
+            if(!propLegalHoldLinks.isReadOnly()) {
+                result.add("Property opendma:LegalHoldLinks ReadOnly must be 'true'");
+            }
+            if(propLegalHoldLinks.getValue() == null) {
+                result.add("Property opendma:LegalHoldLinks is multi-valued but value is null");
+            }
+        } catch(OdmaPropertyNotFoundException pnfe) {
+            result.add("Missing property opendma:LegalHoldLinks");
+        }
+        if(clazz != null && (new OdmaQName("opendma","Holdable")).equals(clazz.getQName())) {
+            OdmaPropertyInfo piDeclaredLegalHoldLinks = null;
+            if(declaredProperties != null) {
+                for(OdmaPropertyInfo pi : declaredProperties) {
+                    if(qnameLegalHoldLinks.equals(pi.getQName())) {
+                        if(piDeclaredLegalHoldLinks == null) {
+                            piDeclaredLegalHoldLinks = pi;
+                        } else {
+                            result.add("Declared properties in class have multiple property info objects with qname opendma:LegalHoldLinks");
+                        }
+                    }
+                }
+            }
+            if(piDeclaredLegalHoldLinks == null) {
+                result.add("Declared properties in class have no property info object with qname opendma:LegalHoldLinks");
+            }
+            if(piDeclaredLegalHoldLinks != null) {
+                if(!"opendma".equals(piDeclaredLegalHoldLinks.getNamespace())) {
+                    result.add("Property info for opendma:LegalHoldLinks in declared properties qname namespace is not 'opendma'");
+                }
+                if(!"LegalHoldLinks".equals(piDeclaredLegalHoldLinks.getName())) {
+                    result.add("Property info for opendma:LegalHoldLinks in declared properties qname name is not 'LegalHoldLinks'");
+                }
+                if(piDeclaredLegalHoldLinks.getDataType() != 10) {
+                    result.add("Property info for opendma:LegalHoldLinks in declared properties data type is not '10'");
+                }
+                if(piDeclaredLegalHoldLinks.isMultiValue() != true) {
+                    result.add("Property info for opendma:LegalHoldLinks in declared properties MultiValue is not 'true'");
+                }
+                if(piDeclaredLegalHoldLinks.isReadOnly() != true) {
+                    result.add("Property info for opendma:LegalHoldLinks in declared properties ReadOnly is not 'true'");
+                }
+                if(!(new OdmaQName("opendma","HoldLink")).equals(piDeclaredLegalHoldLinks.getReferenceClass().getQName())) {
+                    result.add("Property info for opendma:LegalHoldLinks in declared properties ReadOnly is not 'true'");
+                }
+                if(piDeclaredLegalHoldLinks.isHidden() != false) {
+                    result.add("Property info for opendma:LegalHoldLinks in declared properties Hidden is not 'false'");
+                }
+                if(piDeclaredLegalHoldLinks.isRequired() != false) {
+                result.add("Property info for opendma:LegalHoldLinks in declared properties Required is not 'false'");
+                }
+                if(piDeclaredLegalHoldLinks.isSystem() != true) {
+                    result.add("Property info for opendma:LegalHoldLinks in declared properties System is not 'true'");
+                }
+            }
+        }
+        OdmaPropertyInfo piAllLegalHoldLinks = null;
+        if(allProperties != null) {
+            for(OdmaPropertyInfo pi : allProperties) {
+                if(qnameLegalHoldLinks.equals(pi.getQName())) {
+                    if(piAllLegalHoldLinks == null) {
+                        piAllLegalHoldLinks = pi;
+                    } else {
+                        result.add("All properties in class have multiple property info objects with qname opendma:LegalHoldLinks");
+                    }
+                }
+            }
+        }
+        if(piAllLegalHoldLinks == null) {
+            result.add("All properties in class have no property info object with qname opendma:LegalHoldLinks");
+        }
+        if(piAllLegalHoldLinks != null) {
+            if(!"opendma".equals(piAllLegalHoldLinks.getNamespace())) {
+                result.add("Property info for opendma:LegalHoldLinks in all properties qname namespace is not 'opendma'");
+            }
+            if(!"LegalHoldLinks".equals(piAllLegalHoldLinks.getName())) {
+                result.add("Property info for opendma:LegalHoldLinks in all properties qname name is not 'LegalHoldLinks'");
+            }
+            if(piAllLegalHoldLinks.getDataType() != 10) {
+                result.add("Property info for opendma:LegalHoldLinks in all properties data type is not '10'");
+            }
+            if(piAllLegalHoldLinks.isMultiValue() != true) {
+                result.add("Property info for opendma:LegalHoldLinks in all properties MultiValue is not 'true'");
+            }
+            if(piAllLegalHoldLinks.isReadOnly() != true) {
+                result.add("Property info for opendma:LegalHoldLinks in all properties ReadOnly is not 'true'");
+            }
+            if(!(new OdmaQName("opendma","HoldLink")).equals(piAllLegalHoldLinks.getReferenceClass().getQName())) {
+                result.add("Property info for opendma:LegalHoldLinks in all properties ReadOnly is not 'true'");
+            }
+            if(piAllLegalHoldLinks.isHidden() != false) {
+                result.add("Property info for opendma:LegalHoldLinks in all properties Hidden is not 'false'");
+            }
+            if(piAllLegalHoldLinks.isRequired() != false) {
+                result.add("Property info for opendma:LegalHoldLinks in all properties Required is not 'false'");
+            }
+            if(piAllLegalHoldLinks.isSystem() != true) {
+                result.add("Property info for opendma:LegalHoldLinks in all properties System is not 'true'");
+            }
+        }
+        return result;
+    }
+
+    public static List<String> verifyOdmaNote(OdmaObject obj) {
+        LinkedList<String> result = new LinkedList<>();
+        if(!(obj instanceof OdmaNote)) {
+            result.add("Does not implement OdmaNote interface");
+        }
+        result.addAll(verifyObjectBaseline(obj));
+        result.addAll(verifyOdmaObject(obj));
+        OdmaClass clazz = obj.getOdmaClass();
+        Iterable<OdmaPropertyInfo> declaredProperties = clazz != null ? clazz.getDeclaredProperties() : null;
+        Iterable<OdmaPropertyInfo> allProperties = clazz != null ? clazz.getProperties() : null;
+        // opendma:NoteText
+        OdmaQName qnameNoteText = new OdmaQName("opendma","NoteText");
+        try {
+            OdmaProperty propNoteText = obj.getProperty(qnameNoteText);
+            if(propNoteText.getName() == null) {
+                result.add("Property opendma:NoteText qname is null");
+            }
+            if(!"opendma".equals(propNoteText.getName().getNamespace())) {
+                result.add("Property opendma:NoteText qname namespace is not 'opendma', found instead'"+propNoteText.getName().getNamespace()+"'");
+            }
+            if(!"NoteText".equals(propNoteText.getName().getName())) {
+                result.add("Property opendma:NoteText qname name is not 'NoteText', found instead'"+propNoteText.getName().getName()+"'");
+            }
+            if(propNoteText.getType() != OdmaType.STRING) {
+                result.add("Property opendma:NoteText type is not 'STRING'");
+            }
+            if(propNoteText.isMultiValue() != false) {
+                result.add("Property opendma:NoteText MultiValue is not 'false'");
+            }
+        } catch(OdmaPropertyNotFoundException pnfe) {
+            result.add("Missing property opendma:NoteText");
+        }
+        if(clazz != null && (new OdmaQName("opendma","Note")).equals(clazz.getQName())) {
+            OdmaPropertyInfo piDeclaredNoteText = null;
+            if(declaredProperties != null) {
+                for(OdmaPropertyInfo pi : declaredProperties) {
+                    if(qnameNoteText.equals(pi.getQName())) {
+                        if(piDeclaredNoteText == null) {
+                            piDeclaredNoteText = pi;
+                        } else {
+                            result.add("Declared properties in class have multiple property info objects with qname opendma:NoteText");
+                        }
+                    }
+                }
+            }
+            if(piDeclaredNoteText == null) {
+                result.add("Declared properties in class have no property info object with qname opendma:NoteText");
+            }
+            if(piDeclaredNoteText != null) {
+                if(!"opendma".equals(piDeclaredNoteText.getNamespace())) {
+                    result.add("Property info for opendma:NoteText in declared properties qname namespace is not 'opendma'");
+                }
+                if(!"NoteText".equals(piDeclaredNoteText.getName())) {
+                    result.add("Property info for opendma:NoteText in declared properties qname name is not 'NoteText'");
+                }
+                if(piDeclaredNoteText.getDataType() != 1) {
+                    result.add("Property info for opendma:NoteText in declared properties data type is not '1'");
+                }
+                if(piDeclaredNoteText.isMultiValue() != false) {
+                    result.add("Property info for opendma:NoteText in declared properties MultiValue is not 'false'");
+                }
+                if(piDeclaredNoteText.isReadOnly() != false) {
+                    result.add("Property info for opendma:NoteText in declared properties ReadOnly is not 'false'");
+                }
+                if(piDeclaredNoteText.isHidden() != false) {
+                    result.add("Property info for opendma:NoteText in declared properties Hidden is not 'false'");
+                }
+                if(piDeclaredNoteText.isRequired() != false) {
+                result.add("Property info for opendma:NoteText in declared properties Required is not 'false'");
+                }
+                if(piDeclaredNoteText.isSystem() != true) {
+                    result.add("Property info for opendma:NoteText in declared properties System is not 'true'");
+                }
+            }
+        }
+        OdmaPropertyInfo piAllNoteText = null;
+        if(allProperties != null) {
+            for(OdmaPropertyInfo pi : allProperties) {
+                if(qnameNoteText.equals(pi.getQName())) {
+                    if(piAllNoteText == null) {
+                        piAllNoteText = pi;
+                    } else {
+                        result.add("All properties in class have multiple property info objects with qname opendma:NoteText");
+                    }
+                }
+            }
+        }
+        if(piAllNoteText == null) {
+            result.add("All properties in class have no property info object with qname opendma:NoteText");
+        }
+        if(piAllNoteText != null) {
+            if(!"opendma".equals(piAllNoteText.getNamespace())) {
+                result.add("Property info for opendma:NoteText in all properties qname namespace is not 'opendma'");
+            }
+            if(!"NoteText".equals(piAllNoteText.getName())) {
+                result.add("Property info for opendma:NoteText in all properties qname name is not 'NoteText'");
+            }
+            if(piAllNoteText.getDataType() != 1) {
+                result.add("Property info for opendma:NoteText in all properties data type is not '1'");
+            }
+            if(piAllNoteText.isMultiValue() != false) {
+                result.add("Property info for opendma:NoteText in all properties MultiValue is not 'false'");
+            }
+            if(piAllNoteText.isReadOnly() != false) {
+                result.add("Property info for opendma:NoteText in all properties ReadOnly is not 'false'");
+            }
+            if(piAllNoteText.isHidden() != false) {
+                result.add("Property info for opendma:NoteText in all properties Hidden is not 'false'");
+            }
+            if(piAllNoteText.isRequired() != false) {
+                result.add("Property info for opendma:NoteText in all properties Required is not 'false'");
+            }
+            if(piAllNoteText.isSystem() != true) {
+                result.add("Property info for opendma:NoteText in all properties System is not 'true'");
+            }
+        }
+        // opendma:NoteOrder
+        OdmaQName qnameNoteOrder = new OdmaQName("opendma","NoteOrder");
+        try {
+            OdmaProperty propNoteOrder = obj.getProperty(qnameNoteOrder);
+            if(propNoteOrder.getName() == null) {
+                result.add("Property opendma:NoteOrder qname is null");
+            }
+            if(!"opendma".equals(propNoteOrder.getName().getNamespace())) {
+                result.add("Property opendma:NoteOrder qname namespace is not 'opendma', found instead'"+propNoteOrder.getName().getNamespace()+"'");
+            }
+            if(!"NoteOrder".equals(propNoteOrder.getName().getName())) {
+                result.add("Property opendma:NoteOrder qname name is not 'NoteOrder', found instead'"+propNoteOrder.getName().getName()+"'");
+            }
+            if(propNoteOrder.getType() != OdmaType.INTEGER) {
+                result.add("Property opendma:NoteOrder type is not 'INTEGER'");
+            }
+            if(propNoteOrder.isMultiValue() != false) {
+                result.add("Property opendma:NoteOrder MultiValue is not 'false'");
+            }
+            if(propNoteOrder.getValue() == null) {
+                result.add("Property opendma:NoteOrder is required but value is null");
+            }
+        } catch(OdmaPropertyNotFoundException pnfe) {
+            result.add("Missing property opendma:NoteOrder");
+        }
+        if(clazz != null && (new OdmaQName("opendma","Note")).equals(clazz.getQName())) {
+            OdmaPropertyInfo piDeclaredNoteOrder = null;
+            if(declaredProperties != null) {
+                for(OdmaPropertyInfo pi : declaredProperties) {
+                    if(qnameNoteOrder.equals(pi.getQName())) {
+                        if(piDeclaredNoteOrder == null) {
+                            piDeclaredNoteOrder = pi;
+                        } else {
+                            result.add("Declared properties in class have multiple property info objects with qname opendma:NoteOrder");
+                        }
+                    }
+                }
+            }
+            if(piDeclaredNoteOrder == null) {
+                result.add("Declared properties in class have no property info object with qname opendma:NoteOrder");
+            }
+            if(piDeclaredNoteOrder != null) {
+                if(!"opendma".equals(piDeclaredNoteOrder.getNamespace())) {
+                    result.add("Property info for opendma:NoteOrder in declared properties qname namespace is not 'opendma'");
+                }
+                if(!"NoteOrder".equals(piDeclaredNoteOrder.getName())) {
+                    result.add("Property info for opendma:NoteOrder in declared properties qname name is not 'NoteOrder'");
+                }
+                if(piDeclaredNoteOrder.getDataType() != 2) {
+                    result.add("Property info for opendma:NoteOrder in declared properties data type is not '2'");
+                }
+                if(piDeclaredNoteOrder.isMultiValue() != false) {
+                    result.add("Property info for opendma:NoteOrder in declared properties MultiValue is not 'false'");
+                }
+                if(piDeclaredNoteOrder.isReadOnly() != false) {
+                    result.add("Property info for opendma:NoteOrder in declared properties ReadOnly is not 'false'");
+                }
+                if(piDeclaredNoteOrder.isHidden() != false) {
+                    result.add("Property info for opendma:NoteOrder in declared properties Hidden is not 'false'");
+                }
+                if(piDeclaredNoteOrder.isRequired() != true) {
+                result.add("Property info for opendma:NoteOrder in declared properties Required is not 'true'");
+                }
+                if(piDeclaredNoteOrder.isSystem() != true) {
+                    result.add("Property info for opendma:NoteOrder in declared properties System is not 'true'");
+                }
+            }
+        }
+        OdmaPropertyInfo piAllNoteOrder = null;
+        if(allProperties != null) {
+            for(OdmaPropertyInfo pi : allProperties) {
+                if(qnameNoteOrder.equals(pi.getQName())) {
+                    if(piAllNoteOrder == null) {
+                        piAllNoteOrder = pi;
+                    } else {
+                        result.add("All properties in class have multiple property info objects with qname opendma:NoteOrder");
+                    }
+                }
+            }
+        }
+        if(piAllNoteOrder == null) {
+            result.add("All properties in class have no property info object with qname opendma:NoteOrder");
+        }
+        if(piAllNoteOrder != null) {
+            if(!"opendma".equals(piAllNoteOrder.getNamespace())) {
+                result.add("Property info for opendma:NoteOrder in all properties qname namespace is not 'opendma'");
+            }
+            if(!"NoteOrder".equals(piAllNoteOrder.getName())) {
+                result.add("Property info for opendma:NoteOrder in all properties qname name is not 'NoteOrder'");
+            }
+            if(piAllNoteOrder.getDataType() != 2) {
+                result.add("Property info for opendma:NoteOrder in all properties data type is not '2'");
+            }
+            if(piAllNoteOrder.isMultiValue() != false) {
+                result.add("Property info for opendma:NoteOrder in all properties MultiValue is not 'false'");
+            }
+            if(piAllNoteOrder.isReadOnly() != false) {
+                result.add("Property info for opendma:NoteOrder in all properties ReadOnly is not 'false'");
+            }
+            if(piAllNoteOrder.isHidden() != false) {
+                result.add("Property info for opendma:NoteOrder in all properties Hidden is not 'false'");
+            }
+            if(piAllNoteOrder.isRequired() != true) {
+                result.add("Property info for opendma:NoteOrder in all properties Required is not 'true'");
+            }
+            if(piAllNoteOrder.isSystem() != true) {
+                result.add("Property info for opendma:NoteOrder in all properties System is not 'true'");
+            }
+        }
+        return result;
+    }
+
+    public static List<String> verifyOdmaCommentable(OdmaObject obj) {
+        LinkedList<String> result = new LinkedList<>();
+        if(!(obj instanceof OdmaCommentable)) {
+            result.add("Does not implement OdmaCommentable interface");
+        }
+        result.addAll(verifyObjectBaseline(obj));
+        result.addAll(verifyOdmaObject(obj));
+        OdmaClass clazz = obj.getOdmaClass();
+        Iterable<OdmaPropertyInfo> declaredProperties = clazz != null ? clazz.getDeclaredProperties() : null;
+        Iterable<OdmaPropertyInfo> allProperties = clazz != null ? clazz.getProperties() : null;
+        // opendma:Notes
+        OdmaQName qnameNotes = new OdmaQName("opendma","Notes");
+        try {
+            OdmaProperty propNotes = obj.getProperty(qnameNotes);
+            if(propNotes.getName() == null) {
+                result.add("Property opendma:Notes qname is null");
+            }
+            if(!"opendma".equals(propNotes.getName().getNamespace())) {
+                result.add("Property opendma:Notes qname namespace is not 'opendma', found instead'"+propNotes.getName().getNamespace()+"'");
+            }
+            if(!"Notes".equals(propNotes.getName().getName())) {
+                result.add("Property opendma:Notes qname name is not 'Notes', found instead'"+propNotes.getName().getName()+"'");
+            }
+            if(propNotes.getType() != OdmaType.REFERENCE) {
+                result.add("Property opendma:Notes type is not 'REFERENCE'");
+            }
+            if(propNotes.isMultiValue() != true) {
+                result.add("Property opendma:Notes MultiValue is not 'true'");
+            }
+            if(!propNotes.isReadOnly()) {
+                result.add("Property opendma:Notes ReadOnly must be 'true'");
+            }
+            if(propNotes.getValue() == null) {
+                result.add("Property opendma:Notes is multi-valued but value is null");
+            }
+        } catch(OdmaPropertyNotFoundException pnfe) {
+            result.add("Missing property opendma:Notes");
+        }
+        if(clazz != null && (new OdmaQName("opendma","Commentable")).equals(clazz.getQName())) {
+            OdmaPropertyInfo piDeclaredNotes = null;
+            if(declaredProperties != null) {
+                for(OdmaPropertyInfo pi : declaredProperties) {
+                    if(qnameNotes.equals(pi.getQName())) {
+                        if(piDeclaredNotes == null) {
+                            piDeclaredNotes = pi;
+                        } else {
+                            result.add("Declared properties in class have multiple property info objects with qname opendma:Notes");
+                        }
+                    }
+                }
+            }
+            if(piDeclaredNotes == null) {
+                result.add("Declared properties in class have no property info object with qname opendma:Notes");
+            }
+            if(piDeclaredNotes != null) {
+                if(!"opendma".equals(piDeclaredNotes.getNamespace())) {
+                    result.add("Property info for opendma:Notes in declared properties qname namespace is not 'opendma'");
+                }
+                if(!"Notes".equals(piDeclaredNotes.getName())) {
+                    result.add("Property info for opendma:Notes in declared properties qname name is not 'Notes'");
+                }
+                if(piDeclaredNotes.getDataType() != 10) {
+                    result.add("Property info for opendma:Notes in declared properties data type is not '10'");
+                }
+                if(piDeclaredNotes.isMultiValue() != true) {
+                    result.add("Property info for opendma:Notes in declared properties MultiValue is not 'true'");
+                }
+                if(piDeclaredNotes.isReadOnly() != true) {
+                    result.add("Property info for opendma:Notes in declared properties ReadOnly is not 'true'");
+                }
+                if(!(new OdmaQName("opendma","Note")).equals(piDeclaredNotes.getReferenceClass().getQName())) {
+                    result.add("Property info for opendma:Notes in declared properties ReadOnly is not 'true'");
+                }
+                if(piDeclaredNotes.isHidden() != false) {
+                    result.add("Property info for opendma:Notes in declared properties Hidden is not 'false'");
+                }
+                if(piDeclaredNotes.isRequired() != false) {
+                result.add("Property info for opendma:Notes in declared properties Required is not 'false'");
+                }
+                if(piDeclaredNotes.isSystem() != true) {
+                    result.add("Property info for opendma:Notes in declared properties System is not 'true'");
+                }
+            }
+        }
+        OdmaPropertyInfo piAllNotes = null;
+        if(allProperties != null) {
+            for(OdmaPropertyInfo pi : allProperties) {
+                if(qnameNotes.equals(pi.getQName())) {
+                    if(piAllNotes == null) {
+                        piAllNotes = pi;
+                    } else {
+                        result.add("All properties in class have multiple property info objects with qname opendma:Notes");
+                    }
+                }
+            }
+        }
+        if(piAllNotes == null) {
+            result.add("All properties in class have no property info object with qname opendma:Notes");
+        }
+        if(piAllNotes != null) {
+            if(!"opendma".equals(piAllNotes.getNamespace())) {
+                result.add("Property info for opendma:Notes in all properties qname namespace is not 'opendma'");
+            }
+            if(!"Notes".equals(piAllNotes.getName())) {
+                result.add("Property info for opendma:Notes in all properties qname name is not 'Notes'");
+            }
+            if(piAllNotes.getDataType() != 10) {
+                result.add("Property info for opendma:Notes in all properties data type is not '10'");
+            }
+            if(piAllNotes.isMultiValue() != true) {
+                result.add("Property info for opendma:Notes in all properties MultiValue is not 'true'");
+            }
+            if(piAllNotes.isReadOnly() != true) {
+                result.add("Property info for opendma:Notes in all properties ReadOnly is not 'true'");
+            }
+            if(!(new OdmaQName("opendma","Note")).equals(piAllNotes.getReferenceClass().getQName())) {
+                result.add("Property info for opendma:Notes in all properties ReadOnly is not 'true'");
+            }
+            if(piAllNotes.isHidden() != false) {
+                result.add("Property info for opendma:Notes in all properties Hidden is not 'false'");
+            }
+            if(piAllNotes.isRequired() != false) {
+                result.add("Property info for opendma:Notes in all properties Required is not 'false'");
+            }
+            if(piAllNotes.isSystem() != true) {
+                result.add("Property info for opendma:Notes in all properties System is not 'true'");
+            }
+        }
+        return result;
+    }
+
+    public static List<String> verifyOdmaAnnotation(OdmaObject obj) {
+        LinkedList<String> result = new LinkedList<>();
+        if(!(obj instanceof OdmaAnnotation)) {
+            result.add("Does not implement OdmaAnnotation interface");
+        }
+        result.addAll(verifyObjectBaseline(obj));
+        result.addAll(verifyOdmaObject(obj));
+        OdmaClass clazz = obj.getOdmaClass();
+        Iterable<OdmaPropertyInfo> declaredProperties = clazz != null ? clazz.getDeclaredProperties() : null;
+        Iterable<OdmaPropertyInfo> allProperties = clazz != null ? clazz.getProperties() : null;
+        // opendma:AnnotatedContent
+        OdmaQName qnameAnnotatedContent = new OdmaQName("opendma","AnnotatedContent");
+        try {
+            OdmaProperty propAnnotatedContent = obj.getProperty(qnameAnnotatedContent);
+            if(propAnnotatedContent.getName() == null) {
+                result.add("Property opendma:AnnotatedContent qname is null");
+            }
+            if(!"opendma".equals(propAnnotatedContent.getName().getNamespace())) {
+                result.add("Property opendma:AnnotatedContent qname namespace is not 'opendma', found instead'"+propAnnotatedContent.getName().getNamespace()+"'");
+            }
+            if(!"AnnotatedContent".equals(propAnnotatedContent.getName().getName())) {
+                result.add("Property opendma:AnnotatedContent qname name is not 'AnnotatedContent', found instead'"+propAnnotatedContent.getName().getName()+"'");
+            }
+            if(propAnnotatedContent.getType() != OdmaType.REFERENCE) {
+                result.add("Property opendma:AnnotatedContent type is not 'REFERENCE'");
+            }
+            if(propAnnotatedContent.isMultiValue() != false) {
+                result.add("Property opendma:AnnotatedContent MultiValue is not 'false'");
+            }
+        } catch(OdmaPropertyNotFoundException pnfe) {
+            result.add("Missing property opendma:AnnotatedContent");
+        }
+        if(clazz != null && (new OdmaQName("opendma","Annotation")).equals(clazz.getQName())) {
+            OdmaPropertyInfo piDeclaredAnnotatedContent = null;
+            if(declaredProperties != null) {
+                for(OdmaPropertyInfo pi : declaredProperties) {
+                    if(qnameAnnotatedContent.equals(pi.getQName())) {
+                        if(piDeclaredAnnotatedContent == null) {
+                            piDeclaredAnnotatedContent = pi;
+                        } else {
+                            result.add("Declared properties in class have multiple property info objects with qname opendma:AnnotatedContent");
+                        }
+                    }
+                }
+            }
+            if(piDeclaredAnnotatedContent == null) {
+                result.add("Declared properties in class have no property info object with qname opendma:AnnotatedContent");
+            }
+            if(piDeclaredAnnotatedContent != null) {
+                if(!"opendma".equals(piDeclaredAnnotatedContent.getNamespace())) {
+                    result.add("Property info for opendma:AnnotatedContent in declared properties qname namespace is not 'opendma'");
+                }
+                if(!"AnnotatedContent".equals(piDeclaredAnnotatedContent.getName())) {
+                    result.add("Property info for opendma:AnnotatedContent in declared properties qname name is not 'AnnotatedContent'");
+                }
+                if(piDeclaredAnnotatedContent.getDataType() != 10) {
+                    result.add("Property info for opendma:AnnotatedContent in declared properties data type is not '10'");
+                }
+                if(piDeclaredAnnotatedContent.isMultiValue() != false) {
+                    result.add("Property info for opendma:AnnotatedContent in declared properties MultiValue is not 'false'");
+                }
+                if(piDeclaredAnnotatedContent.isReadOnly() != false) {
+                    result.add("Property info for opendma:AnnotatedContent in declared properties ReadOnly is not 'false'");
+                }
+                if(!(new OdmaQName("opendma","ContentElement")).equals(piDeclaredAnnotatedContent.getReferenceClass().getQName())) {
+                    result.add("Property info for opendma:AnnotatedContent in declared properties ReadOnly is not 'false'");
+                }
+                if(piDeclaredAnnotatedContent.isHidden() != false) {
+                    result.add("Property info for opendma:AnnotatedContent in declared properties Hidden is not 'false'");
+                }
+                if(piDeclaredAnnotatedContent.isRequired() != false) {
+                result.add("Property info for opendma:AnnotatedContent in declared properties Required is not 'false'");
+                }
+                if(piDeclaredAnnotatedContent.isSystem() != true) {
+                    result.add("Property info for opendma:AnnotatedContent in declared properties System is not 'true'");
+                }
+            }
+        }
+        OdmaPropertyInfo piAllAnnotatedContent = null;
+        if(allProperties != null) {
+            for(OdmaPropertyInfo pi : allProperties) {
+                if(qnameAnnotatedContent.equals(pi.getQName())) {
+                    if(piAllAnnotatedContent == null) {
+                        piAllAnnotatedContent = pi;
+                    } else {
+                        result.add("All properties in class have multiple property info objects with qname opendma:AnnotatedContent");
+                    }
+                }
+            }
+        }
+        if(piAllAnnotatedContent == null) {
+            result.add("All properties in class have no property info object with qname opendma:AnnotatedContent");
+        }
+        if(piAllAnnotatedContent != null) {
+            if(!"opendma".equals(piAllAnnotatedContent.getNamespace())) {
+                result.add("Property info for opendma:AnnotatedContent in all properties qname namespace is not 'opendma'");
+            }
+            if(!"AnnotatedContent".equals(piAllAnnotatedContent.getName())) {
+                result.add("Property info for opendma:AnnotatedContent in all properties qname name is not 'AnnotatedContent'");
+            }
+            if(piAllAnnotatedContent.getDataType() != 10) {
+                result.add("Property info for opendma:AnnotatedContent in all properties data type is not '10'");
+            }
+            if(piAllAnnotatedContent.isMultiValue() != false) {
+                result.add("Property info for opendma:AnnotatedContent in all properties MultiValue is not 'false'");
+            }
+            if(piAllAnnotatedContent.isReadOnly() != false) {
+                result.add("Property info for opendma:AnnotatedContent in all properties ReadOnly is not 'false'");
+            }
+            if(!(new OdmaQName("opendma","ContentElement")).equals(piAllAnnotatedContent.getReferenceClass().getQName())) {
+                result.add("Property info for opendma:AnnotatedContent in all properties ReadOnly is not 'false'");
+            }
+            if(piAllAnnotatedContent.isHidden() != false) {
+                result.add("Property info for opendma:AnnotatedContent in all properties Hidden is not 'false'");
+            }
+            if(piAllAnnotatedContent.isRequired() != false) {
+                result.add("Property info for opendma:AnnotatedContent in all properties Required is not 'false'");
+            }
+            if(piAllAnnotatedContent.isSystem() != true) {
+                result.add("Property info for opendma:AnnotatedContent in all properties System is not 'true'");
+            }
+        }
+        // opendma:AnnotationData
+        OdmaQName qnameAnnotationData = new OdmaQName("opendma","AnnotationData");
+        try {
+            OdmaProperty propAnnotationData = obj.getProperty(qnameAnnotationData);
+            if(propAnnotationData.getName() == null) {
+                result.add("Property opendma:AnnotationData qname is null");
+            }
+            if(!"opendma".equals(propAnnotationData.getName().getNamespace())) {
+                result.add("Property opendma:AnnotationData qname namespace is not 'opendma', found instead'"+propAnnotationData.getName().getNamespace()+"'");
+            }
+            if(!"AnnotationData".equals(propAnnotationData.getName().getName())) {
+                result.add("Property opendma:AnnotationData qname name is not 'AnnotationData', found instead'"+propAnnotationData.getName().getName()+"'");
+            }
+            if(propAnnotationData.getType() != OdmaType.CONTENT) {
+                result.add("Property opendma:AnnotationData type is not 'CONTENT'");
+            }
+            if(propAnnotationData.isMultiValue() != false) {
+                result.add("Property opendma:AnnotationData MultiValue is not 'false'");
+            }
+        } catch(OdmaPropertyNotFoundException pnfe) {
+            result.add("Missing property opendma:AnnotationData");
+        }
+        if(clazz != null && (new OdmaQName("opendma","Annotation")).equals(clazz.getQName())) {
+            OdmaPropertyInfo piDeclaredAnnotationData = null;
+            if(declaredProperties != null) {
+                for(OdmaPropertyInfo pi : declaredProperties) {
+                    if(qnameAnnotationData.equals(pi.getQName())) {
+                        if(piDeclaredAnnotationData == null) {
+                            piDeclaredAnnotationData = pi;
+                        } else {
+                            result.add("Declared properties in class have multiple property info objects with qname opendma:AnnotationData");
+                        }
+                    }
+                }
+            }
+            if(piDeclaredAnnotationData == null) {
+                result.add("Declared properties in class have no property info object with qname opendma:AnnotationData");
+            }
+            if(piDeclaredAnnotationData != null) {
+                if(!"opendma".equals(piDeclaredAnnotationData.getNamespace())) {
+                    result.add("Property info for opendma:AnnotationData in declared properties qname namespace is not 'opendma'");
+                }
+                if(!"AnnotationData".equals(piDeclaredAnnotationData.getName())) {
+                    result.add("Property info for opendma:AnnotationData in declared properties qname name is not 'AnnotationData'");
+                }
+                if(piDeclaredAnnotationData.getDataType() != 11) {
+                    result.add("Property info for opendma:AnnotationData in declared properties data type is not '11'");
+                }
+                if(piDeclaredAnnotationData.isMultiValue() != false) {
+                    result.add("Property info for opendma:AnnotationData in declared properties MultiValue is not 'false'");
+                }
+                if(piDeclaredAnnotationData.isReadOnly() != false) {
+                    result.add("Property info for opendma:AnnotationData in declared properties ReadOnly is not 'false'");
+                }
+                if(piDeclaredAnnotationData.isHidden() != false) {
+                    result.add("Property info for opendma:AnnotationData in declared properties Hidden is not 'false'");
+                }
+                if(piDeclaredAnnotationData.isRequired() != false) {
+                result.add("Property info for opendma:AnnotationData in declared properties Required is not 'false'");
+                }
+                if(piDeclaredAnnotationData.isSystem() != true) {
+                    result.add("Property info for opendma:AnnotationData in declared properties System is not 'true'");
+                }
+            }
+        }
+        OdmaPropertyInfo piAllAnnotationData = null;
+        if(allProperties != null) {
+            for(OdmaPropertyInfo pi : allProperties) {
+                if(qnameAnnotationData.equals(pi.getQName())) {
+                    if(piAllAnnotationData == null) {
+                        piAllAnnotationData = pi;
+                    } else {
+                        result.add("All properties in class have multiple property info objects with qname opendma:AnnotationData");
+                    }
+                }
+            }
+        }
+        if(piAllAnnotationData == null) {
+            result.add("All properties in class have no property info object with qname opendma:AnnotationData");
+        }
+        if(piAllAnnotationData != null) {
+            if(!"opendma".equals(piAllAnnotationData.getNamespace())) {
+                result.add("Property info for opendma:AnnotationData in all properties qname namespace is not 'opendma'");
+            }
+            if(!"AnnotationData".equals(piAllAnnotationData.getName())) {
+                result.add("Property info for opendma:AnnotationData in all properties qname name is not 'AnnotationData'");
+            }
+            if(piAllAnnotationData.getDataType() != 11) {
+                result.add("Property info for opendma:AnnotationData in all properties data type is not '11'");
+            }
+            if(piAllAnnotationData.isMultiValue() != false) {
+                result.add("Property info for opendma:AnnotationData in all properties MultiValue is not 'false'");
+            }
+            if(piAllAnnotationData.isReadOnly() != false) {
+                result.add("Property info for opendma:AnnotationData in all properties ReadOnly is not 'false'");
+            }
+            if(piAllAnnotationData.isHidden() != false) {
+                result.add("Property info for opendma:AnnotationData in all properties Hidden is not 'false'");
+            }
+            if(piAllAnnotationData.isRequired() != false) {
+                result.add("Property info for opendma:AnnotationData in all properties Required is not 'false'");
+            }
+            if(piAllAnnotationData.isSystem() != true) {
+                result.add("Property info for opendma:AnnotationData in all properties System is not 'true'");
+            }
+        }
+        // opendma:AnnotationFormat
+        OdmaQName qnameAnnotationFormat = new OdmaQName("opendma","AnnotationFormat");
+        try {
+            OdmaProperty propAnnotationFormat = obj.getProperty(qnameAnnotationFormat);
+            if(propAnnotationFormat.getName() == null) {
+                result.add("Property opendma:AnnotationFormat qname is null");
+            }
+            if(!"opendma".equals(propAnnotationFormat.getName().getNamespace())) {
+                result.add("Property opendma:AnnotationFormat qname namespace is not 'opendma', found instead'"+propAnnotationFormat.getName().getNamespace()+"'");
+            }
+            if(!"AnnotationFormat".equals(propAnnotationFormat.getName().getName())) {
+                result.add("Property opendma:AnnotationFormat qname name is not 'AnnotationFormat', found instead'"+propAnnotationFormat.getName().getName()+"'");
+            }
+            if(propAnnotationFormat.getType() != OdmaType.STRING) {
+                result.add("Property opendma:AnnotationFormat type is not 'STRING'");
+            }
+            if(propAnnotationFormat.isMultiValue() != false) {
+                result.add("Property opendma:AnnotationFormat MultiValue is not 'false'");
+            }
+        } catch(OdmaPropertyNotFoundException pnfe) {
+            result.add("Missing property opendma:AnnotationFormat");
+        }
+        if(clazz != null && (new OdmaQName("opendma","Annotation")).equals(clazz.getQName())) {
+            OdmaPropertyInfo piDeclaredAnnotationFormat = null;
+            if(declaredProperties != null) {
+                for(OdmaPropertyInfo pi : declaredProperties) {
+                    if(qnameAnnotationFormat.equals(pi.getQName())) {
+                        if(piDeclaredAnnotationFormat == null) {
+                            piDeclaredAnnotationFormat = pi;
+                        } else {
+                            result.add("Declared properties in class have multiple property info objects with qname opendma:AnnotationFormat");
+                        }
+                    }
+                }
+            }
+            if(piDeclaredAnnotationFormat == null) {
+                result.add("Declared properties in class have no property info object with qname opendma:AnnotationFormat");
+            }
+            if(piDeclaredAnnotationFormat != null) {
+                if(!"opendma".equals(piDeclaredAnnotationFormat.getNamespace())) {
+                    result.add("Property info for opendma:AnnotationFormat in declared properties qname namespace is not 'opendma'");
+                }
+                if(!"AnnotationFormat".equals(piDeclaredAnnotationFormat.getName())) {
+                    result.add("Property info for opendma:AnnotationFormat in declared properties qname name is not 'AnnotationFormat'");
+                }
+                if(piDeclaredAnnotationFormat.getDataType() != 1) {
+                    result.add("Property info for opendma:AnnotationFormat in declared properties data type is not '1'");
+                }
+                if(piDeclaredAnnotationFormat.isMultiValue() != false) {
+                    result.add("Property info for opendma:AnnotationFormat in declared properties MultiValue is not 'false'");
+                }
+                if(piDeclaredAnnotationFormat.isReadOnly() != false) {
+                    result.add("Property info for opendma:AnnotationFormat in declared properties ReadOnly is not 'false'");
+                }
+                if(piDeclaredAnnotationFormat.isHidden() != false) {
+                    result.add("Property info for opendma:AnnotationFormat in declared properties Hidden is not 'false'");
+                }
+                if(piDeclaredAnnotationFormat.isRequired() != false) {
+                result.add("Property info for opendma:AnnotationFormat in declared properties Required is not 'false'");
+                }
+                if(piDeclaredAnnotationFormat.isSystem() != true) {
+                    result.add("Property info for opendma:AnnotationFormat in declared properties System is not 'true'");
+                }
+            }
+        }
+        OdmaPropertyInfo piAllAnnotationFormat = null;
+        if(allProperties != null) {
+            for(OdmaPropertyInfo pi : allProperties) {
+                if(qnameAnnotationFormat.equals(pi.getQName())) {
+                    if(piAllAnnotationFormat == null) {
+                        piAllAnnotationFormat = pi;
+                    } else {
+                        result.add("All properties in class have multiple property info objects with qname opendma:AnnotationFormat");
+                    }
+                }
+            }
+        }
+        if(piAllAnnotationFormat == null) {
+            result.add("All properties in class have no property info object with qname opendma:AnnotationFormat");
+        }
+        if(piAllAnnotationFormat != null) {
+            if(!"opendma".equals(piAllAnnotationFormat.getNamespace())) {
+                result.add("Property info for opendma:AnnotationFormat in all properties qname namespace is not 'opendma'");
+            }
+            if(!"AnnotationFormat".equals(piAllAnnotationFormat.getName())) {
+                result.add("Property info for opendma:AnnotationFormat in all properties qname name is not 'AnnotationFormat'");
+            }
+            if(piAllAnnotationFormat.getDataType() != 1) {
+                result.add("Property info for opendma:AnnotationFormat in all properties data type is not '1'");
+            }
+            if(piAllAnnotationFormat.isMultiValue() != false) {
+                result.add("Property info for opendma:AnnotationFormat in all properties MultiValue is not 'false'");
+            }
+            if(piAllAnnotationFormat.isReadOnly() != false) {
+                result.add("Property info for opendma:AnnotationFormat in all properties ReadOnly is not 'false'");
+            }
+            if(piAllAnnotationFormat.isHidden() != false) {
+                result.add("Property info for opendma:AnnotationFormat in all properties Hidden is not 'false'");
+            }
+            if(piAllAnnotationFormat.isRequired() != false) {
+                result.add("Property info for opendma:AnnotationFormat in all properties Required is not 'false'");
+            }
+            if(piAllAnnotationFormat.isSystem() != true) {
+                result.add("Property info for opendma:AnnotationFormat in all properties System is not 'true'");
+            }
+        }
+        // opendma:PortableAnnotation
+        OdmaQName qnamePortableAnnotation = new OdmaQName("opendma","PortableAnnotation");
+        try {
+            OdmaProperty propPortableAnnotation = obj.getProperty(qnamePortableAnnotation);
+            if(propPortableAnnotation.getName() == null) {
+                result.add("Property opendma:PortableAnnotation qname is null");
+            }
+            if(!"opendma".equals(propPortableAnnotation.getName().getNamespace())) {
+                result.add("Property opendma:PortableAnnotation qname namespace is not 'opendma', found instead'"+propPortableAnnotation.getName().getNamespace()+"'");
+            }
+            if(!"PortableAnnotation".equals(propPortableAnnotation.getName().getName())) {
+                result.add("Property opendma:PortableAnnotation qname name is not 'PortableAnnotation', found instead'"+propPortableAnnotation.getName().getName()+"'");
+            }
+            if(propPortableAnnotation.getType() != OdmaType.CONTENT) {
+                result.add("Property opendma:PortableAnnotation type is not 'CONTENT'");
+            }
+            if(propPortableAnnotation.isMultiValue() != false) {
+                result.add("Property opendma:PortableAnnotation MultiValue is not 'false'");
+            }
+        } catch(OdmaPropertyNotFoundException pnfe) {
+            result.add("Missing property opendma:PortableAnnotation");
+        }
+        if(clazz != null && (new OdmaQName("opendma","Annotation")).equals(clazz.getQName())) {
+            OdmaPropertyInfo piDeclaredPortableAnnotation = null;
+            if(declaredProperties != null) {
+                for(OdmaPropertyInfo pi : declaredProperties) {
+                    if(qnamePortableAnnotation.equals(pi.getQName())) {
+                        if(piDeclaredPortableAnnotation == null) {
+                            piDeclaredPortableAnnotation = pi;
+                        } else {
+                            result.add("Declared properties in class have multiple property info objects with qname opendma:PortableAnnotation");
+                        }
+                    }
+                }
+            }
+            if(piDeclaredPortableAnnotation == null) {
+                result.add("Declared properties in class have no property info object with qname opendma:PortableAnnotation");
+            }
+            if(piDeclaredPortableAnnotation != null) {
+                if(!"opendma".equals(piDeclaredPortableAnnotation.getNamespace())) {
+                    result.add("Property info for opendma:PortableAnnotation in declared properties qname namespace is not 'opendma'");
+                }
+                if(!"PortableAnnotation".equals(piDeclaredPortableAnnotation.getName())) {
+                    result.add("Property info for opendma:PortableAnnotation in declared properties qname name is not 'PortableAnnotation'");
+                }
+                if(piDeclaredPortableAnnotation.getDataType() != 11) {
+                    result.add("Property info for opendma:PortableAnnotation in declared properties data type is not '11'");
+                }
+                if(piDeclaredPortableAnnotation.isMultiValue() != false) {
+                    result.add("Property info for opendma:PortableAnnotation in declared properties MultiValue is not 'false'");
+                }
+                if(piDeclaredPortableAnnotation.isReadOnly() != false) {
+                    result.add("Property info for opendma:PortableAnnotation in declared properties ReadOnly is not 'false'");
+                }
+                if(piDeclaredPortableAnnotation.isHidden() != false) {
+                    result.add("Property info for opendma:PortableAnnotation in declared properties Hidden is not 'false'");
+                }
+                if(piDeclaredPortableAnnotation.isRequired() != false) {
+                result.add("Property info for opendma:PortableAnnotation in declared properties Required is not 'false'");
+                }
+                if(piDeclaredPortableAnnotation.isSystem() != true) {
+                    result.add("Property info for opendma:PortableAnnotation in declared properties System is not 'true'");
+                }
+            }
+        }
+        OdmaPropertyInfo piAllPortableAnnotation = null;
+        if(allProperties != null) {
+            for(OdmaPropertyInfo pi : allProperties) {
+                if(qnamePortableAnnotation.equals(pi.getQName())) {
+                    if(piAllPortableAnnotation == null) {
+                        piAllPortableAnnotation = pi;
+                    } else {
+                        result.add("All properties in class have multiple property info objects with qname opendma:PortableAnnotation");
+                    }
+                }
+            }
+        }
+        if(piAllPortableAnnotation == null) {
+            result.add("All properties in class have no property info object with qname opendma:PortableAnnotation");
+        }
+        if(piAllPortableAnnotation != null) {
+            if(!"opendma".equals(piAllPortableAnnotation.getNamespace())) {
+                result.add("Property info for opendma:PortableAnnotation in all properties qname namespace is not 'opendma'");
+            }
+            if(!"PortableAnnotation".equals(piAllPortableAnnotation.getName())) {
+                result.add("Property info for opendma:PortableAnnotation in all properties qname name is not 'PortableAnnotation'");
+            }
+            if(piAllPortableAnnotation.getDataType() != 11) {
+                result.add("Property info for opendma:PortableAnnotation in all properties data type is not '11'");
+            }
+            if(piAllPortableAnnotation.isMultiValue() != false) {
+                result.add("Property info for opendma:PortableAnnotation in all properties MultiValue is not 'false'");
+            }
+            if(piAllPortableAnnotation.isReadOnly() != false) {
+                result.add("Property info for opendma:PortableAnnotation in all properties ReadOnly is not 'false'");
+            }
+            if(piAllPortableAnnotation.isHidden() != false) {
+                result.add("Property info for opendma:PortableAnnotation in all properties Hidden is not 'false'");
+            }
+            if(piAllPortableAnnotation.isRequired() != false) {
+                result.add("Property info for opendma:PortableAnnotation in all properties Required is not 'false'");
+            }
+            if(piAllPortableAnnotation.isSystem() != true) {
+                result.add("Property info for opendma:PortableAnnotation in all properties System is not 'true'");
+            }
+        }
+        return result;
+    }
+
+    public static List<String> verifyOdmaAnnotatable(OdmaObject obj) {
+        LinkedList<String> result = new LinkedList<>();
+        if(!(obj instanceof OdmaAnnotatable)) {
+            result.add("Does not implement OdmaAnnotatable interface");
+        }
+        result.addAll(verifyObjectBaseline(obj));
+        result.addAll(verifyOdmaObject(obj));
+        OdmaClass clazz = obj.getOdmaClass();
+        Iterable<OdmaPropertyInfo> declaredProperties = clazz != null ? clazz.getDeclaredProperties() : null;
+        Iterable<OdmaPropertyInfo> allProperties = clazz != null ? clazz.getProperties() : null;
+        // opendma:Annotations
+        OdmaQName qnameAnnotations = new OdmaQName("opendma","Annotations");
+        try {
+            OdmaProperty propAnnotations = obj.getProperty(qnameAnnotations);
+            if(propAnnotations.getName() == null) {
+                result.add("Property opendma:Annotations qname is null");
+            }
+            if(!"opendma".equals(propAnnotations.getName().getNamespace())) {
+                result.add("Property opendma:Annotations qname namespace is not 'opendma', found instead'"+propAnnotations.getName().getNamespace()+"'");
+            }
+            if(!"Annotations".equals(propAnnotations.getName().getName())) {
+                result.add("Property opendma:Annotations qname name is not 'Annotations', found instead'"+propAnnotations.getName().getName()+"'");
+            }
+            if(propAnnotations.getType() != OdmaType.REFERENCE) {
+                result.add("Property opendma:Annotations type is not 'REFERENCE'");
+            }
+            if(propAnnotations.isMultiValue() != true) {
+                result.add("Property opendma:Annotations MultiValue is not 'true'");
+            }
+            if(!propAnnotations.isReadOnly()) {
+                result.add("Property opendma:Annotations ReadOnly must be 'true'");
+            }
+            if(propAnnotations.getValue() == null) {
+                result.add("Property opendma:Annotations is multi-valued but value is null");
+            }
+        } catch(OdmaPropertyNotFoundException pnfe) {
+            result.add("Missing property opendma:Annotations");
+        }
+        if(clazz != null && (new OdmaQName("opendma","Annotatable")).equals(clazz.getQName())) {
+            OdmaPropertyInfo piDeclaredAnnotations = null;
+            if(declaredProperties != null) {
+                for(OdmaPropertyInfo pi : declaredProperties) {
+                    if(qnameAnnotations.equals(pi.getQName())) {
+                        if(piDeclaredAnnotations == null) {
+                            piDeclaredAnnotations = pi;
+                        } else {
+                            result.add("Declared properties in class have multiple property info objects with qname opendma:Annotations");
+                        }
+                    }
+                }
+            }
+            if(piDeclaredAnnotations == null) {
+                result.add("Declared properties in class have no property info object with qname opendma:Annotations");
+            }
+            if(piDeclaredAnnotations != null) {
+                if(!"opendma".equals(piDeclaredAnnotations.getNamespace())) {
+                    result.add("Property info for opendma:Annotations in declared properties qname namespace is not 'opendma'");
+                }
+                if(!"Annotations".equals(piDeclaredAnnotations.getName())) {
+                    result.add("Property info for opendma:Annotations in declared properties qname name is not 'Annotations'");
+                }
+                if(piDeclaredAnnotations.getDataType() != 10) {
+                    result.add("Property info for opendma:Annotations in declared properties data type is not '10'");
+                }
+                if(piDeclaredAnnotations.isMultiValue() != true) {
+                    result.add("Property info for opendma:Annotations in declared properties MultiValue is not 'true'");
+                }
+                if(piDeclaredAnnotations.isReadOnly() != true) {
+                    result.add("Property info for opendma:Annotations in declared properties ReadOnly is not 'true'");
+                }
+                if(!(new OdmaQName("opendma","Annotation")).equals(piDeclaredAnnotations.getReferenceClass().getQName())) {
+                    result.add("Property info for opendma:Annotations in declared properties ReadOnly is not 'true'");
+                }
+                if(piDeclaredAnnotations.isHidden() != false) {
+                    result.add("Property info for opendma:Annotations in declared properties Hidden is not 'false'");
+                }
+                if(piDeclaredAnnotations.isRequired() != false) {
+                result.add("Property info for opendma:Annotations in declared properties Required is not 'false'");
+                }
+                if(piDeclaredAnnotations.isSystem() != true) {
+                    result.add("Property info for opendma:Annotations in declared properties System is not 'true'");
+                }
+            }
+        }
+        OdmaPropertyInfo piAllAnnotations = null;
+        if(allProperties != null) {
+            for(OdmaPropertyInfo pi : allProperties) {
+                if(qnameAnnotations.equals(pi.getQName())) {
+                    if(piAllAnnotations == null) {
+                        piAllAnnotations = pi;
+                    } else {
+                        result.add("All properties in class have multiple property info objects with qname opendma:Annotations");
+                    }
+                }
+            }
+        }
+        if(piAllAnnotations == null) {
+            result.add("All properties in class have no property info object with qname opendma:Annotations");
+        }
+        if(piAllAnnotations != null) {
+            if(!"opendma".equals(piAllAnnotations.getNamespace())) {
+                result.add("Property info for opendma:Annotations in all properties qname namespace is not 'opendma'");
+            }
+            if(!"Annotations".equals(piAllAnnotations.getName())) {
+                result.add("Property info for opendma:Annotations in all properties qname name is not 'Annotations'");
+            }
+            if(piAllAnnotations.getDataType() != 10) {
+                result.add("Property info for opendma:Annotations in all properties data type is not '10'");
+            }
+            if(piAllAnnotations.isMultiValue() != true) {
+                result.add("Property info for opendma:Annotations in all properties MultiValue is not 'true'");
+            }
+            if(piAllAnnotations.isReadOnly() != true) {
+                result.add("Property info for opendma:Annotations in all properties ReadOnly is not 'true'");
+            }
+            if(!(new OdmaQName("opendma","Annotation")).equals(piAllAnnotations.getReferenceClass().getQName())) {
+                result.add("Property info for opendma:Annotations in all properties ReadOnly is not 'true'");
+            }
+            if(piAllAnnotations.isHidden() != false) {
+                result.add("Property info for opendma:Annotations in all properties Hidden is not 'false'");
+            }
+            if(piAllAnnotations.isRequired() != false) {
+                result.add("Property info for opendma:Annotations in all properties Required is not 'false'");
+            }
+            if(piAllAnnotations.isSystem() != true) {
+                result.add("Property info for opendma:Annotations in all properties System is not 'true'");
+            }
+        }
+        return result;
+    }
+
+    public static List<String> verifyOdmaRenditionable(OdmaObject obj) {
+        LinkedList<String> result = new LinkedList<>();
+        if(!(obj instanceof OdmaRenditionable)) {
+            result.add("Does not implement OdmaRenditionable interface");
+        }
+        result.addAll(verifyObjectBaseline(obj));
+        result.addAll(verifyOdmaObject(obj));
+        OdmaClass clazz = obj.getOdmaClass();
+        Iterable<OdmaPropertyInfo> declaredProperties = clazz != null ? clazz.getDeclaredProperties() : null;
+        Iterable<OdmaPropertyInfo> allProperties = clazz != null ? clazz.getProperties() : null;
+        // opendma:Renditions
+        OdmaQName qnameRenditions = new OdmaQName("opendma","Renditions");
+        try {
+            OdmaProperty propRenditions = obj.getProperty(qnameRenditions);
+            if(propRenditions.getName() == null) {
+                result.add("Property opendma:Renditions qname is null");
+            }
+            if(!"opendma".equals(propRenditions.getName().getNamespace())) {
+                result.add("Property opendma:Renditions qname namespace is not 'opendma', found instead'"+propRenditions.getName().getNamespace()+"'");
+            }
+            if(!"Renditions".equals(propRenditions.getName().getName())) {
+                result.add("Property opendma:Renditions qname name is not 'Renditions', found instead'"+propRenditions.getName().getName()+"'");
+            }
+            if(propRenditions.getType() != OdmaType.REFERENCE) {
+                result.add("Property opendma:Renditions type is not 'REFERENCE'");
+            }
+            if(propRenditions.isMultiValue() != true) {
+                result.add("Property opendma:Renditions MultiValue is not 'true'");
+            }
+            if(!propRenditions.isReadOnly()) {
+                result.add("Property opendma:Renditions ReadOnly must be 'true'");
+            }
+            if(propRenditions.getValue() == null) {
+                result.add("Property opendma:Renditions is multi-valued but value is null");
+            }
+        } catch(OdmaPropertyNotFoundException pnfe) {
+            result.add("Missing property opendma:Renditions");
+        }
+        if(clazz != null && (new OdmaQName("opendma","Renditionable")).equals(clazz.getQName())) {
+            OdmaPropertyInfo piDeclaredRenditions = null;
+            if(declaredProperties != null) {
+                for(OdmaPropertyInfo pi : declaredProperties) {
+                    if(qnameRenditions.equals(pi.getQName())) {
+                        if(piDeclaredRenditions == null) {
+                            piDeclaredRenditions = pi;
+                        } else {
+                            result.add("Declared properties in class have multiple property info objects with qname opendma:Renditions");
+                        }
+                    }
+                }
+            }
+            if(piDeclaredRenditions == null) {
+                result.add("Declared properties in class have no property info object with qname opendma:Renditions");
+            }
+            if(piDeclaredRenditions != null) {
+                if(!"opendma".equals(piDeclaredRenditions.getNamespace())) {
+                    result.add("Property info for opendma:Renditions in declared properties qname namespace is not 'opendma'");
+                }
+                if(!"Renditions".equals(piDeclaredRenditions.getName())) {
+                    result.add("Property info for opendma:Renditions in declared properties qname name is not 'Renditions'");
+                }
+                if(piDeclaredRenditions.getDataType() != 10) {
+                    result.add("Property info for opendma:Renditions in declared properties data type is not '10'");
+                }
+                if(piDeclaredRenditions.isMultiValue() != true) {
+                    result.add("Property info for opendma:Renditions in declared properties MultiValue is not 'true'");
+                }
+                if(piDeclaredRenditions.isReadOnly() != true) {
+                    result.add("Property info for opendma:Renditions in declared properties ReadOnly is not 'true'");
+                }
+                if(!(new OdmaQName("opendma","Rendition")).equals(piDeclaredRenditions.getReferenceClass().getQName())) {
+                    result.add("Property info for opendma:Renditions in declared properties ReadOnly is not 'true'");
+                }
+                if(piDeclaredRenditions.isHidden() != false) {
+                    result.add("Property info for opendma:Renditions in declared properties Hidden is not 'false'");
+                }
+                if(piDeclaredRenditions.isRequired() != false) {
+                result.add("Property info for opendma:Renditions in declared properties Required is not 'false'");
+                }
+                if(piDeclaredRenditions.isSystem() != true) {
+                    result.add("Property info for opendma:Renditions in declared properties System is not 'true'");
+                }
+            }
+        }
+        OdmaPropertyInfo piAllRenditions = null;
+        if(allProperties != null) {
+            for(OdmaPropertyInfo pi : allProperties) {
+                if(qnameRenditions.equals(pi.getQName())) {
+                    if(piAllRenditions == null) {
+                        piAllRenditions = pi;
+                    } else {
+                        result.add("All properties in class have multiple property info objects with qname opendma:Renditions");
+                    }
+                }
+            }
+        }
+        if(piAllRenditions == null) {
+            result.add("All properties in class have no property info object with qname opendma:Renditions");
+        }
+        if(piAllRenditions != null) {
+            if(!"opendma".equals(piAllRenditions.getNamespace())) {
+                result.add("Property info for opendma:Renditions in all properties qname namespace is not 'opendma'");
+            }
+            if(!"Renditions".equals(piAllRenditions.getName())) {
+                result.add("Property info for opendma:Renditions in all properties qname name is not 'Renditions'");
+            }
+            if(piAllRenditions.getDataType() != 10) {
+                result.add("Property info for opendma:Renditions in all properties data type is not '10'");
+            }
+            if(piAllRenditions.isMultiValue() != true) {
+                result.add("Property info for opendma:Renditions in all properties MultiValue is not 'true'");
+            }
+            if(piAllRenditions.isReadOnly() != true) {
+                result.add("Property info for opendma:Renditions in all properties ReadOnly is not 'true'");
+            }
+            if(!(new OdmaQName("opendma","Rendition")).equals(piAllRenditions.getReferenceClass().getQName())) {
+                result.add("Property info for opendma:Renditions in all properties ReadOnly is not 'true'");
+            }
+            if(piAllRenditions.isHidden() != false) {
+                result.add("Property info for opendma:Renditions in all properties Hidden is not 'false'");
+            }
+            if(piAllRenditions.isRequired() != false) {
+                result.add("Property info for opendma:Renditions in all properties Required is not 'false'");
+            }
+            if(piAllRenditions.isSystem() != true) {
+                result.add("Property info for opendma:Renditions in all properties System is not 'true'");
+            }
+        }
+        return result;
+    }
+
+    public static List<String> verifyOdmaRendition(OdmaObject obj) {
+        LinkedList<String> result = new LinkedList<>();
+        if(!(obj instanceof OdmaRendition)) {
+            result.add("Does not implement OdmaRendition interface");
+        }
+        result.addAll(verifyObjectBaseline(obj));
+        result.addAll(verifyOdmaObject(obj));
+        OdmaClass clazz = obj.getOdmaClass();
+        Iterable<OdmaPropertyInfo> declaredProperties = clazz != null ? clazz.getDeclaredProperties() : null;
+        Iterable<OdmaPropertyInfo> allProperties = clazz != null ? clazz.getProperties() : null;
+        // opendma:RenditionData
+        OdmaQName qnameRenditionData = new OdmaQName("opendma","RenditionData");
+        try {
+            OdmaProperty propRenditionData = obj.getProperty(qnameRenditionData);
+            if(propRenditionData.getName() == null) {
+                result.add("Property opendma:RenditionData qname is null");
+            }
+            if(!"opendma".equals(propRenditionData.getName().getNamespace())) {
+                result.add("Property opendma:RenditionData qname namespace is not 'opendma', found instead'"+propRenditionData.getName().getNamespace()+"'");
+            }
+            if(!"RenditionData".equals(propRenditionData.getName().getName())) {
+                result.add("Property opendma:RenditionData qname name is not 'RenditionData', found instead'"+propRenditionData.getName().getName()+"'");
+            }
+            if(propRenditionData.getType() != OdmaType.CONTENT) {
+                result.add("Property opendma:RenditionData type is not 'CONTENT'");
+            }
+            if(propRenditionData.isMultiValue() != false) {
+                result.add("Property opendma:RenditionData MultiValue is not 'false'");
+            }
+        } catch(OdmaPropertyNotFoundException pnfe) {
+            result.add("Missing property opendma:RenditionData");
+        }
+        if(clazz != null && (new OdmaQName("opendma","Rendition")).equals(clazz.getQName())) {
+            OdmaPropertyInfo piDeclaredRenditionData = null;
+            if(declaredProperties != null) {
+                for(OdmaPropertyInfo pi : declaredProperties) {
+                    if(qnameRenditionData.equals(pi.getQName())) {
+                        if(piDeclaredRenditionData == null) {
+                            piDeclaredRenditionData = pi;
+                        } else {
+                            result.add("Declared properties in class have multiple property info objects with qname opendma:RenditionData");
+                        }
+                    }
+                }
+            }
+            if(piDeclaredRenditionData == null) {
+                result.add("Declared properties in class have no property info object with qname opendma:RenditionData");
+            }
+            if(piDeclaredRenditionData != null) {
+                if(!"opendma".equals(piDeclaredRenditionData.getNamespace())) {
+                    result.add("Property info for opendma:RenditionData in declared properties qname namespace is not 'opendma'");
+                }
+                if(!"RenditionData".equals(piDeclaredRenditionData.getName())) {
+                    result.add("Property info for opendma:RenditionData in declared properties qname name is not 'RenditionData'");
+                }
+                if(piDeclaredRenditionData.getDataType() != 11) {
+                    result.add("Property info for opendma:RenditionData in declared properties data type is not '11'");
+                }
+                if(piDeclaredRenditionData.isMultiValue() != false) {
+                    result.add("Property info for opendma:RenditionData in declared properties MultiValue is not 'false'");
+                }
+                if(piDeclaredRenditionData.isReadOnly() != false) {
+                    result.add("Property info for opendma:RenditionData in declared properties ReadOnly is not 'false'");
+                }
+                if(piDeclaredRenditionData.isHidden() != false) {
+                    result.add("Property info for opendma:RenditionData in declared properties Hidden is not 'false'");
+                }
+                if(piDeclaredRenditionData.isRequired() != false) {
+                result.add("Property info for opendma:RenditionData in declared properties Required is not 'false'");
+                }
+                if(piDeclaredRenditionData.isSystem() != true) {
+                    result.add("Property info for opendma:RenditionData in declared properties System is not 'true'");
+                }
+            }
+        }
+        OdmaPropertyInfo piAllRenditionData = null;
+        if(allProperties != null) {
+            for(OdmaPropertyInfo pi : allProperties) {
+                if(qnameRenditionData.equals(pi.getQName())) {
+                    if(piAllRenditionData == null) {
+                        piAllRenditionData = pi;
+                    } else {
+                        result.add("All properties in class have multiple property info objects with qname opendma:RenditionData");
+                    }
+                }
+            }
+        }
+        if(piAllRenditionData == null) {
+            result.add("All properties in class have no property info object with qname opendma:RenditionData");
+        }
+        if(piAllRenditionData != null) {
+            if(!"opendma".equals(piAllRenditionData.getNamespace())) {
+                result.add("Property info for opendma:RenditionData in all properties qname namespace is not 'opendma'");
+            }
+            if(!"RenditionData".equals(piAllRenditionData.getName())) {
+                result.add("Property info for opendma:RenditionData in all properties qname name is not 'RenditionData'");
+            }
+            if(piAllRenditionData.getDataType() != 11) {
+                result.add("Property info for opendma:RenditionData in all properties data type is not '11'");
+            }
+            if(piAllRenditionData.isMultiValue() != false) {
+                result.add("Property info for opendma:RenditionData in all properties MultiValue is not 'false'");
+            }
+            if(piAllRenditionData.isReadOnly() != false) {
+                result.add("Property info for opendma:RenditionData in all properties ReadOnly is not 'false'");
+            }
+            if(piAllRenditionData.isHidden() != false) {
+                result.add("Property info for opendma:RenditionData in all properties Hidden is not 'false'");
+            }
+            if(piAllRenditionData.isRequired() != false) {
+                result.add("Property info for opendma:RenditionData in all properties Required is not 'false'");
+            }
+            if(piAllRenditionData.isSystem() != true) {
+                result.add("Property info for opendma:RenditionData in all properties System is not 'true'");
+            }
+        }
+        // opendma:RenditionContentType
+        OdmaQName qnameRenditionContentType = new OdmaQName("opendma","RenditionContentType");
+        try {
+            OdmaProperty propRenditionContentType = obj.getProperty(qnameRenditionContentType);
+            if(propRenditionContentType.getName() == null) {
+                result.add("Property opendma:RenditionContentType qname is null");
+            }
+            if(!"opendma".equals(propRenditionContentType.getName().getNamespace())) {
+                result.add("Property opendma:RenditionContentType qname namespace is not 'opendma', found instead'"+propRenditionContentType.getName().getNamespace()+"'");
+            }
+            if(!"RenditionContentType".equals(propRenditionContentType.getName().getName())) {
+                result.add("Property opendma:RenditionContentType qname name is not 'RenditionContentType', found instead'"+propRenditionContentType.getName().getName()+"'");
+            }
+            if(propRenditionContentType.getType() != OdmaType.STRING) {
+                result.add("Property opendma:RenditionContentType type is not 'STRING'");
+            }
+            if(propRenditionContentType.isMultiValue() != false) {
+                result.add("Property opendma:RenditionContentType MultiValue is not 'false'");
+            }
+            if(propRenditionContentType.getValue() == null) {
+                result.add("Property opendma:RenditionContentType is required but value is null");
+            }
+        } catch(OdmaPropertyNotFoundException pnfe) {
+            result.add("Missing property opendma:RenditionContentType");
+        }
+        if(clazz != null && (new OdmaQName("opendma","Rendition")).equals(clazz.getQName())) {
+            OdmaPropertyInfo piDeclaredRenditionContentType = null;
+            if(declaredProperties != null) {
+                for(OdmaPropertyInfo pi : declaredProperties) {
+                    if(qnameRenditionContentType.equals(pi.getQName())) {
+                        if(piDeclaredRenditionContentType == null) {
+                            piDeclaredRenditionContentType = pi;
+                        } else {
+                            result.add("Declared properties in class have multiple property info objects with qname opendma:RenditionContentType");
+                        }
+                    }
+                }
+            }
+            if(piDeclaredRenditionContentType == null) {
+                result.add("Declared properties in class have no property info object with qname opendma:RenditionContentType");
+            }
+            if(piDeclaredRenditionContentType != null) {
+                if(!"opendma".equals(piDeclaredRenditionContentType.getNamespace())) {
+                    result.add("Property info for opendma:RenditionContentType in declared properties qname namespace is not 'opendma'");
+                }
+                if(!"RenditionContentType".equals(piDeclaredRenditionContentType.getName())) {
+                    result.add("Property info for opendma:RenditionContentType in declared properties qname name is not 'RenditionContentType'");
+                }
+                if(piDeclaredRenditionContentType.getDataType() != 1) {
+                    result.add("Property info for opendma:RenditionContentType in declared properties data type is not '1'");
+                }
+                if(piDeclaredRenditionContentType.isMultiValue() != false) {
+                    result.add("Property info for opendma:RenditionContentType in declared properties MultiValue is not 'false'");
+                }
+                if(piDeclaredRenditionContentType.isReadOnly() != false) {
+                    result.add("Property info for opendma:RenditionContentType in declared properties ReadOnly is not 'false'");
+                }
+                if(piDeclaredRenditionContentType.isHidden() != false) {
+                    result.add("Property info for opendma:RenditionContentType in declared properties Hidden is not 'false'");
+                }
+                if(piDeclaredRenditionContentType.isRequired() != true) {
+                result.add("Property info for opendma:RenditionContentType in declared properties Required is not 'true'");
+                }
+                if(piDeclaredRenditionContentType.isSystem() != true) {
+                    result.add("Property info for opendma:RenditionContentType in declared properties System is not 'true'");
+                }
+            }
+        }
+        OdmaPropertyInfo piAllRenditionContentType = null;
+        if(allProperties != null) {
+            for(OdmaPropertyInfo pi : allProperties) {
+                if(qnameRenditionContentType.equals(pi.getQName())) {
+                    if(piAllRenditionContentType == null) {
+                        piAllRenditionContentType = pi;
+                    } else {
+                        result.add("All properties in class have multiple property info objects with qname opendma:RenditionContentType");
+                    }
+                }
+            }
+        }
+        if(piAllRenditionContentType == null) {
+            result.add("All properties in class have no property info object with qname opendma:RenditionContentType");
+        }
+        if(piAllRenditionContentType != null) {
+            if(!"opendma".equals(piAllRenditionContentType.getNamespace())) {
+                result.add("Property info for opendma:RenditionContentType in all properties qname namespace is not 'opendma'");
+            }
+            if(!"RenditionContentType".equals(piAllRenditionContentType.getName())) {
+                result.add("Property info for opendma:RenditionContentType in all properties qname name is not 'RenditionContentType'");
+            }
+            if(piAllRenditionContentType.getDataType() != 1) {
+                result.add("Property info for opendma:RenditionContentType in all properties data type is not '1'");
+            }
+            if(piAllRenditionContentType.isMultiValue() != false) {
+                result.add("Property info for opendma:RenditionContentType in all properties MultiValue is not 'false'");
+            }
+            if(piAllRenditionContentType.isReadOnly() != false) {
+                result.add("Property info for opendma:RenditionContentType in all properties ReadOnly is not 'false'");
+            }
+            if(piAllRenditionContentType.isHidden() != false) {
+                result.add("Property info for opendma:RenditionContentType in all properties Hidden is not 'false'");
+            }
+            if(piAllRenditionContentType.isRequired() != true) {
+                result.add("Property info for opendma:RenditionContentType in all properties Required is not 'true'");
+            }
+            if(piAllRenditionContentType.isSystem() != true) {
+                result.add("Property info for opendma:RenditionContentType in all properties System is not 'true'");
+            }
+        }
+        // opendma:RenditionName
+        OdmaQName qnameRenditionName = new OdmaQName("opendma","RenditionName");
+        try {
+            OdmaProperty propRenditionName = obj.getProperty(qnameRenditionName);
+            if(propRenditionName.getName() == null) {
+                result.add("Property opendma:RenditionName qname is null");
+            }
+            if(!"opendma".equals(propRenditionName.getName().getNamespace())) {
+                result.add("Property opendma:RenditionName qname namespace is not 'opendma', found instead'"+propRenditionName.getName().getNamespace()+"'");
+            }
+            if(!"RenditionName".equals(propRenditionName.getName().getName())) {
+                result.add("Property opendma:RenditionName qname name is not 'RenditionName', found instead'"+propRenditionName.getName().getName()+"'");
+            }
+            if(propRenditionName.getType() != OdmaType.STRING) {
+                result.add("Property opendma:RenditionName type is not 'STRING'");
+            }
+            if(propRenditionName.isMultiValue() != false) {
+                result.add("Property opendma:RenditionName MultiValue is not 'false'");
+            }
+        } catch(OdmaPropertyNotFoundException pnfe) {
+            result.add("Missing property opendma:RenditionName");
+        }
+        if(clazz != null && (new OdmaQName("opendma","Rendition")).equals(clazz.getQName())) {
+            OdmaPropertyInfo piDeclaredRenditionName = null;
+            if(declaredProperties != null) {
+                for(OdmaPropertyInfo pi : declaredProperties) {
+                    if(qnameRenditionName.equals(pi.getQName())) {
+                        if(piDeclaredRenditionName == null) {
+                            piDeclaredRenditionName = pi;
+                        } else {
+                            result.add("Declared properties in class have multiple property info objects with qname opendma:RenditionName");
+                        }
+                    }
+                }
+            }
+            if(piDeclaredRenditionName == null) {
+                result.add("Declared properties in class have no property info object with qname opendma:RenditionName");
+            }
+            if(piDeclaredRenditionName != null) {
+                if(!"opendma".equals(piDeclaredRenditionName.getNamespace())) {
+                    result.add("Property info for opendma:RenditionName in declared properties qname namespace is not 'opendma'");
+                }
+                if(!"RenditionName".equals(piDeclaredRenditionName.getName())) {
+                    result.add("Property info for opendma:RenditionName in declared properties qname name is not 'RenditionName'");
+                }
+                if(piDeclaredRenditionName.getDataType() != 1) {
+                    result.add("Property info for opendma:RenditionName in declared properties data type is not '1'");
+                }
+                if(piDeclaredRenditionName.isMultiValue() != false) {
+                    result.add("Property info for opendma:RenditionName in declared properties MultiValue is not 'false'");
+                }
+                if(piDeclaredRenditionName.isReadOnly() != false) {
+                    result.add("Property info for opendma:RenditionName in declared properties ReadOnly is not 'false'");
+                }
+                if(piDeclaredRenditionName.isHidden() != false) {
+                    result.add("Property info for opendma:RenditionName in declared properties Hidden is not 'false'");
+                }
+                if(piDeclaredRenditionName.isRequired() != false) {
+                result.add("Property info for opendma:RenditionName in declared properties Required is not 'false'");
+                }
+                if(piDeclaredRenditionName.isSystem() != true) {
+                    result.add("Property info for opendma:RenditionName in declared properties System is not 'true'");
+                }
+            }
+        }
+        OdmaPropertyInfo piAllRenditionName = null;
+        if(allProperties != null) {
+            for(OdmaPropertyInfo pi : allProperties) {
+                if(qnameRenditionName.equals(pi.getQName())) {
+                    if(piAllRenditionName == null) {
+                        piAllRenditionName = pi;
+                    } else {
+                        result.add("All properties in class have multiple property info objects with qname opendma:RenditionName");
+                    }
+                }
+            }
+        }
+        if(piAllRenditionName == null) {
+            result.add("All properties in class have no property info object with qname opendma:RenditionName");
+        }
+        if(piAllRenditionName != null) {
+            if(!"opendma".equals(piAllRenditionName.getNamespace())) {
+                result.add("Property info for opendma:RenditionName in all properties qname namespace is not 'opendma'");
+            }
+            if(!"RenditionName".equals(piAllRenditionName.getName())) {
+                result.add("Property info for opendma:RenditionName in all properties qname name is not 'RenditionName'");
+            }
+            if(piAllRenditionName.getDataType() != 1) {
+                result.add("Property info for opendma:RenditionName in all properties data type is not '1'");
+            }
+            if(piAllRenditionName.isMultiValue() != false) {
+                result.add("Property info for opendma:RenditionName in all properties MultiValue is not 'false'");
+            }
+            if(piAllRenditionName.isReadOnly() != false) {
+                result.add("Property info for opendma:RenditionName in all properties ReadOnly is not 'false'");
+            }
+            if(piAllRenditionName.isHidden() != false) {
+                result.add("Property info for opendma:RenditionName in all properties Hidden is not 'false'");
+            }
+            if(piAllRenditionName.isRequired() != false) {
+                result.add("Property info for opendma:RenditionName in all properties Required is not 'false'");
+            }
+            if(piAllRenditionName.isSystem() != true) {
+                result.add("Property info for opendma:RenditionName in all properties System is not 'true'");
+            }
+        }
+        // opendma:RenditionOnLine
+        OdmaQName qnameRenditionOnLine = new OdmaQName("opendma","RenditionOnLine");
+        try {
+            OdmaProperty propRenditionOnLine = obj.getProperty(qnameRenditionOnLine);
+            if(propRenditionOnLine.getName() == null) {
+                result.add("Property opendma:RenditionOnLine qname is null");
+            }
+            if(!"opendma".equals(propRenditionOnLine.getName().getNamespace())) {
+                result.add("Property opendma:RenditionOnLine qname namespace is not 'opendma', found instead'"+propRenditionOnLine.getName().getNamespace()+"'");
+            }
+            if(!"RenditionOnLine".equals(propRenditionOnLine.getName().getName())) {
+                result.add("Property opendma:RenditionOnLine qname name is not 'RenditionOnLine', found instead'"+propRenditionOnLine.getName().getName()+"'");
+            }
+            if(propRenditionOnLine.getType() != OdmaType.BOOLEAN) {
+                result.add("Property opendma:RenditionOnLine type is not 'BOOLEAN'");
+            }
+            if(propRenditionOnLine.isMultiValue() != false) {
+                result.add("Property opendma:RenditionOnLine MultiValue is not 'false'");
+            }
+            if(propRenditionOnLine.getValue() == null) {
+                result.add("Property opendma:RenditionOnLine is required but value is null");
+            }
+        } catch(OdmaPropertyNotFoundException pnfe) {
+            result.add("Missing property opendma:RenditionOnLine");
+        }
+        if(clazz != null && (new OdmaQName("opendma","Rendition")).equals(clazz.getQName())) {
+            OdmaPropertyInfo piDeclaredRenditionOnLine = null;
+            if(declaredProperties != null) {
+                for(OdmaPropertyInfo pi : declaredProperties) {
+                    if(qnameRenditionOnLine.equals(pi.getQName())) {
+                        if(piDeclaredRenditionOnLine == null) {
+                            piDeclaredRenditionOnLine = pi;
+                        } else {
+                            result.add("Declared properties in class have multiple property info objects with qname opendma:RenditionOnLine");
+                        }
+                    }
+                }
+            }
+            if(piDeclaredRenditionOnLine == null) {
+                result.add("Declared properties in class have no property info object with qname opendma:RenditionOnLine");
+            }
+            if(piDeclaredRenditionOnLine != null) {
+                if(!"opendma".equals(piDeclaredRenditionOnLine.getNamespace())) {
+                    result.add("Property info for opendma:RenditionOnLine in declared properties qname namespace is not 'opendma'");
+                }
+                if(!"RenditionOnLine".equals(piDeclaredRenditionOnLine.getName())) {
+                    result.add("Property info for opendma:RenditionOnLine in declared properties qname name is not 'RenditionOnLine'");
+                }
+                if(piDeclaredRenditionOnLine.getDataType() != 7) {
+                    result.add("Property info for opendma:RenditionOnLine in declared properties data type is not '7'");
+                }
+                if(piDeclaredRenditionOnLine.isMultiValue() != false) {
+                    result.add("Property info for opendma:RenditionOnLine in declared properties MultiValue is not 'false'");
+                }
+                if(piDeclaredRenditionOnLine.isReadOnly() != false) {
+                    result.add("Property info for opendma:RenditionOnLine in declared properties ReadOnly is not 'false'");
+                }
+                if(piDeclaredRenditionOnLine.isHidden() != false) {
+                    result.add("Property info for opendma:RenditionOnLine in declared properties Hidden is not 'false'");
+                }
+                if(piDeclaredRenditionOnLine.isRequired() != true) {
+                result.add("Property info for opendma:RenditionOnLine in declared properties Required is not 'true'");
+                }
+                if(piDeclaredRenditionOnLine.isSystem() != true) {
+                    result.add("Property info for opendma:RenditionOnLine in declared properties System is not 'true'");
+                }
+            }
+        }
+        OdmaPropertyInfo piAllRenditionOnLine = null;
+        if(allProperties != null) {
+            for(OdmaPropertyInfo pi : allProperties) {
+                if(qnameRenditionOnLine.equals(pi.getQName())) {
+                    if(piAllRenditionOnLine == null) {
+                        piAllRenditionOnLine = pi;
+                    } else {
+                        result.add("All properties in class have multiple property info objects with qname opendma:RenditionOnLine");
+                    }
+                }
+            }
+        }
+        if(piAllRenditionOnLine == null) {
+            result.add("All properties in class have no property info object with qname opendma:RenditionOnLine");
+        }
+        if(piAllRenditionOnLine != null) {
+            if(!"opendma".equals(piAllRenditionOnLine.getNamespace())) {
+                result.add("Property info for opendma:RenditionOnLine in all properties qname namespace is not 'opendma'");
+            }
+            if(!"RenditionOnLine".equals(piAllRenditionOnLine.getName())) {
+                result.add("Property info for opendma:RenditionOnLine in all properties qname name is not 'RenditionOnLine'");
+            }
+            if(piAllRenditionOnLine.getDataType() != 7) {
+                result.add("Property info for opendma:RenditionOnLine in all properties data type is not '7'");
+            }
+            if(piAllRenditionOnLine.isMultiValue() != false) {
+                result.add("Property info for opendma:RenditionOnLine in all properties MultiValue is not 'false'");
+            }
+            if(piAllRenditionOnLine.isReadOnly() != false) {
+                result.add("Property info for opendma:RenditionOnLine in all properties ReadOnly is not 'false'");
+            }
+            if(piAllRenditionOnLine.isHidden() != false) {
+                result.add("Property info for opendma:RenditionOnLine in all properties Hidden is not 'false'");
+            }
+            if(piAllRenditionOnLine.isRequired() != true) {
+                result.add("Property info for opendma:RenditionOnLine in all properties Required is not 'true'");
+            }
+            if(piAllRenditionOnLine.isSystem() != true) {
+                result.add("Property info for opendma:RenditionOnLine in all properties System is not 'true'");
+            }
+        }
+        // opendma:RenditionFailed
+        OdmaQName qnameRenditionFailed = new OdmaQName("opendma","RenditionFailed");
+        try {
+            OdmaProperty propRenditionFailed = obj.getProperty(qnameRenditionFailed);
+            if(propRenditionFailed.getName() == null) {
+                result.add("Property opendma:RenditionFailed qname is null");
+            }
+            if(!"opendma".equals(propRenditionFailed.getName().getNamespace())) {
+                result.add("Property opendma:RenditionFailed qname namespace is not 'opendma', found instead'"+propRenditionFailed.getName().getNamespace()+"'");
+            }
+            if(!"RenditionFailed".equals(propRenditionFailed.getName().getName())) {
+                result.add("Property opendma:RenditionFailed qname name is not 'RenditionFailed', found instead'"+propRenditionFailed.getName().getName()+"'");
+            }
+            if(propRenditionFailed.getType() != OdmaType.BOOLEAN) {
+                result.add("Property opendma:RenditionFailed type is not 'BOOLEAN'");
+            }
+            if(propRenditionFailed.isMultiValue() != false) {
+                result.add("Property opendma:RenditionFailed MultiValue is not 'false'");
+            }
+            if(!propRenditionFailed.isReadOnly()) {
+                result.add("Property opendma:RenditionFailed ReadOnly must be 'true'");
+            }
+        } catch(OdmaPropertyNotFoundException pnfe) {
+            result.add("Missing property opendma:RenditionFailed");
+        }
+        if(clazz != null && (new OdmaQName("opendma","Rendition")).equals(clazz.getQName())) {
+            OdmaPropertyInfo piDeclaredRenditionFailed = null;
+            if(declaredProperties != null) {
+                for(OdmaPropertyInfo pi : declaredProperties) {
+                    if(qnameRenditionFailed.equals(pi.getQName())) {
+                        if(piDeclaredRenditionFailed == null) {
+                            piDeclaredRenditionFailed = pi;
+                        } else {
+                            result.add("Declared properties in class have multiple property info objects with qname opendma:RenditionFailed");
+                        }
+                    }
+                }
+            }
+            if(piDeclaredRenditionFailed == null) {
+                result.add("Declared properties in class have no property info object with qname opendma:RenditionFailed");
+            }
+            if(piDeclaredRenditionFailed != null) {
+                if(!"opendma".equals(piDeclaredRenditionFailed.getNamespace())) {
+                    result.add("Property info for opendma:RenditionFailed in declared properties qname namespace is not 'opendma'");
+                }
+                if(!"RenditionFailed".equals(piDeclaredRenditionFailed.getName())) {
+                    result.add("Property info for opendma:RenditionFailed in declared properties qname name is not 'RenditionFailed'");
+                }
+                if(piDeclaredRenditionFailed.getDataType() != 7) {
+                    result.add("Property info for opendma:RenditionFailed in declared properties data type is not '7'");
+                }
+                if(piDeclaredRenditionFailed.isMultiValue() != false) {
+                    result.add("Property info for opendma:RenditionFailed in declared properties MultiValue is not 'false'");
+                }
+                if(piDeclaredRenditionFailed.isReadOnly() != true) {
+                    result.add("Property info for opendma:RenditionFailed in declared properties ReadOnly is not 'true'");
+                }
+                if(piDeclaredRenditionFailed.isHidden() != false) {
+                    result.add("Property info for opendma:RenditionFailed in declared properties Hidden is not 'false'");
+                }
+                if(piDeclaredRenditionFailed.isRequired() != false) {
+                result.add("Property info for opendma:RenditionFailed in declared properties Required is not 'false'");
+                }
+                if(piDeclaredRenditionFailed.isSystem() != true) {
+                    result.add("Property info for opendma:RenditionFailed in declared properties System is not 'true'");
+                }
+            }
+        }
+        OdmaPropertyInfo piAllRenditionFailed = null;
+        if(allProperties != null) {
+            for(OdmaPropertyInfo pi : allProperties) {
+                if(qnameRenditionFailed.equals(pi.getQName())) {
+                    if(piAllRenditionFailed == null) {
+                        piAllRenditionFailed = pi;
+                    } else {
+                        result.add("All properties in class have multiple property info objects with qname opendma:RenditionFailed");
+                    }
+                }
+            }
+        }
+        if(piAllRenditionFailed == null) {
+            result.add("All properties in class have no property info object with qname opendma:RenditionFailed");
+        }
+        if(piAllRenditionFailed != null) {
+            if(!"opendma".equals(piAllRenditionFailed.getNamespace())) {
+                result.add("Property info for opendma:RenditionFailed in all properties qname namespace is not 'opendma'");
+            }
+            if(!"RenditionFailed".equals(piAllRenditionFailed.getName())) {
+                result.add("Property info for opendma:RenditionFailed in all properties qname name is not 'RenditionFailed'");
+            }
+            if(piAllRenditionFailed.getDataType() != 7) {
+                result.add("Property info for opendma:RenditionFailed in all properties data type is not '7'");
+            }
+            if(piAllRenditionFailed.isMultiValue() != false) {
+                result.add("Property info for opendma:RenditionFailed in all properties MultiValue is not 'false'");
+            }
+            if(piAllRenditionFailed.isReadOnly() != true) {
+                result.add("Property info for opendma:RenditionFailed in all properties ReadOnly is not 'true'");
+            }
+            if(piAllRenditionFailed.isHidden() != false) {
+                result.add("Property info for opendma:RenditionFailed in all properties Hidden is not 'false'");
+            }
+            if(piAllRenditionFailed.isRequired() != false) {
+                result.add("Property info for opendma:RenditionFailed in all properties Required is not 'false'");
+            }
+            if(piAllRenditionFailed.isSystem() != true) {
+                result.add("Property info for opendma:RenditionFailed in all properties System is not 'true'");
+            }
+        }
+        return result;
+    }
+
+    public static List<String> verifyOdmaEffectiveAccess(OdmaObject obj) {
+        LinkedList<String> result = new LinkedList<>();
+        if(!(obj instanceof OdmaEffectiveAccess)) {
+            result.add("Does not implement OdmaEffectiveAccess interface");
+        }
+        result.addAll(verifyObjectBaseline(obj));
+        result.addAll(verifyOdmaObject(obj));
+        OdmaClass clazz = obj.getOdmaClass();
+        Iterable<OdmaPropertyInfo> declaredProperties = clazz != null ? clazz.getDeclaredProperties() : null;
+        Iterable<OdmaPropertyInfo> allProperties = clazz != null ? clazz.getProperties() : null;
+        // opendma:ReadAllowedPrincipals
+        OdmaQName qnameReadAllowedPrincipals = new OdmaQName("opendma","ReadAllowedPrincipals");
+        try {
+            OdmaProperty propReadAllowedPrincipals = obj.getProperty(qnameReadAllowedPrincipals);
+            if(propReadAllowedPrincipals.getName() == null) {
+                result.add("Property opendma:ReadAllowedPrincipals qname is null");
+            }
+            if(!"opendma".equals(propReadAllowedPrincipals.getName().getNamespace())) {
+                result.add("Property opendma:ReadAllowedPrincipals qname namespace is not 'opendma', found instead'"+propReadAllowedPrincipals.getName().getNamespace()+"'");
+            }
+            if(!"ReadAllowedPrincipals".equals(propReadAllowedPrincipals.getName().getName())) {
+                result.add("Property opendma:ReadAllowedPrincipals qname name is not 'ReadAllowedPrincipals', found instead'"+propReadAllowedPrincipals.getName().getName()+"'");
+            }
+            if(propReadAllowedPrincipals.getType() != OdmaType.STRING) {
+                result.add("Property opendma:ReadAllowedPrincipals type is not 'STRING'");
+            }
+            if(propReadAllowedPrincipals.isMultiValue() != true) {
+                result.add("Property opendma:ReadAllowedPrincipals MultiValue is not 'true'");
+            }
+            if(!propReadAllowedPrincipals.isReadOnly()) {
+                result.add("Property opendma:ReadAllowedPrincipals ReadOnly must be 'true'");
+            }
+            if(propReadAllowedPrincipals.getValue() == null) {
+                result.add("Property opendma:ReadAllowedPrincipals is multi-valued but value is null");
+            }
+        } catch(OdmaPropertyNotFoundException pnfe) {
+            result.add("Missing property opendma:ReadAllowedPrincipals");
+        }
+        if(clazz != null && (new OdmaQName("opendma","EffectiveAccess")).equals(clazz.getQName())) {
+            OdmaPropertyInfo piDeclaredReadAllowedPrincipals = null;
+            if(declaredProperties != null) {
+                for(OdmaPropertyInfo pi : declaredProperties) {
+                    if(qnameReadAllowedPrincipals.equals(pi.getQName())) {
+                        if(piDeclaredReadAllowedPrincipals == null) {
+                            piDeclaredReadAllowedPrincipals = pi;
+                        } else {
+                            result.add("Declared properties in class have multiple property info objects with qname opendma:ReadAllowedPrincipals");
+                        }
+                    }
+                }
+            }
+            if(piDeclaredReadAllowedPrincipals == null) {
+                result.add("Declared properties in class have no property info object with qname opendma:ReadAllowedPrincipals");
+            }
+            if(piDeclaredReadAllowedPrincipals != null) {
+                if(!"opendma".equals(piDeclaredReadAllowedPrincipals.getNamespace())) {
+                    result.add("Property info for opendma:ReadAllowedPrincipals in declared properties qname namespace is not 'opendma'");
+                }
+                if(!"ReadAllowedPrincipals".equals(piDeclaredReadAllowedPrincipals.getName())) {
+                    result.add("Property info for opendma:ReadAllowedPrincipals in declared properties qname name is not 'ReadAllowedPrincipals'");
+                }
+                if(piDeclaredReadAllowedPrincipals.getDataType() != 1) {
+                    result.add("Property info for opendma:ReadAllowedPrincipals in declared properties data type is not '1'");
+                }
+                if(piDeclaredReadAllowedPrincipals.isMultiValue() != true) {
+                    result.add("Property info for opendma:ReadAllowedPrincipals in declared properties MultiValue is not 'true'");
+                }
+                if(piDeclaredReadAllowedPrincipals.isReadOnly() != true) {
+                    result.add("Property info for opendma:ReadAllowedPrincipals in declared properties ReadOnly is not 'true'");
+                }
+                if(piDeclaredReadAllowedPrincipals.isHidden() != false) {
+                    result.add("Property info for opendma:ReadAllowedPrincipals in declared properties Hidden is not 'false'");
+                }
+                if(piDeclaredReadAllowedPrincipals.isRequired() != false) {
+                result.add("Property info for opendma:ReadAllowedPrincipals in declared properties Required is not 'false'");
+                }
+                if(piDeclaredReadAllowedPrincipals.isSystem() != true) {
+                    result.add("Property info for opendma:ReadAllowedPrincipals in declared properties System is not 'true'");
+                }
+            }
+        }
+        OdmaPropertyInfo piAllReadAllowedPrincipals = null;
+        if(allProperties != null) {
+            for(OdmaPropertyInfo pi : allProperties) {
+                if(qnameReadAllowedPrincipals.equals(pi.getQName())) {
+                    if(piAllReadAllowedPrincipals == null) {
+                        piAllReadAllowedPrincipals = pi;
+                    } else {
+                        result.add("All properties in class have multiple property info objects with qname opendma:ReadAllowedPrincipals");
+                    }
+                }
+            }
+        }
+        if(piAllReadAllowedPrincipals == null) {
+            result.add("All properties in class have no property info object with qname opendma:ReadAllowedPrincipals");
+        }
+        if(piAllReadAllowedPrincipals != null) {
+            if(!"opendma".equals(piAllReadAllowedPrincipals.getNamespace())) {
+                result.add("Property info for opendma:ReadAllowedPrincipals in all properties qname namespace is not 'opendma'");
+            }
+            if(!"ReadAllowedPrincipals".equals(piAllReadAllowedPrincipals.getName())) {
+                result.add("Property info for opendma:ReadAllowedPrincipals in all properties qname name is not 'ReadAllowedPrincipals'");
+            }
+            if(piAllReadAllowedPrincipals.getDataType() != 1) {
+                result.add("Property info for opendma:ReadAllowedPrincipals in all properties data type is not '1'");
+            }
+            if(piAllReadAllowedPrincipals.isMultiValue() != true) {
+                result.add("Property info for opendma:ReadAllowedPrincipals in all properties MultiValue is not 'true'");
+            }
+            if(piAllReadAllowedPrincipals.isReadOnly() != true) {
+                result.add("Property info for opendma:ReadAllowedPrincipals in all properties ReadOnly is not 'true'");
+            }
+            if(piAllReadAllowedPrincipals.isHidden() != false) {
+                result.add("Property info for opendma:ReadAllowedPrincipals in all properties Hidden is not 'false'");
+            }
+            if(piAllReadAllowedPrincipals.isRequired() != false) {
+                result.add("Property info for opendma:ReadAllowedPrincipals in all properties Required is not 'false'");
+            }
+            if(piAllReadAllowedPrincipals.isSystem() != true) {
+                result.add("Property info for opendma:ReadAllowedPrincipals in all properties System is not 'true'");
+            }
+        }
+        // opendma:ReadDeniedPrincipals
+        OdmaQName qnameReadDeniedPrincipals = new OdmaQName("opendma","ReadDeniedPrincipals");
+        try {
+            OdmaProperty propReadDeniedPrincipals = obj.getProperty(qnameReadDeniedPrincipals);
+            if(propReadDeniedPrincipals.getName() == null) {
+                result.add("Property opendma:ReadDeniedPrincipals qname is null");
+            }
+            if(!"opendma".equals(propReadDeniedPrincipals.getName().getNamespace())) {
+                result.add("Property opendma:ReadDeniedPrincipals qname namespace is not 'opendma', found instead'"+propReadDeniedPrincipals.getName().getNamespace()+"'");
+            }
+            if(!"ReadDeniedPrincipals".equals(propReadDeniedPrincipals.getName().getName())) {
+                result.add("Property opendma:ReadDeniedPrincipals qname name is not 'ReadDeniedPrincipals', found instead'"+propReadDeniedPrincipals.getName().getName()+"'");
+            }
+            if(propReadDeniedPrincipals.getType() != OdmaType.STRING) {
+                result.add("Property opendma:ReadDeniedPrincipals type is not 'STRING'");
+            }
+            if(propReadDeniedPrincipals.isMultiValue() != true) {
+                result.add("Property opendma:ReadDeniedPrincipals MultiValue is not 'true'");
+            }
+            if(!propReadDeniedPrincipals.isReadOnly()) {
+                result.add("Property opendma:ReadDeniedPrincipals ReadOnly must be 'true'");
+            }
+            if(propReadDeniedPrincipals.getValue() == null) {
+                result.add("Property opendma:ReadDeniedPrincipals is multi-valued but value is null");
+            }
+        } catch(OdmaPropertyNotFoundException pnfe) {
+            result.add("Missing property opendma:ReadDeniedPrincipals");
+        }
+        if(clazz != null && (new OdmaQName("opendma","EffectiveAccess")).equals(clazz.getQName())) {
+            OdmaPropertyInfo piDeclaredReadDeniedPrincipals = null;
+            if(declaredProperties != null) {
+                for(OdmaPropertyInfo pi : declaredProperties) {
+                    if(qnameReadDeniedPrincipals.equals(pi.getQName())) {
+                        if(piDeclaredReadDeniedPrincipals == null) {
+                            piDeclaredReadDeniedPrincipals = pi;
+                        } else {
+                            result.add("Declared properties in class have multiple property info objects with qname opendma:ReadDeniedPrincipals");
+                        }
+                    }
+                }
+            }
+            if(piDeclaredReadDeniedPrincipals == null) {
+                result.add("Declared properties in class have no property info object with qname opendma:ReadDeniedPrincipals");
+            }
+            if(piDeclaredReadDeniedPrincipals != null) {
+                if(!"opendma".equals(piDeclaredReadDeniedPrincipals.getNamespace())) {
+                    result.add("Property info for opendma:ReadDeniedPrincipals in declared properties qname namespace is not 'opendma'");
+                }
+                if(!"ReadDeniedPrincipals".equals(piDeclaredReadDeniedPrincipals.getName())) {
+                    result.add("Property info for opendma:ReadDeniedPrincipals in declared properties qname name is not 'ReadDeniedPrincipals'");
+                }
+                if(piDeclaredReadDeniedPrincipals.getDataType() != 1) {
+                    result.add("Property info for opendma:ReadDeniedPrincipals in declared properties data type is not '1'");
+                }
+                if(piDeclaredReadDeniedPrincipals.isMultiValue() != true) {
+                    result.add("Property info for opendma:ReadDeniedPrincipals in declared properties MultiValue is not 'true'");
+                }
+                if(piDeclaredReadDeniedPrincipals.isReadOnly() != true) {
+                    result.add("Property info for opendma:ReadDeniedPrincipals in declared properties ReadOnly is not 'true'");
+                }
+                if(piDeclaredReadDeniedPrincipals.isHidden() != false) {
+                    result.add("Property info for opendma:ReadDeniedPrincipals in declared properties Hidden is not 'false'");
+                }
+                if(piDeclaredReadDeniedPrincipals.isRequired() != false) {
+                result.add("Property info for opendma:ReadDeniedPrincipals in declared properties Required is not 'false'");
+                }
+                if(piDeclaredReadDeniedPrincipals.isSystem() != true) {
+                    result.add("Property info for opendma:ReadDeniedPrincipals in declared properties System is not 'true'");
+                }
+            }
+        }
+        OdmaPropertyInfo piAllReadDeniedPrincipals = null;
+        if(allProperties != null) {
+            for(OdmaPropertyInfo pi : allProperties) {
+                if(qnameReadDeniedPrincipals.equals(pi.getQName())) {
+                    if(piAllReadDeniedPrincipals == null) {
+                        piAllReadDeniedPrincipals = pi;
+                    } else {
+                        result.add("All properties in class have multiple property info objects with qname opendma:ReadDeniedPrincipals");
+                    }
+                }
+            }
+        }
+        if(piAllReadDeniedPrincipals == null) {
+            result.add("All properties in class have no property info object with qname opendma:ReadDeniedPrincipals");
+        }
+        if(piAllReadDeniedPrincipals != null) {
+            if(!"opendma".equals(piAllReadDeniedPrincipals.getNamespace())) {
+                result.add("Property info for opendma:ReadDeniedPrincipals in all properties qname namespace is not 'opendma'");
+            }
+            if(!"ReadDeniedPrincipals".equals(piAllReadDeniedPrincipals.getName())) {
+                result.add("Property info for opendma:ReadDeniedPrincipals in all properties qname name is not 'ReadDeniedPrincipals'");
+            }
+            if(piAllReadDeniedPrincipals.getDataType() != 1) {
+                result.add("Property info for opendma:ReadDeniedPrincipals in all properties data type is not '1'");
+            }
+            if(piAllReadDeniedPrincipals.isMultiValue() != true) {
+                result.add("Property info for opendma:ReadDeniedPrincipals in all properties MultiValue is not 'true'");
+            }
+            if(piAllReadDeniedPrincipals.isReadOnly() != true) {
+                result.add("Property info for opendma:ReadDeniedPrincipals in all properties ReadOnly is not 'true'");
+            }
+            if(piAllReadDeniedPrincipals.isHidden() != false) {
+                result.add("Property info for opendma:ReadDeniedPrincipals in all properties Hidden is not 'false'");
+            }
+            if(piAllReadDeniedPrincipals.isRequired() != false) {
+                result.add("Property info for opendma:ReadDeniedPrincipals in all properties Required is not 'false'");
+            }
+            if(piAllReadDeniedPrincipals.isSystem() != true) {
+                result.add("Property info for opendma:ReadDeniedPrincipals in all properties System is not 'true'");
+            }
+        }
+        return result;
+    }
+
+    public static List<String> verifyOdmaTypeBasedAccess(OdmaObject obj) {
+        LinkedList<String> result = new LinkedList<>();
+        if(!(obj instanceof OdmaTypeBasedAccess)) {
+            result.add("Does not implement OdmaTypeBasedAccess interface");
+        }
+        result.addAll(verifyObjectBaseline(obj));
+        result.addAll(verifyOdmaObject(obj));
+        OdmaClass clazz = obj.getOdmaClass();
+        Iterable<OdmaPropertyInfo> declaredProperties = clazz != null ? clazz.getDeclaredProperties() : null;
+        Iterable<OdmaPropertyInfo> allProperties = clazz != null ? clazz.getProperties() : null;
+        // opendma:InstanceReadAllowedPrincipals
+        OdmaQName qnameInstanceReadAllowedPrincipals = new OdmaQName("opendma","InstanceReadAllowedPrincipals");
+        try {
+            OdmaProperty propInstanceReadAllowedPrincipals = obj.getProperty(qnameInstanceReadAllowedPrincipals);
+            if(propInstanceReadAllowedPrincipals.getName() == null) {
+                result.add("Property opendma:InstanceReadAllowedPrincipals qname is null");
+            }
+            if(!"opendma".equals(propInstanceReadAllowedPrincipals.getName().getNamespace())) {
+                result.add("Property opendma:InstanceReadAllowedPrincipals qname namespace is not 'opendma', found instead'"+propInstanceReadAllowedPrincipals.getName().getNamespace()+"'");
+            }
+            if(!"InstanceReadAllowedPrincipals".equals(propInstanceReadAllowedPrincipals.getName().getName())) {
+                result.add("Property opendma:InstanceReadAllowedPrincipals qname name is not 'InstanceReadAllowedPrincipals', found instead'"+propInstanceReadAllowedPrincipals.getName().getName()+"'");
+            }
+            if(propInstanceReadAllowedPrincipals.getType() != OdmaType.STRING) {
+                result.add("Property opendma:InstanceReadAllowedPrincipals type is not 'STRING'");
+            }
+            if(propInstanceReadAllowedPrincipals.isMultiValue() != true) {
+                result.add("Property opendma:InstanceReadAllowedPrincipals MultiValue is not 'true'");
+            }
+            if(!propInstanceReadAllowedPrincipals.isReadOnly()) {
+                result.add("Property opendma:InstanceReadAllowedPrincipals ReadOnly must be 'true'");
+            }
+            if(propInstanceReadAllowedPrincipals.getValue() == null) {
+                result.add("Property opendma:InstanceReadAllowedPrincipals is multi-valued but value is null");
+            }
+        } catch(OdmaPropertyNotFoundException pnfe) {
+            result.add("Missing property opendma:InstanceReadAllowedPrincipals");
+        }
+        if(clazz != null && (new OdmaQName("opendma","TypeBasedAccess")).equals(clazz.getQName())) {
+            OdmaPropertyInfo piDeclaredInstanceReadAllowedPrincipals = null;
+            if(declaredProperties != null) {
+                for(OdmaPropertyInfo pi : declaredProperties) {
+                    if(qnameInstanceReadAllowedPrincipals.equals(pi.getQName())) {
+                        if(piDeclaredInstanceReadAllowedPrincipals == null) {
+                            piDeclaredInstanceReadAllowedPrincipals = pi;
+                        } else {
+                            result.add("Declared properties in class have multiple property info objects with qname opendma:InstanceReadAllowedPrincipals");
+                        }
+                    }
+                }
+            }
+            if(piDeclaredInstanceReadAllowedPrincipals == null) {
+                result.add("Declared properties in class have no property info object with qname opendma:InstanceReadAllowedPrincipals");
+            }
+            if(piDeclaredInstanceReadAllowedPrincipals != null) {
+                if(!"opendma".equals(piDeclaredInstanceReadAllowedPrincipals.getNamespace())) {
+                    result.add("Property info for opendma:InstanceReadAllowedPrincipals in declared properties qname namespace is not 'opendma'");
+                }
+                if(!"InstanceReadAllowedPrincipals".equals(piDeclaredInstanceReadAllowedPrincipals.getName())) {
+                    result.add("Property info for opendma:InstanceReadAllowedPrincipals in declared properties qname name is not 'InstanceReadAllowedPrincipals'");
+                }
+                if(piDeclaredInstanceReadAllowedPrincipals.getDataType() != 1) {
+                    result.add("Property info for opendma:InstanceReadAllowedPrincipals in declared properties data type is not '1'");
+                }
+                if(piDeclaredInstanceReadAllowedPrincipals.isMultiValue() != true) {
+                    result.add("Property info for opendma:InstanceReadAllowedPrincipals in declared properties MultiValue is not 'true'");
+                }
+                if(piDeclaredInstanceReadAllowedPrincipals.isReadOnly() != true) {
+                    result.add("Property info for opendma:InstanceReadAllowedPrincipals in declared properties ReadOnly is not 'true'");
+                }
+                if(piDeclaredInstanceReadAllowedPrincipals.isHidden() != false) {
+                    result.add("Property info for opendma:InstanceReadAllowedPrincipals in declared properties Hidden is not 'false'");
+                }
+                if(piDeclaredInstanceReadAllowedPrincipals.isRequired() != false) {
+                result.add("Property info for opendma:InstanceReadAllowedPrincipals in declared properties Required is not 'false'");
+                }
+                if(piDeclaredInstanceReadAllowedPrincipals.isSystem() != true) {
+                    result.add("Property info for opendma:InstanceReadAllowedPrincipals in declared properties System is not 'true'");
+                }
+            }
+        }
+        OdmaPropertyInfo piAllInstanceReadAllowedPrincipals = null;
+        if(allProperties != null) {
+            for(OdmaPropertyInfo pi : allProperties) {
+                if(qnameInstanceReadAllowedPrincipals.equals(pi.getQName())) {
+                    if(piAllInstanceReadAllowedPrincipals == null) {
+                        piAllInstanceReadAllowedPrincipals = pi;
+                    } else {
+                        result.add("All properties in class have multiple property info objects with qname opendma:InstanceReadAllowedPrincipals");
+                    }
+                }
+            }
+        }
+        if(piAllInstanceReadAllowedPrincipals == null) {
+            result.add("All properties in class have no property info object with qname opendma:InstanceReadAllowedPrincipals");
+        }
+        if(piAllInstanceReadAllowedPrincipals != null) {
+            if(!"opendma".equals(piAllInstanceReadAllowedPrincipals.getNamespace())) {
+                result.add("Property info for opendma:InstanceReadAllowedPrincipals in all properties qname namespace is not 'opendma'");
+            }
+            if(!"InstanceReadAllowedPrincipals".equals(piAllInstanceReadAllowedPrincipals.getName())) {
+                result.add("Property info for opendma:InstanceReadAllowedPrincipals in all properties qname name is not 'InstanceReadAllowedPrincipals'");
+            }
+            if(piAllInstanceReadAllowedPrincipals.getDataType() != 1) {
+                result.add("Property info for opendma:InstanceReadAllowedPrincipals in all properties data type is not '1'");
+            }
+            if(piAllInstanceReadAllowedPrincipals.isMultiValue() != true) {
+                result.add("Property info for opendma:InstanceReadAllowedPrincipals in all properties MultiValue is not 'true'");
+            }
+            if(piAllInstanceReadAllowedPrincipals.isReadOnly() != true) {
+                result.add("Property info for opendma:InstanceReadAllowedPrincipals in all properties ReadOnly is not 'true'");
+            }
+            if(piAllInstanceReadAllowedPrincipals.isHidden() != false) {
+                result.add("Property info for opendma:InstanceReadAllowedPrincipals in all properties Hidden is not 'false'");
+            }
+            if(piAllInstanceReadAllowedPrincipals.isRequired() != false) {
+                result.add("Property info for opendma:InstanceReadAllowedPrincipals in all properties Required is not 'false'");
+            }
+            if(piAllInstanceReadAllowedPrincipals.isSystem() != true) {
+                result.add("Property info for opendma:InstanceReadAllowedPrincipals in all properties System is not 'true'");
+            }
+        }
+        // opendma:InstanceReadDeniedPrincipals
+        OdmaQName qnameInstanceReadDeniedPrincipals = new OdmaQName("opendma","InstanceReadDeniedPrincipals");
+        try {
+            OdmaProperty propInstanceReadDeniedPrincipals = obj.getProperty(qnameInstanceReadDeniedPrincipals);
+            if(propInstanceReadDeniedPrincipals.getName() == null) {
+                result.add("Property opendma:InstanceReadDeniedPrincipals qname is null");
+            }
+            if(!"opendma".equals(propInstanceReadDeniedPrincipals.getName().getNamespace())) {
+                result.add("Property opendma:InstanceReadDeniedPrincipals qname namespace is not 'opendma', found instead'"+propInstanceReadDeniedPrincipals.getName().getNamespace()+"'");
+            }
+            if(!"InstanceReadDeniedPrincipals".equals(propInstanceReadDeniedPrincipals.getName().getName())) {
+                result.add("Property opendma:InstanceReadDeniedPrincipals qname name is not 'InstanceReadDeniedPrincipals', found instead'"+propInstanceReadDeniedPrincipals.getName().getName()+"'");
+            }
+            if(propInstanceReadDeniedPrincipals.getType() != OdmaType.STRING) {
+                result.add("Property opendma:InstanceReadDeniedPrincipals type is not 'STRING'");
+            }
+            if(propInstanceReadDeniedPrincipals.isMultiValue() != true) {
+                result.add("Property opendma:InstanceReadDeniedPrincipals MultiValue is not 'true'");
+            }
+            if(!propInstanceReadDeniedPrincipals.isReadOnly()) {
+                result.add("Property opendma:InstanceReadDeniedPrincipals ReadOnly must be 'true'");
+            }
+            if(propInstanceReadDeniedPrincipals.getValue() == null) {
+                result.add("Property opendma:InstanceReadDeniedPrincipals is multi-valued but value is null");
+            }
+        } catch(OdmaPropertyNotFoundException pnfe) {
+            result.add("Missing property opendma:InstanceReadDeniedPrincipals");
+        }
+        if(clazz != null && (new OdmaQName("opendma","TypeBasedAccess")).equals(clazz.getQName())) {
+            OdmaPropertyInfo piDeclaredInstanceReadDeniedPrincipals = null;
+            if(declaredProperties != null) {
+                for(OdmaPropertyInfo pi : declaredProperties) {
+                    if(qnameInstanceReadDeniedPrincipals.equals(pi.getQName())) {
+                        if(piDeclaredInstanceReadDeniedPrincipals == null) {
+                            piDeclaredInstanceReadDeniedPrincipals = pi;
+                        } else {
+                            result.add("Declared properties in class have multiple property info objects with qname opendma:InstanceReadDeniedPrincipals");
+                        }
+                    }
+                }
+            }
+            if(piDeclaredInstanceReadDeniedPrincipals == null) {
+                result.add("Declared properties in class have no property info object with qname opendma:InstanceReadDeniedPrincipals");
+            }
+            if(piDeclaredInstanceReadDeniedPrincipals != null) {
+                if(!"opendma".equals(piDeclaredInstanceReadDeniedPrincipals.getNamespace())) {
+                    result.add("Property info for opendma:InstanceReadDeniedPrincipals in declared properties qname namespace is not 'opendma'");
+                }
+                if(!"InstanceReadDeniedPrincipals".equals(piDeclaredInstanceReadDeniedPrincipals.getName())) {
+                    result.add("Property info for opendma:InstanceReadDeniedPrincipals in declared properties qname name is not 'InstanceReadDeniedPrincipals'");
+                }
+                if(piDeclaredInstanceReadDeniedPrincipals.getDataType() != 1) {
+                    result.add("Property info for opendma:InstanceReadDeniedPrincipals in declared properties data type is not '1'");
+                }
+                if(piDeclaredInstanceReadDeniedPrincipals.isMultiValue() != true) {
+                    result.add("Property info for opendma:InstanceReadDeniedPrincipals in declared properties MultiValue is not 'true'");
+                }
+                if(piDeclaredInstanceReadDeniedPrincipals.isReadOnly() != true) {
+                    result.add("Property info for opendma:InstanceReadDeniedPrincipals in declared properties ReadOnly is not 'true'");
+                }
+                if(piDeclaredInstanceReadDeniedPrincipals.isHidden() != false) {
+                    result.add("Property info for opendma:InstanceReadDeniedPrincipals in declared properties Hidden is not 'false'");
+                }
+                if(piDeclaredInstanceReadDeniedPrincipals.isRequired() != false) {
+                result.add("Property info for opendma:InstanceReadDeniedPrincipals in declared properties Required is not 'false'");
+                }
+                if(piDeclaredInstanceReadDeniedPrincipals.isSystem() != true) {
+                    result.add("Property info for opendma:InstanceReadDeniedPrincipals in declared properties System is not 'true'");
+                }
+            }
+        }
+        OdmaPropertyInfo piAllInstanceReadDeniedPrincipals = null;
+        if(allProperties != null) {
+            for(OdmaPropertyInfo pi : allProperties) {
+                if(qnameInstanceReadDeniedPrincipals.equals(pi.getQName())) {
+                    if(piAllInstanceReadDeniedPrincipals == null) {
+                        piAllInstanceReadDeniedPrincipals = pi;
+                    } else {
+                        result.add("All properties in class have multiple property info objects with qname opendma:InstanceReadDeniedPrincipals");
+                    }
+                }
+            }
+        }
+        if(piAllInstanceReadDeniedPrincipals == null) {
+            result.add("All properties in class have no property info object with qname opendma:InstanceReadDeniedPrincipals");
+        }
+        if(piAllInstanceReadDeniedPrincipals != null) {
+            if(!"opendma".equals(piAllInstanceReadDeniedPrincipals.getNamespace())) {
+                result.add("Property info for opendma:InstanceReadDeniedPrincipals in all properties qname namespace is not 'opendma'");
+            }
+            if(!"InstanceReadDeniedPrincipals".equals(piAllInstanceReadDeniedPrincipals.getName())) {
+                result.add("Property info for opendma:InstanceReadDeniedPrincipals in all properties qname name is not 'InstanceReadDeniedPrincipals'");
+            }
+            if(piAllInstanceReadDeniedPrincipals.getDataType() != 1) {
+                result.add("Property info for opendma:InstanceReadDeniedPrincipals in all properties data type is not '1'");
+            }
+            if(piAllInstanceReadDeniedPrincipals.isMultiValue() != true) {
+                result.add("Property info for opendma:InstanceReadDeniedPrincipals in all properties MultiValue is not 'true'");
+            }
+            if(piAllInstanceReadDeniedPrincipals.isReadOnly() != true) {
+                result.add("Property info for opendma:InstanceReadDeniedPrincipals in all properties ReadOnly is not 'true'");
+            }
+            if(piAllInstanceReadDeniedPrincipals.isHidden() != false) {
+                result.add("Property info for opendma:InstanceReadDeniedPrincipals in all properties Hidden is not 'false'");
+            }
+            if(piAllInstanceReadDeniedPrincipals.isRequired() != false) {
+                result.add("Property info for opendma:InstanceReadDeniedPrincipals in all properties Required is not 'false'");
+            }
+            if(piAllInstanceReadDeniedPrincipals.isSystem() != true) {
+                result.add("Property info for opendma:InstanceReadDeniedPrincipals in all properties System is not 'true'");
+            }
+        }
+        // opendma:InstanceAccessEvaluationMode
+        OdmaQName qnameInstanceAccessEvaluationMode = new OdmaQName("opendma","InstanceAccessEvaluationMode");
+        try {
+            OdmaProperty propInstanceAccessEvaluationMode = obj.getProperty(qnameInstanceAccessEvaluationMode);
+            if(propInstanceAccessEvaluationMode.getName() == null) {
+                result.add("Property opendma:InstanceAccessEvaluationMode qname is null");
+            }
+            if(!"opendma".equals(propInstanceAccessEvaluationMode.getName().getNamespace())) {
+                result.add("Property opendma:InstanceAccessEvaluationMode qname namespace is not 'opendma', found instead'"+propInstanceAccessEvaluationMode.getName().getNamespace()+"'");
+            }
+            if(!"InstanceAccessEvaluationMode".equals(propInstanceAccessEvaluationMode.getName().getName())) {
+                result.add("Property opendma:InstanceAccessEvaluationMode qname name is not 'InstanceAccessEvaluationMode', found instead'"+propInstanceAccessEvaluationMode.getName().getName()+"'");
+            }
+            if(propInstanceAccessEvaluationMode.getType() != OdmaType.STRING) {
+                result.add("Property opendma:InstanceAccessEvaluationMode type is not 'STRING'");
+            }
+            if(propInstanceAccessEvaluationMode.isMultiValue() != false) {
+                result.add("Property opendma:InstanceAccessEvaluationMode MultiValue is not 'false'");
+            }
+            if(!propInstanceAccessEvaluationMode.isReadOnly()) {
+                result.add("Property opendma:InstanceAccessEvaluationMode ReadOnly must be 'true'");
+            }
+            if(propInstanceAccessEvaluationMode.getValue() == null) {
+                result.add("Property opendma:InstanceAccessEvaluationMode is required but value is null");
+            }
+        } catch(OdmaPropertyNotFoundException pnfe) {
+            result.add("Missing property opendma:InstanceAccessEvaluationMode");
+        }
+        if(clazz != null && (new OdmaQName("opendma","TypeBasedAccess")).equals(clazz.getQName())) {
+            OdmaPropertyInfo piDeclaredInstanceAccessEvaluationMode = null;
+            if(declaredProperties != null) {
+                for(OdmaPropertyInfo pi : declaredProperties) {
+                    if(qnameInstanceAccessEvaluationMode.equals(pi.getQName())) {
+                        if(piDeclaredInstanceAccessEvaluationMode == null) {
+                            piDeclaredInstanceAccessEvaluationMode = pi;
+                        } else {
+                            result.add("Declared properties in class have multiple property info objects with qname opendma:InstanceAccessEvaluationMode");
+                        }
+                    }
+                }
+            }
+            if(piDeclaredInstanceAccessEvaluationMode == null) {
+                result.add("Declared properties in class have no property info object with qname opendma:InstanceAccessEvaluationMode");
+            }
+            if(piDeclaredInstanceAccessEvaluationMode != null) {
+                if(!"opendma".equals(piDeclaredInstanceAccessEvaluationMode.getNamespace())) {
+                    result.add("Property info for opendma:InstanceAccessEvaluationMode in declared properties qname namespace is not 'opendma'");
+                }
+                if(!"InstanceAccessEvaluationMode".equals(piDeclaredInstanceAccessEvaluationMode.getName())) {
+                    result.add("Property info for opendma:InstanceAccessEvaluationMode in declared properties qname name is not 'InstanceAccessEvaluationMode'");
+                }
+                if(piDeclaredInstanceAccessEvaluationMode.getDataType() != 1) {
+                    result.add("Property info for opendma:InstanceAccessEvaluationMode in declared properties data type is not '1'");
+                }
+                if(piDeclaredInstanceAccessEvaluationMode.isMultiValue() != false) {
+                    result.add("Property info for opendma:InstanceAccessEvaluationMode in declared properties MultiValue is not 'false'");
+                }
+                if(piDeclaredInstanceAccessEvaluationMode.isReadOnly() != true) {
+                    result.add("Property info for opendma:InstanceAccessEvaluationMode in declared properties ReadOnly is not 'true'");
+                }
+                if(piDeclaredInstanceAccessEvaluationMode.isHidden() != false) {
+                    result.add("Property info for opendma:InstanceAccessEvaluationMode in declared properties Hidden is not 'false'");
+                }
+                if(piDeclaredInstanceAccessEvaluationMode.isRequired() != true) {
+                result.add("Property info for opendma:InstanceAccessEvaluationMode in declared properties Required is not 'true'");
+                }
+                if(piDeclaredInstanceAccessEvaluationMode.isSystem() != true) {
+                    result.add("Property info for opendma:InstanceAccessEvaluationMode in declared properties System is not 'true'");
+                }
+            }
+        }
+        OdmaPropertyInfo piAllInstanceAccessEvaluationMode = null;
+        if(allProperties != null) {
+            for(OdmaPropertyInfo pi : allProperties) {
+                if(qnameInstanceAccessEvaluationMode.equals(pi.getQName())) {
+                    if(piAllInstanceAccessEvaluationMode == null) {
+                        piAllInstanceAccessEvaluationMode = pi;
+                    } else {
+                        result.add("All properties in class have multiple property info objects with qname opendma:InstanceAccessEvaluationMode");
+                    }
+                }
+            }
+        }
+        if(piAllInstanceAccessEvaluationMode == null) {
+            result.add("All properties in class have no property info object with qname opendma:InstanceAccessEvaluationMode");
+        }
+        if(piAllInstanceAccessEvaluationMode != null) {
+            if(!"opendma".equals(piAllInstanceAccessEvaluationMode.getNamespace())) {
+                result.add("Property info for opendma:InstanceAccessEvaluationMode in all properties qname namespace is not 'opendma'");
+            }
+            if(!"InstanceAccessEvaluationMode".equals(piAllInstanceAccessEvaluationMode.getName())) {
+                result.add("Property info for opendma:InstanceAccessEvaluationMode in all properties qname name is not 'InstanceAccessEvaluationMode'");
+            }
+            if(piAllInstanceAccessEvaluationMode.getDataType() != 1) {
+                result.add("Property info for opendma:InstanceAccessEvaluationMode in all properties data type is not '1'");
+            }
+            if(piAllInstanceAccessEvaluationMode.isMultiValue() != false) {
+                result.add("Property info for opendma:InstanceAccessEvaluationMode in all properties MultiValue is not 'false'");
+            }
+            if(piAllInstanceAccessEvaluationMode.isReadOnly() != true) {
+                result.add("Property info for opendma:InstanceAccessEvaluationMode in all properties ReadOnly is not 'true'");
+            }
+            if(piAllInstanceAccessEvaluationMode.isHidden() != false) {
+                result.add("Property info for opendma:InstanceAccessEvaluationMode in all properties Hidden is not 'false'");
+            }
+            if(piAllInstanceAccessEvaluationMode.isRequired() != true) {
+                result.add("Property info for opendma:InstanceAccessEvaluationMode in all properties Required is not 'true'");
+            }
+            if(piAllInstanceAccessEvaluationMode.isSystem() != true) {
+                result.add("Property info for opendma:InstanceAccessEvaluationMode in all properties System is not 'true'");
+            }
+        }
+        return result;
+    }
+
+    public static List<String> verifyOdmaSearchTemplate(OdmaObject obj) {
+        LinkedList<String> result = new LinkedList<>();
+        if(!(obj instanceof OdmaSearchTemplate)) {
+            result.add("Does not implement OdmaSearchTemplate interface");
+        }
+        result.addAll(verifyObjectBaseline(obj));
+        result.addAll(verifyOdmaObject(obj));
+        OdmaClass clazz = obj.getOdmaClass();
+        Iterable<OdmaPropertyInfo> declaredProperties = clazz != null ? clazz.getDeclaredProperties() : null;
+        Iterable<OdmaPropertyInfo> allProperties = clazz != null ? clazz.getProperties() : null;
+        // opendma:SearchTemplateName
+        OdmaQName qnameSearchTemplateName = new OdmaQName("opendma","SearchTemplateName");
+        try {
+            OdmaProperty propSearchTemplateName = obj.getProperty(qnameSearchTemplateName);
+            if(propSearchTemplateName.getName() == null) {
+                result.add("Property opendma:SearchTemplateName qname is null");
+            }
+            if(!"opendma".equals(propSearchTemplateName.getName().getNamespace())) {
+                result.add("Property opendma:SearchTemplateName qname namespace is not 'opendma', found instead'"+propSearchTemplateName.getName().getNamespace()+"'");
+            }
+            if(!"SearchTemplateName".equals(propSearchTemplateName.getName().getName())) {
+                result.add("Property opendma:SearchTemplateName qname name is not 'SearchTemplateName', found instead'"+propSearchTemplateName.getName().getName()+"'");
+            }
+            if(propSearchTemplateName.getType() != OdmaType.STRING) {
+                result.add("Property opendma:SearchTemplateName type is not 'STRING'");
+            }
+            if(propSearchTemplateName.isMultiValue() != false) {
+                result.add("Property opendma:SearchTemplateName MultiValue is not 'false'");
+            }
+            if(propSearchTemplateName.getValue() == null) {
+                result.add("Property opendma:SearchTemplateName is required but value is null");
+            }
+        } catch(OdmaPropertyNotFoundException pnfe) {
+            result.add("Missing property opendma:SearchTemplateName");
+        }
+        if(clazz != null && (new OdmaQName("opendma","SearchTemplate")).equals(clazz.getQName())) {
+            OdmaPropertyInfo piDeclaredSearchTemplateName = null;
+            if(declaredProperties != null) {
+                for(OdmaPropertyInfo pi : declaredProperties) {
+                    if(qnameSearchTemplateName.equals(pi.getQName())) {
+                        if(piDeclaredSearchTemplateName == null) {
+                            piDeclaredSearchTemplateName = pi;
+                        } else {
+                            result.add("Declared properties in class have multiple property info objects with qname opendma:SearchTemplateName");
+                        }
+                    }
+                }
+            }
+            if(piDeclaredSearchTemplateName == null) {
+                result.add("Declared properties in class have no property info object with qname opendma:SearchTemplateName");
+            }
+            if(piDeclaredSearchTemplateName != null) {
+                if(!"opendma".equals(piDeclaredSearchTemplateName.getNamespace())) {
+                    result.add("Property info for opendma:SearchTemplateName in declared properties qname namespace is not 'opendma'");
+                }
+                if(!"SearchTemplateName".equals(piDeclaredSearchTemplateName.getName())) {
+                    result.add("Property info for opendma:SearchTemplateName in declared properties qname name is not 'SearchTemplateName'");
+                }
+                if(piDeclaredSearchTemplateName.getDataType() != 1) {
+                    result.add("Property info for opendma:SearchTemplateName in declared properties data type is not '1'");
+                }
+                if(piDeclaredSearchTemplateName.isMultiValue() != false) {
+                    result.add("Property info for opendma:SearchTemplateName in declared properties MultiValue is not 'false'");
+                }
+                if(piDeclaredSearchTemplateName.isReadOnly() != false) {
+                    result.add("Property info for opendma:SearchTemplateName in declared properties ReadOnly is not 'false'");
+                }
+                if(piDeclaredSearchTemplateName.isHidden() != false) {
+                    result.add("Property info for opendma:SearchTemplateName in declared properties Hidden is not 'false'");
+                }
+                if(piDeclaredSearchTemplateName.isRequired() != true) {
+                result.add("Property info for opendma:SearchTemplateName in declared properties Required is not 'true'");
+                }
+                if(piDeclaredSearchTemplateName.isSystem() != true) {
+                    result.add("Property info for opendma:SearchTemplateName in declared properties System is not 'true'");
+                }
+            }
+        }
+        OdmaPropertyInfo piAllSearchTemplateName = null;
+        if(allProperties != null) {
+            for(OdmaPropertyInfo pi : allProperties) {
+                if(qnameSearchTemplateName.equals(pi.getQName())) {
+                    if(piAllSearchTemplateName == null) {
+                        piAllSearchTemplateName = pi;
+                    } else {
+                        result.add("All properties in class have multiple property info objects with qname opendma:SearchTemplateName");
+                    }
+                }
+            }
+        }
+        if(piAllSearchTemplateName == null) {
+            result.add("All properties in class have no property info object with qname opendma:SearchTemplateName");
+        }
+        if(piAllSearchTemplateName != null) {
+            if(!"opendma".equals(piAllSearchTemplateName.getNamespace())) {
+                result.add("Property info for opendma:SearchTemplateName in all properties qname namespace is not 'opendma'");
+            }
+            if(!"SearchTemplateName".equals(piAllSearchTemplateName.getName())) {
+                result.add("Property info for opendma:SearchTemplateName in all properties qname name is not 'SearchTemplateName'");
+            }
+            if(piAllSearchTemplateName.getDataType() != 1) {
+                result.add("Property info for opendma:SearchTemplateName in all properties data type is not '1'");
+            }
+            if(piAllSearchTemplateName.isMultiValue() != false) {
+                result.add("Property info for opendma:SearchTemplateName in all properties MultiValue is not 'false'");
+            }
+            if(piAllSearchTemplateName.isReadOnly() != false) {
+                result.add("Property info for opendma:SearchTemplateName in all properties ReadOnly is not 'false'");
+            }
+            if(piAllSearchTemplateName.isHidden() != false) {
+                result.add("Property info for opendma:SearchTemplateName in all properties Hidden is not 'false'");
+            }
+            if(piAllSearchTemplateName.isRequired() != true) {
+                result.add("Property info for opendma:SearchTemplateName in all properties Required is not 'true'");
+            }
+            if(piAllSearchTemplateName.isSystem() != true) {
+                result.add("Property info for opendma:SearchTemplateName in all properties System is not 'true'");
+            }
+        }
+        // opendma:SearchTemplateDescription
+        OdmaQName qnameSearchTemplateDescription = new OdmaQName("opendma","SearchTemplateDescription");
+        try {
+            OdmaProperty propSearchTemplateDescription = obj.getProperty(qnameSearchTemplateDescription);
+            if(propSearchTemplateDescription.getName() == null) {
+                result.add("Property opendma:SearchTemplateDescription qname is null");
+            }
+            if(!"opendma".equals(propSearchTemplateDescription.getName().getNamespace())) {
+                result.add("Property opendma:SearchTemplateDescription qname namespace is not 'opendma', found instead'"+propSearchTemplateDescription.getName().getNamespace()+"'");
+            }
+            if(!"SearchTemplateDescription".equals(propSearchTemplateDescription.getName().getName())) {
+                result.add("Property opendma:SearchTemplateDescription qname name is not 'SearchTemplateDescription', found instead'"+propSearchTemplateDescription.getName().getName()+"'");
+            }
+            if(propSearchTemplateDescription.getType() != OdmaType.STRING) {
+                result.add("Property opendma:SearchTemplateDescription type is not 'STRING'");
+            }
+            if(propSearchTemplateDescription.isMultiValue() != false) {
+                result.add("Property opendma:SearchTemplateDescription MultiValue is not 'false'");
+            }
+        } catch(OdmaPropertyNotFoundException pnfe) {
+            result.add("Missing property opendma:SearchTemplateDescription");
+        }
+        if(clazz != null && (new OdmaQName("opendma","SearchTemplate")).equals(clazz.getQName())) {
+            OdmaPropertyInfo piDeclaredSearchTemplateDescription = null;
+            if(declaredProperties != null) {
+                for(OdmaPropertyInfo pi : declaredProperties) {
+                    if(qnameSearchTemplateDescription.equals(pi.getQName())) {
+                        if(piDeclaredSearchTemplateDescription == null) {
+                            piDeclaredSearchTemplateDescription = pi;
+                        } else {
+                            result.add("Declared properties in class have multiple property info objects with qname opendma:SearchTemplateDescription");
+                        }
+                    }
+                }
+            }
+            if(piDeclaredSearchTemplateDescription == null) {
+                result.add("Declared properties in class have no property info object with qname opendma:SearchTemplateDescription");
+            }
+            if(piDeclaredSearchTemplateDescription != null) {
+                if(!"opendma".equals(piDeclaredSearchTemplateDescription.getNamespace())) {
+                    result.add("Property info for opendma:SearchTemplateDescription in declared properties qname namespace is not 'opendma'");
+                }
+                if(!"SearchTemplateDescription".equals(piDeclaredSearchTemplateDescription.getName())) {
+                    result.add("Property info for opendma:SearchTemplateDescription in declared properties qname name is not 'SearchTemplateDescription'");
+                }
+                if(piDeclaredSearchTemplateDescription.getDataType() != 1) {
+                    result.add("Property info for opendma:SearchTemplateDescription in declared properties data type is not '1'");
+                }
+                if(piDeclaredSearchTemplateDescription.isMultiValue() != false) {
+                    result.add("Property info for opendma:SearchTemplateDescription in declared properties MultiValue is not 'false'");
+                }
+                if(piDeclaredSearchTemplateDescription.isReadOnly() != false) {
+                    result.add("Property info for opendma:SearchTemplateDescription in declared properties ReadOnly is not 'false'");
+                }
+                if(piDeclaredSearchTemplateDescription.isHidden() != false) {
+                    result.add("Property info for opendma:SearchTemplateDescription in declared properties Hidden is not 'false'");
+                }
+                if(piDeclaredSearchTemplateDescription.isRequired() != false) {
+                result.add("Property info for opendma:SearchTemplateDescription in declared properties Required is not 'false'");
+                }
+                if(piDeclaredSearchTemplateDescription.isSystem() != true) {
+                    result.add("Property info for opendma:SearchTemplateDescription in declared properties System is not 'true'");
+                }
+            }
+        }
+        OdmaPropertyInfo piAllSearchTemplateDescription = null;
+        if(allProperties != null) {
+            for(OdmaPropertyInfo pi : allProperties) {
+                if(qnameSearchTemplateDescription.equals(pi.getQName())) {
+                    if(piAllSearchTemplateDescription == null) {
+                        piAllSearchTemplateDescription = pi;
+                    } else {
+                        result.add("All properties in class have multiple property info objects with qname opendma:SearchTemplateDescription");
+                    }
+                }
+            }
+        }
+        if(piAllSearchTemplateDescription == null) {
+            result.add("All properties in class have no property info object with qname opendma:SearchTemplateDescription");
+        }
+        if(piAllSearchTemplateDescription != null) {
+            if(!"opendma".equals(piAllSearchTemplateDescription.getNamespace())) {
+                result.add("Property info for opendma:SearchTemplateDescription in all properties qname namespace is not 'opendma'");
+            }
+            if(!"SearchTemplateDescription".equals(piAllSearchTemplateDescription.getName())) {
+                result.add("Property info for opendma:SearchTemplateDescription in all properties qname name is not 'SearchTemplateDescription'");
+            }
+            if(piAllSearchTemplateDescription.getDataType() != 1) {
+                result.add("Property info for opendma:SearchTemplateDescription in all properties data type is not '1'");
+            }
+            if(piAllSearchTemplateDescription.isMultiValue() != false) {
+                result.add("Property info for opendma:SearchTemplateDescription in all properties MultiValue is not 'false'");
+            }
+            if(piAllSearchTemplateDescription.isReadOnly() != false) {
+                result.add("Property info for opendma:SearchTemplateDescription in all properties ReadOnly is not 'false'");
+            }
+            if(piAllSearchTemplateDescription.isHidden() != false) {
+                result.add("Property info for opendma:SearchTemplateDescription in all properties Hidden is not 'false'");
+            }
+            if(piAllSearchTemplateDescription.isRequired() != false) {
+                result.add("Property info for opendma:SearchTemplateDescription in all properties Required is not 'false'");
+            }
+            if(piAllSearchTemplateDescription.isSystem() != true) {
+                result.add("Property info for opendma:SearchTemplateDescription in all properties System is not 'true'");
+            }
+        }
+        // opendma:PortableSearchTemplate
+        OdmaQName qnamePortableSearchTemplate = new OdmaQName("opendma","PortableSearchTemplate");
+        try {
+            OdmaProperty propPortableSearchTemplate = obj.getProperty(qnamePortableSearchTemplate);
+            if(propPortableSearchTemplate.getName() == null) {
+                result.add("Property opendma:PortableSearchTemplate qname is null");
+            }
+            if(!"opendma".equals(propPortableSearchTemplate.getName().getNamespace())) {
+                result.add("Property opendma:PortableSearchTemplate qname namespace is not 'opendma', found instead'"+propPortableSearchTemplate.getName().getNamespace()+"'");
+            }
+            if(!"PortableSearchTemplate".equals(propPortableSearchTemplate.getName().getName())) {
+                result.add("Property opendma:PortableSearchTemplate qname name is not 'PortableSearchTemplate', found instead'"+propPortableSearchTemplate.getName().getName()+"'");
+            }
+            if(propPortableSearchTemplate.getType() != OdmaType.CONTENT) {
+                result.add("Property opendma:PortableSearchTemplate type is not 'CONTENT'");
+            }
+            if(propPortableSearchTemplate.isMultiValue() != false) {
+                result.add("Property opendma:PortableSearchTemplate MultiValue is not 'false'");
+            }
+            if(propPortableSearchTemplate.getValue() == null) {
+                result.add("Property opendma:PortableSearchTemplate is required but value is null");
+            }
+        } catch(OdmaPropertyNotFoundException pnfe) {
+            result.add("Missing property opendma:PortableSearchTemplate");
+        }
+        if(clazz != null && (new OdmaQName("opendma","SearchTemplate")).equals(clazz.getQName())) {
+            OdmaPropertyInfo piDeclaredPortableSearchTemplate = null;
+            if(declaredProperties != null) {
+                for(OdmaPropertyInfo pi : declaredProperties) {
+                    if(qnamePortableSearchTemplate.equals(pi.getQName())) {
+                        if(piDeclaredPortableSearchTemplate == null) {
+                            piDeclaredPortableSearchTemplate = pi;
+                        } else {
+                            result.add("Declared properties in class have multiple property info objects with qname opendma:PortableSearchTemplate");
+                        }
+                    }
+                }
+            }
+            if(piDeclaredPortableSearchTemplate == null) {
+                result.add("Declared properties in class have no property info object with qname opendma:PortableSearchTemplate");
+            }
+            if(piDeclaredPortableSearchTemplate != null) {
+                if(!"opendma".equals(piDeclaredPortableSearchTemplate.getNamespace())) {
+                    result.add("Property info for opendma:PortableSearchTemplate in declared properties qname namespace is not 'opendma'");
+                }
+                if(!"PortableSearchTemplate".equals(piDeclaredPortableSearchTemplate.getName())) {
+                    result.add("Property info for opendma:PortableSearchTemplate in declared properties qname name is not 'PortableSearchTemplate'");
+                }
+                if(piDeclaredPortableSearchTemplate.getDataType() != 11) {
+                    result.add("Property info for opendma:PortableSearchTemplate in declared properties data type is not '11'");
+                }
+                if(piDeclaredPortableSearchTemplate.isMultiValue() != false) {
+                    result.add("Property info for opendma:PortableSearchTemplate in declared properties MultiValue is not 'false'");
+                }
+                if(piDeclaredPortableSearchTemplate.isReadOnly() != false) {
+                    result.add("Property info for opendma:PortableSearchTemplate in declared properties ReadOnly is not 'false'");
+                }
+                if(piDeclaredPortableSearchTemplate.isHidden() != false) {
+                    result.add("Property info for opendma:PortableSearchTemplate in declared properties Hidden is not 'false'");
+                }
+                if(piDeclaredPortableSearchTemplate.isRequired() != true) {
+                result.add("Property info for opendma:PortableSearchTemplate in declared properties Required is not 'true'");
+                }
+                if(piDeclaredPortableSearchTemplate.isSystem() != true) {
+                    result.add("Property info for opendma:PortableSearchTemplate in declared properties System is not 'true'");
+                }
+            }
+        }
+        OdmaPropertyInfo piAllPortableSearchTemplate = null;
+        if(allProperties != null) {
+            for(OdmaPropertyInfo pi : allProperties) {
+                if(qnamePortableSearchTemplate.equals(pi.getQName())) {
+                    if(piAllPortableSearchTemplate == null) {
+                        piAllPortableSearchTemplate = pi;
+                    } else {
+                        result.add("All properties in class have multiple property info objects with qname opendma:PortableSearchTemplate");
+                    }
+                }
+            }
+        }
+        if(piAllPortableSearchTemplate == null) {
+            result.add("All properties in class have no property info object with qname opendma:PortableSearchTemplate");
+        }
+        if(piAllPortableSearchTemplate != null) {
+            if(!"opendma".equals(piAllPortableSearchTemplate.getNamespace())) {
+                result.add("Property info for opendma:PortableSearchTemplate in all properties qname namespace is not 'opendma'");
+            }
+            if(!"PortableSearchTemplate".equals(piAllPortableSearchTemplate.getName())) {
+                result.add("Property info for opendma:PortableSearchTemplate in all properties qname name is not 'PortableSearchTemplate'");
+            }
+            if(piAllPortableSearchTemplate.getDataType() != 11) {
+                result.add("Property info for opendma:PortableSearchTemplate in all properties data type is not '11'");
+            }
+            if(piAllPortableSearchTemplate.isMultiValue() != false) {
+                result.add("Property info for opendma:PortableSearchTemplate in all properties MultiValue is not 'false'");
+            }
+            if(piAllPortableSearchTemplate.isReadOnly() != false) {
+                result.add("Property info for opendma:PortableSearchTemplate in all properties ReadOnly is not 'false'");
+            }
+            if(piAllPortableSearchTemplate.isHidden() != false) {
+                result.add("Property info for opendma:PortableSearchTemplate in all properties Hidden is not 'false'");
+            }
+            if(piAllPortableSearchTemplate.isRequired() != true) {
+                result.add("Property info for opendma:PortableSearchTemplate in all properties Required is not 'true'");
+            }
+            if(piAllPortableSearchTemplate.isSystem() != true) {
+                result.add("Property info for opendma:PortableSearchTemplate in all properties System is not 'true'");
             }
         }
         return result;

@@ -11,6 +11,7 @@ import org.opendma.api.OdmaClass;
 import org.opendma.api.OdmaCommonNames;
 import org.opendma.api.OdmaGuid;
 import org.opendma.api.OdmaId;
+import org.opendma.api.OdmaLegalHold;
 import org.opendma.api.OdmaObject;
 import org.opendma.api.OdmaProperty;
 import org.opendma.api.OdmaPropertyInfo;
@@ -155,7 +156,8 @@ public class OdmaStaticClassHierarchy {
     }
 
     protected void buildRepositoryObject(String name, String displayName, OdmaId repositoryObjectId) throws OdmaInvalidDataTypeException, OdmaAccessDeniedException {
-        OdmaStaticSystemRepository repo = new OdmaStaticSystemRepository(repositoryObjectProperties, name, displayName, repositoryId, repositoryObjectId, getClassInfo(OdmaCommonNames.CLASS_OBJECT), rootAspects);
+        Iterable<OdmaLegalHold> allLegalHolds = new ArrayList<OdmaLegalHold>(0);
+        OdmaStaticSystemRepository repo = new OdmaStaticSystemRepository(repositoryObjectProperties, name, displayName, repositoryId, repositoryObjectId, getClassInfo(OdmaCommonNames.CLASS_OBJECT), rootAspects, allLegalHolds);
         repo.patchClass(getClassInfo(OdmaCommonNames.CLASS_REPOSITORY));
         repositoryObject = repo;
         setRepositoryObject();
@@ -411,6 +413,7 @@ public class OdmaStaticClassHierarchy {
         registerPropertyInfo(OdmaCommonNames.CLASS_REPOSITORY, OdmaCommonNames.PROPERTY_ROOTCLASS, new OdmaStaticSystemPropertyInfoRepositoryRootClass(getFilterable(OdmaCommonNames.CLASS_REPOSITORY,OdmaCommonNames.PROPERTY_ROOTCLASS)));
         registerPropertyInfo(OdmaCommonNames.CLASS_REPOSITORY, OdmaCommonNames.PROPERTY_ROOTASPECTS, new OdmaStaticSystemPropertyInfoRepositoryRootAspects(getFilterable(OdmaCommonNames.CLASS_REPOSITORY,OdmaCommonNames.PROPERTY_ROOTASPECTS)));
         registerPropertyInfo(OdmaCommonNames.CLASS_REPOSITORY, OdmaCommonNames.PROPERTY_ROOTFOLDER, new OdmaStaticSystemPropertyInfoRepositoryRootFolder(getFilterable(OdmaCommonNames.CLASS_REPOSITORY,OdmaCommonNames.PROPERTY_ROOTFOLDER)));
+        registerPropertyInfo(OdmaCommonNames.CLASS_REPOSITORY, OdmaCommonNames.PROPERTY_ALLLEGALHOLDS, new OdmaStaticSystemPropertyInfoRepositoryAllLegalHolds(getFilterable(OdmaCommonNames.CLASS_REPOSITORY,OdmaCommonNames.PROPERTY_ALLLEGALHOLDS)));
         registerPropertyInfo(OdmaCommonNames.CLASS_AUDITSTAMPED, OdmaCommonNames.PROPERTY_CREATEDAT, new OdmaStaticSystemPropertyInfoAuditStampedCreatedAt(getFilterable(OdmaCommonNames.CLASS_AUDITSTAMPED,OdmaCommonNames.PROPERTY_CREATEDAT)));
         registerPropertyInfo(OdmaCommonNames.CLASS_AUDITSTAMPED, OdmaCommonNames.PROPERTY_CREATEDBY, new OdmaStaticSystemPropertyInfoAuditStampedCreatedBy(getFilterable(OdmaCommonNames.CLASS_AUDITSTAMPED,OdmaCommonNames.PROPERTY_CREATEDBY)));
         registerPropertyInfo(OdmaCommonNames.CLASS_AUDITSTAMPED, OdmaCommonNames.PROPERTY_LASTMODIFIEDAT, new OdmaStaticSystemPropertyInfoAuditStampedLastModifiedAt(getFilterable(OdmaCommonNames.CLASS_AUDITSTAMPED,OdmaCommonNames.PROPERTY_LASTMODIFIEDAT)));
@@ -446,6 +449,41 @@ public class OdmaStaticClassHierarchy {
         registerPropertyInfo(OdmaCommonNames.CLASS_ASSOCIATION, OdmaCommonNames.PROPERTY_NAME, new OdmaStaticSystemPropertyInfoAssociationName(getFilterable(OdmaCommonNames.CLASS_ASSOCIATION,OdmaCommonNames.PROPERTY_NAME)));
         registerPropertyInfo(OdmaCommonNames.CLASS_ASSOCIATION, OdmaCommonNames.PROPERTY_CONTAINER, new OdmaStaticSystemPropertyInfoAssociationContainer(getFilterable(OdmaCommonNames.CLASS_ASSOCIATION,OdmaCommonNames.PROPERTY_CONTAINER)));
         registerPropertyInfo(OdmaCommonNames.CLASS_ASSOCIATION, OdmaCommonNames.PROPERTY_CONTAINABLE, new OdmaStaticSystemPropertyInfoAssociationContainable(getFilterable(OdmaCommonNames.CLASS_ASSOCIATION,OdmaCommonNames.PROPERTY_CONTAINABLE)));
+        registerPropertyInfo(OdmaCommonNames.CLASS_COMPOSITEDOCUMENT, OdmaCommonNames.PROPERTY_COMPONENTS, new OdmaStaticSystemPropertyInfoCompositeDocumentComponents(getFilterable(OdmaCommonNames.CLASS_COMPOSITEDOCUMENT,OdmaCommonNames.PROPERTY_COMPONENTS)));
+        registerPropertyInfo(OdmaCommonNames.CLASS_COMPOSITEDOCUMENT, OdmaCommonNames.PROPERTY_COMPONENTLINKS, new OdmaStaticSystemPropertyInfoCompositeDocumentComponentLinks(getFilterable(OdmaCommonNames.CLASS_COMPOSITEDOCUMENT,OdmaCommonNames.PROPERTY_COMPONENTLINKS)));
+        registerPropertyInfo(OdmaCommonNames.CLASS_COMPONENTLINK, OdmaCommonNames.PROPERTY_PARENTCOMPOSITE, new OdmaStaticSystemPropertyInfoComponentLinkParentComposite(getFilterable(OdmaCommonNames.CLASS_COMPONENTLINK,OdmaCommonNames.PROPERTY_PARENTCOMPOSITE)));
+        registerPropertyInfo(OdmaCommonNames.CLASS_COMPONENTLINK, OdmaCommonNames.PROPERTY_COMPONENT, new OdmaStaticSystemPropertyInfoComponentLinkComponent(getFilterable(OdmaCommonNames.CLASS_COMPONENTLINK,OdmaCommonNames.PROPERTY_COMPONENT)));
+        registerPropertyInfo(OdmaCommonNames.CLASS_COMPONENTLINK, OdmaCommonNames.PROPERTY_COMPONENTORDER, new OdmaStaticSystemPropertyInfoComponentLinkComponentOrder(getFilterable(OdmaCommonNames.CLASS_COMPONENTLINK,OdmaCommonNames.PROPERTY_COMPONENTORDER)));
+        registerPropertyInfo(OdmaCommonNames.CLASS_LEGALHOLD, OdmaCommonNames.PROPERTY_HOLDTITLE, new OdmaStaticSystemPropertyInfoLegalHoldHoldTitle(getFilterable(OdmaCommonNames.CLASS_LEGALHOLD,OdmaCommonNames.PROPERTY_HOLDTITLE)));
+        registerPropertyInfo(OdmaCommonNames.CLASS_LEGALHOLD, OdmaCommonNames.PROPERTY_HOLDDESCRIPTION, new OdmaStaticSystemPropertyInfoLegalHoldHoldDescription(getFilterable(OdmaCommonNames.CLASS_LEGALHOLD,OdmaCommonNames.PROPERTY_HOLDDESCRIPTION)));
+        registerPropertyInfo(OdmaCommonNames.CLASS_LEGALHOLD, OdmaCommonNames.PROPERTY_HOLDOBJECTS, new OdmaStaticSystemPropertyInfoLegalHoldHoldObjects(getFilterable(OdmaCommonNames.CLASS_LEGALHOLD,OdmaCommonNames.PROPERTY_HOLDOBJECTS)));
+        registerPropertyInfo(OdmaCommonNames.CLASS_LEGALHOLD, OdmaCommonNames.PROPERTY_HOLDLINKS, new OdmaStaticSystemPropertyInfoLegalHoldHoldLinks(getFilterable(OdmaCommonNames.CLASS_LEGALHOLD,OdmaCommonNames.PROPERTY_HOLDLINKS)));
+        registerPropertyInfo(OdmaCommonNames.CLASS_HOLDLINK, OdmaCommonNames.PROPERTY_LEGALHOLD, new OdmaStaticSystemPropertyInfoHoldLinkLegalHold(getFilterable(OdmaCommonNames.CLASS_HOLDLINK,OdmaCommonNames.PROPERTY_LEGALHOLD)));
+        registerPropertyInfo(OdmaCommonNames.CLASS_HOLDLINK, OdmaCommonNames.PROPERTY_HOLDOBJECT, new OdmaStaticSystemPropertyInfoHoldLinkHoldObject(getFilterable(OdmaCommonNames.CLASS_HOLDLINK,OdmaCommonNames.PROPERTY_HOLDOBJECT)));
+        registerPropertyInfo(OdmaCommonNames.CLASS_HOLDABLE, OdmaCommonNames.PROPERTY_APPLIEDLEGALHOLDS, new OdmaStaticSystemPropertyInfoHoldableAppliedLegalHolds(getFilterable(OdmaCommonNames.CLASS_HOLDABLE,OdmaCommonNames.PROPERTY_APPLIEDLEGALHOLDS)));
+        registerPropertyInfo(OdmaCommonNames.CLASS_HOLDABLE, OdmaCommonNames.PROPERTY_LEGALHOLDLINKS, new OdmaStaticSystemPropertyInfoHoldableLegalHoldLinks(getFilterable(OdmaCommonNames.CLASS_HOLDABLE,OdmaCommonNames.PROPERTY_LEGALHOLDLINKS)));
+        registerPropertyInfo(OdmaCommonNames.CLASS_NOTE, OdmaCommonNames.PROPERTY_NOTETEXT, new OdmaStaticSystemPropertyInfoNoteNoteText(getFilterable(OdmaCommonNames.CLASS_NOTE,OdmaCommonNames.PROPERTY_NOTETEXT)));
+        registerPropertyInfo(OdmaCommonNames.CLASS_NOTE, OdmaCommonNames.PROPERTY_NOTEORDER, new OdmaStaticSystemPropertyInfoNoteNoteOrder(getFilterable(OdmaCommonNames.CLASS_NOTE,OdmaCommonNames.PROPERTY_NOTEORDER)));
+        registerPropertyInfo(OdmaCommonNames.CLASS_COMMENTABLE, OdmaCommonNames.PROPERTY_NOTES, new OdmaStaticSystemPropertyInfoCommentableNotes(getFilterable(OdmaCommonNames.CLASS_COMMENTABLE,OdmaCommonNames.PROPERTY_NOTES)));
+        registerPropertyInfo(OdmaCommonNames.CLASS_ANNOTATION, OdmaCommonNames.PROPERTY_ANNOTATEDCONTENT, new OdmaStaticSystemPropertyInfoAnnotationAnnotatedContent(getFilterable(OdmaCommonNames.CLASS_ANNOTATION,OdmaCommonNames.PROPERTY_ANNOTATEDCONTENT)));
+        registerPropertyInfo(OdmaCommonNames.CLASS_ANNOTATION, OdmaCommonNames.PROPERTY_ANNOTATIONDATA, new OdmaStaticSystemPropertyInfoAnnotationAnnotationData(getFilterable(OdmaCommonNames.CLASS_ANNOTATION,OdmaCommonNames.PROPERTY_ANNOTATIONDATA)));
+        registerPropertyInfo(OdmaCommonNames.CLASS_ANNOTATION, OdmaCommonNames.PROPERTY_ANNOTATIONFORMAT, new OdmaStaticSystemPropertyInfoAnnotationAnnotationFormat(getFilterable(OdmaCommonNames.CLASS_ANNOTATION,OdmaCommonNames.PROPERTY_ANNOTATIONFORMAT)));
+        registerPropertyInfo(OdmaCommonNames.CLASS_ANNOTATION, OdmaCommonNames.PROPERTY_PORTABLEANNOTATION, new OdmaStaticSystemPropertyInfoAnnotationPortableAnnotation(getFilterable(OdmaCommonNames.CLASS_ANNOTATION,OdmaCommonNames.PROPERTY_PORTABLEANNOTATION)));
+        registerPropertyInfo(OdmaCommonNames.CLASS_ANNOTATABLE, OdmaCommonNames.PROPERTY_ANNOTATIONS, new OdmaStaticSystemPropertyInfoAnnotatableAnnotations(getFilterable(OdmaCommonNames.CLASS_ANNOTATABLE,OdmaCommonNames.PROPERTY_ANNOTATIONS)));
+        registerPropertyInfo(OdmaCommonNames.CLASS_RENDITIONABLE, OdmaCommonNames.PROPERTY_RENDITIONS, new OdmaStaticSystemPropertyInfoRenditionableRenditions(getFilterable(OdmaCommonNames.CLASS_RENDITIONABLE,OdmaCommonNames.PROPERTY_RENDITIONS)));
+        registerPropertyInfo(OdmaCommonNames.CLASS_RENDITION, OdmaCommonNames.PROPERTY_RENDITIONDATA, new OdmaStaticSystemPropertyInfoRenditionRenditionData(getFilterable(OdmaCommonNames.CLASS_RENDITION,OdmaCommonNames.PROPERTY_RENDITIONDATA)));
+        registerPropertyInfo(OdmaCommonNames.CLASS_RENDITION, OdmaCommonNames.PROPERTY_RENDITIONCONTENTTYPE, new OdmaStaticSystemPropertyInfoRenditionRenditionContentType(getFilterable(OdmaCommonNames.CLASS_RENDITION,OdmaCommonNames.PROPERTY_RENDITIONCONTENTTYPE)));
+        registerPropertyInfo(OdmaCommonNames.CLASS_RENDITION, OdmaCommonNames.PROPERTY_RENDITIONNAME, new OdmaStaticSystemPropertyInfoRenditionRenditionName(getFilterable(OdmaCommonNames.CLASS_RENDITION,OdmaCommonNames.PROPERTY_RENDITIONNAME)));
+        registerPropertyInfo(OdmaCommonNames.CLASS_RENDITION, OdmaCommonNames.PROPERTY_RENDITIONONLINE, new OdmaStaticSystemPropertyInfoRenditionRenditionOnLine(getFilterable(OdmaCommonNames.CLASS_RENDITION,OdmaCommonNames.PROPERTY_RENDITIONONLINE)));
+        registerPropertyInfo(OdmaCommonNames.CLASS_RENDITION, OdmaCommonNames.PROPERTY_RENDITIONFAILED, new OdmaStaticSystemPropertyInfoRenditionRenditionFailed(getFilterable(OdmaCommonNames.CLASS_RENDITION,OdmaCommonNames.PROPERTY_RENDITIONFAILED)));
+        registerPropertyInfo(OdmaCommonNames.CLASS_EFFECTIVEACCESS, OdmaCommonNames.PROPERTY_READALLOWEDPRINCIPALS, new OdmaStaticSystemPropertyInfoEffectiveAccessReadAllowedPrincipals(getFilterable(OdmaCommonNames.CLASS_EFFECTIVEACCESS,OdmaCommonNames.PROPERTY_READALLOWEDPRINCIPALS)));
+        registerPropertyInfo(OdmaCommonNames.CLASS_EFFECTIVEACCESS, OdmaCommonNames.PROPERTY_READDENIEDPRINCIPALS, new OdmaStaticSystemPropertyInfoEffectiveAccessReadDeniedPrincipals(getFilterable(OdmaCommonNames.CLASS_EFFECTIVEACCESS,OdmaCommonNames.PROPERTY_READDENIEDPRINCIPALS)));
+        registerPropertyInfo(OdmaCommonNames.CLASS_TYPEBASEDACCESS, OdmaCommonNames.PROPERTY_INSTANCEREADALLOWEDPRINCIPALS, new OdmaStaticSystemPropertyInfoTypeBasedAccessInstanceReadAllowedPrincipals(getFilterable(OdmaCommonNames.CLASS_TYPEBASEDACCESS,OdmaCommonNames.PROPERTY_INSTANCEREADALLOWEDPRINCIPALS)));
+        registerPropertyInfo(OdmaCommonNames.CLASS_TYPEBASEDACCESS, OdmaCommonNames.PROPERTY_INSTANCEREADDENIEDPRINCIPALS, new OdmaStaticSystemPropertyInfoTypeBasedAccessInstanceReadDeniedPrincipals(getFilterable(OdmaCommonNames.CLASS_TYPEBASEDACCESS,OdmaCommonNames.PROPERTY_INSTANCEREADDENIEDPRINCIPALS)));
+        registerPropertyInfo(OdmaCommonNames.CLASS_TYPEBASEDACCESS, OdmaCommonNames.PROPERTY_INSTANCEACCESSEVALUATIONMODE, new OdmaStaticSystemPropertyInfoTypeBasedAccessInstanceAccessEvaluationMode(getFilterable(OdmaCommonNames.CLASS_TYPEBASEDACCESS,OdmaCommonNames.PROPERTY_INSTANCEACCESSEVALUATIONMODE)));
+        registerPropertyInfo(OdmaCommonNames.CLASS_SEARCHTEMPLATE, OdmaCommonNames.PROPERTY_SEARCHTEMPLATENAME, new OdmaStaticSystemPropertyInfoSearchTemplateSearchTemplateName(getFilterable(OdmaCommonNames.CLASS_SEARCHTEMPLATE,OdmaCommonNames.PROPERTY_SEARCHTEMPLATENAME)));
+        registerPropertyInfo(OdmaCommonNames.CLASS_SEARCHTEMPLATE, OdmaCommonNames.PROPERTY_SEARCHTEMPLATEDESCRIPTION, new OdmaStaticSystemPropertyInfoSearchTemplateSearchTemplateDescription(getFilterable(OdmaCommonNames.CLASS_SEARCHTEMPLATE,OdmaCommonNames.PROPERTY_SEARCHTEMPLATEDESCRIPTION)));
+        registerPropertyInfo(OdmaCommonNames.CLASS_SEARCHTEMPLATE, OdmaCommonNames.PROPERTY_PORTABLESEARCHTEMPLATE, new OdmaStaticSystemPropertyInfoSearchTemplatePortableSearchTemplate(getFilterable(OdmaCommonNames.CLASS_SEARCHTEMPLATE,OdmaCommonNames.PROPERTY_PORTABLESEARCHTEMPLATE)));
 
         declaredAspects = new ArrayList<OdmaClass>();
         declaredProperties = new ArrayList<OdmaPropertyInfo>();
@@ -520,6 +558,7 @@ public class OdmaStaticClassHierarchy {
         declaredProperties.add(getPropertyInfo(OdmaCommonNames.CLASS_REPOSITORY, OdmaCommonNames.PROPERTY_ROOTCLASS));
         declaredProperties.add(getPropertyInfo(OdmaCommonNames.CLASS_REPOSITORY, OdmaCommonNames.PROPERTY_ROOTASPECTS));
         declaredProperties.add(getPropertyInfo(OdmaCommonNames.CLASS_REPOSITORY, OdmaCommonNames.PROPERTY_ROOTFOLDER));
+        declaredProperties.add(getPropertyInfo(OdmaCommonNames.CLASS_REPOSITORY, OdmaCommonNames.PROPERTY_ALLLEGALHOLDS));
         ssc = new OdmaStaticSystemClassRepository(getClassInfo(OdmaCommonNames.CLASS_OBJECT), getSubClasses(OdmaCommonNames.CLASS_REPOSITORY), Collections.unmodifiableList(declaredAspects), Collections.unmodifiableList(declaredProperties), getRetrievable(OdmaCommonNames.CLASS_REPOSITORY), getSearchable(OdmaCommonNames.CLASS_REPOSITORY), getFullTextSearchable(OdmaCommonNames.CLASS_REPOSITORY));
         registerSubClass(OdmaCommonNames.CLASS_OBJECT, ssc);
         classInfos.put(OdmaCommonNames.CLASS_REPOSITORY, ssc);
@@ -619,6 +658,125 @@ public class OdmaStaticClassHierarchy {
         registerRootAspect(ssc);
         classInfos.put(OdmaCommonNames.CLASS_ASSOCIATION, ssc);
 
+        declaredAspects = new ArrayList<OdmaClass>();
+        declaredProperties = new ArrayList<OdmaPropertyInfo>();
+        declaredProperties.add(getPropertyInfo(OdmaCommonNames.CLASS_COMPOSITEDOCUMENT, OdmaCommonNames.PROPERTY_COMPONENTS));
+        declaredProperties.add(getPropertyInfo(OdmaCommonNames.CLASS_COMPOSITEDOCUMENT, OdmaCommonNames.PROPERTY_COMPONENTLINKS));
+        ssc = new OdmaStaticSystemClassCompositeDocument(getClassInfo(OdmaCommonNames.CLASS_DOCUMENT), getSubClasses(OdmaCommonNames.CLASS_COMPOSITEDOCUMENT), Collections.unmodifiableList(declaredAspects), Collections.unmodifiableList(declaredProperties), getRetrievable(OdmaCommonNames.CLASS_COMPOSITEDOCUMENT), getSearchable(OdmaCommonNames.CLASS_COMPOSITEDOCUMENT), getFullTextSearchable(OdmaCommonNames.CLASS_COMPOSITEDOCUMENT));
+        registerSubClass(OdmaCommonNames.CLASS_DOCUMENT, ssc);
+        classInfos.put(OdmaCommonNames.CLASS_COMPOSITEDOCUMENT, ssc);
+
+        declaredAspects = new ArrayList<OdmaClass>();
+        declaredProperties = new ArrayList<OdmaPropertyInfo>();
+        declaredProperties.add(getPropertyInfo(OdmaCommonNames.CLASS_COMPONENTLINK, OdmaCommonNames.PROPERTY_PARENTCOMPOSITE));
+        declaredProperties.add(getPropertyInfo(OdmaCommonNames.CLASS_COMPONENTLINK, OdmaCommonNames.PROPERTY_COMPONENT));
+        declaredProperties.add(getPropertyInfo(OdmaCommonNames.CLASS_COMPONENTLINK, OdmaCommonNames.PROPERTY_COMPONENTORDER));
+        ssc = new OdmaStaticSystemClassComponentLink(null, getSubClasses(OdmaCommonNames.CLASS_COMPONENTLINK), Collections.unmodifiableList(declaredAspects), Collections.unmodifiableList(declaredProperties), getRetrievable(OdmaCommonNames.CLASS_COMPONENTLINK), getSearchable(OdmaCommonNames.CLASS_COMPONENTLINK), getFullTextSearchable(OdmaCommonNames.CLASS_COMPONENTLINK));
+        registerRootAspect(ssc);
+        classInfos.put(OdmaCommonNames.CLASS_COMPONENTLINK, ssc);
+
+        declaredAspects = new ArrayList<OdmaClass>();
+        declaredProperties = new ArrayList<OdmaPropertyInfo>();
+        declaredProperties.add(getPropertyInfo(OdmaCommonNames.CLASS_LEGALHOLD, OdmaCommonNames.PROPERTY_HOLDTITLE));
+        declaredProperties.add(getPropertyInfo(OdmaCommonNames.CLASS_LEGALHOLD, OdmaCommonNames.PROPERTY_HOLDDESCRIPTION));
+        declaredProperties.add(getPropertyInfo(OdmaCommonNames.CLASS_LEGALHOLD, OdmaCommonNames.PROPERTY_HOLDOBJECTS));
+        declaredProperties.add(getPropertyInfo(OdmaCommonNames.CLASS_LEGALHOLD, OdmaCommonNames.PROPERTY_HOLDLINKS));
+        ssc = new OdmaStaticSystemClassLegalHold(null, getSubClasses(OdmaCommonNames.CLASS_LEGALHOLD), Collections.unmodifiableList(declaredAspects), Collections.unmodifiableList(declaredProperties), getRetrievable(OdmaCommonNames.CLASS_LEGALHOLD), getSearchable(OdmaCommonNames.CLASS_LEGALHOLD), getFullTextSearchable(OdmaCommonNames.CLASS_LEGALHOLD));
+        registerRootAspect(ssc);
+        classInfos.put(OdmaCommonNames.CLASS_LEGALHOLD, ssc);
+
+        declaredAspects = new ArrayList<OdmaClass>();
+        declaredProperties = new ArrayList<OdmaPropertyInfo>();
+        declaredProperties.add(getPropertyInfo(OdmaCommonNames.CLASS_HOLDLINK, OdmaCommonNames.PROPERTY_LEGALHOLD));
+        declaredProperties.add(getPropertyInfo(OdmaCommonNames.CLASS_HOLDLINK, OdmaCommonNames.PROPERTY_HOLDOBJECT));
+        ssc = new OdmaStaticSystemClassHoldLink(null, getSubClasses(OdmaCommonNames.CLASS_HOLDLINK), Collections.unmodifiableList(declaredAspects), Collections.unmodifiableList(declaredProperties), getRetrievable(OdmaCommonNames.CLASS_HOLDLINK), getSearchable(OdmaCommonNames.CLASS_HOLDLINK), getFullTextSearchable(OdmaCommonNames.CLASS_HOLDLINK));
+        registerRootAspect(ssc);
+        classInfos.put(OdmaCommonNames.CLASS_HOLDLINK, ssc);
+
+        declaredAspects = new ArrayList<OdmaClass>();
+        declaredProperties = new ArrayList<OdmaPropertyInfo>();
+        declaredProperties.add(getPropertyInfo(OdmaCommonNames.CLASS_HOLDABLE, OdmaCommonNames.PROPERTY_APPLIEDLEGALHOLDS));
+        declaredProperties.add(getPropertyInfo(OdmaCommonNames.CLASS_HOLDABLE, OdmaCommonNames.PROPERTY_LEGALHOLDLINKS));
+        ssc = new OdmaStaticSystemClassHoldable(null, getSubClasses(OdmaCommonNames.CLASS_HOLDABLE), Collections.unmodifiableList(declaredAspects), Collections.unmodifiableList(declaredProperties), getRetrievable(OdmaCommonNames.CLASS_HOLDABLE), getSearchable(OdmaCommonNames.CLASS_HOLDABLE), getFullTextSearchable(OdmaCommonNames.CLASS_HOLDABLE));
+        registerRootAspect(ssc);
+        classInfos.put(OdmaCommonNames.CLASS_HOLDABLE, ssc);
+
+        declaredAspects = new ArrayList<OdmaClass>();
+        declaredProperties = new ArrayList<OdmaPropertyInfo>();
+        declaredProperties.add(getPropertyInfo(OdmaCommonNames.CLASS_NOTE, OdmaCommonNames.PROPERTY_NOTETEXT));
+        declaredProperties.add(getPropertyInfo(OdmaCommonNames.CLASS_NOTE, OdmaCommonNames.PROPERTY_NOTEORDER));
+        ssc = new OdmaStaticSystemClassNote(null, getSubClasses(OdmaCommonNames.CLASS_NOTE), Collections.unmodifiableList(declaredAspects), Collections.unmodifiableList(declaredProperties), getRetrievable(OdmaCommonNames.CLASS_NOTE), getSearchable(OdmaCommonNames.CLASS_NOTE), getFullTextSearchable(OdmaCommonNames.CLASS_NOTE));
+        registerRootAspect(ssc);
+        classInfos.put(OdmaCommonNames.CLASS_NOTE, ssc);
+
+        declaredAspects = new ArrayList<OdmaClass>();
+        declaredProperties = new ArrayList<OdmaPropertyInfo>();
+        declaredProperties.add(getPropertyInfo(OdmaCommonNames.CLASS_COMMENTABLE, OdmaCommonNames.PROPERTY_NOTES));
+        ssc = new OdmaStaticSystemClassCommentable(null, getSubClasses(OdmaCommonNames.CLASS_COMMENTABLE), Collections.unmodifiableList(declaredAspects), Collections.unmodifiableList(declaredProperties), getRetrievable(OdmaCommonNames.CLASS_COMMENTABLE), getSearchable(OdmaCommonNames.CLASS_COMMENTABLE), getFullTextSearchable(OdmaCommonNames.CLASS_COMMENTABLE));
+        registerRootAspect(ssc);
+        classInfos.put(OdmaCommonNames.CLASS_COMMENTABLE, ssc);
+
+        declaredAspects = new ArrayList<OdmaClass>();
+        declaredProperties = new ArrayList<OdmaPropertyInfo>();
+        declaredProperties.add(getPropertyInfo(OdmaCommonNames.CLASS_ANNOTATION, OdmaCommonNames.PROPERTY_ANNOTATEDCONTENT));
+        declaredProperties.add(getPropertyInfo(OdmaCommonNames.CLASS_ANNOTATION, OdmaCommonNames.PROPERTY_ANNOTATIONDATA));
+        declaredProperties.add(getPropertyInfo(OdmaCommonNames.CLASS_ANNOTATION, OdmaCommonNames.PROPERTY_ANNOTATIONFORMAT));
+        declaredProperties.add(getPropertyInfo(OdmaCommonNames.CLASS_ANNOTATION, OdmaCommonNames.PROPERTY_PORTABLEANNOTATION));
+        ssc = new OdmaStaticSystemClassAnnotation(null, getSubClasses(OdmaCommonNames.CLASS_ANNOTATION), Collections.unmodifiableList(declaredAspects), Collections.unmodifiableList(declaredProperties), getRetrievable(OdmaCommonNames.CLASS_ANNOTATION), getSearchable(OdmaCommonNames.CLASS_ANNOTATION), getFullTextSearchable(OdmaCommonNames.CLASS_ANNOTATION));
+        registerRootAspect(ssc);
+        classInfos.put(OdmaCommonNames.CLASS_ANNOTATION, ssc);
+
+        declaredAspects = new ArrayList<OdmaClass>();
+        declaredProperties = new ArrayList<OdmaPropertyInfo>();
+        declaredProperties.add(getPropertyInfo(OdmaCommonNames.CLASS_ANNOTATABLE, OdmaCommonNames.PROPERTY_ANNOTATIONS));
+        ssc = new OdmaStaticSystemClassAnnotatable(null, getSubClasses(OdmaCommonNames.CLASS_ANNOTATABLE), Collections.unmodifiableList(declaredAspects), Collections.unmodifiableList(declaredProperties), getRetrievable(OdmaCommonNames.CLASS_ANNOTATABLE), getSearchable(OdmaCommonNames.CLASS_ANNOTATABLE), getFullTextSearchable(OdmaCommonNames.CLASS_ANNOTATABLE));
+        registerRootAspect(ssc);
+        classInfos.put(OdmaCommonNames.CLASS_ANNOTATABLE, ssc);
+
+        declaredAspects = new ArrayList<OdmaClass>();
+        declaredProperties = new ArrayList<OdmaPropertyInfo>();
+        declaredProperties.add(getPropertyInfo(OdmaCommonNames.CLASS_RENDITIONABLE, OdmaCommonNames.PROPERTY_RENDITIONS));
+        ssc = new OdmaStaticSystemClassRenditionable(null, getSubClasses(OdmaCommonNames.CLASS_RENDITIONABLE), Collections.unmodifiableList(declaredAspects), Collections.unmodifiableList(declaredProperties), getRetrievable(OdmaCommonNames.CLASS_RENDITIONABLE), getSearchable(OdmaCommonNames.CLASS_RENDITIONABLE), getFullTextSearchable(OdmaCommonNames.CLASS_RENDITIONABLE));
+        registerRootAspect(ssc);
+        classInfos.put(OdmaCommonNames.CLASS_RENDITIONABLE, ssc);
+
+        declaredAspects = new ArrayList<OdmaClass>();
+        declaredProperties = new ArrayList<OdmaPropertyInfo>();
+        declaredProperties.add(getPropertyInfo(OdmaCommonNames.CLASS_RENDITION, OdmaCommonNames.PROPERTY_RENDITIONDATA));
+        declaredProperties.add(getPropertyInfo(OdmaCommonNames.CLASS_RENDITION, OdmaCommonNames.PROPERTY_RENDITIONCONTENTTYPE));
+        declaredProperties.add(getPropertyInfo(OdmaCommonNames.CLASS_RENDITION, OdmaCommonNames.PROPERTY_RENDITIONNAME));
+        declaredProperties.add(getPropertyInfo(OdmaCommonNames.CLASS_RENDITION, OdmaCommonNames.PROPERTY_RENDITIONONLINE));
+        declaredProperties.add(getPropertyInfo(OdmaCommonNames.CLASS_RENDITION, OdmaCommonNames.PROPERTY_RENDITIONFAILED));
+        ssc = new OdmaStaticSystemClassRendition(null, getSubClasses(OdmaCommonNames.CLASS_RENDITION), Collections.unmodifiableList(declaredAspects), Collections.unmodifiableList(declaredProperties), getRetrievable(OdmaCommonNames.CLASS_RENDITION), getSearchable(OdmaCommonNames.CLASS_RENDITION), getFullTextSearchable(OdmaCommonNames.CLASS_RENDITION));
+        registerRootAspect(ssc);
+        classInfos.put(OdmaCommonNames.CLASS_RENDITION, ssc);
+
+        declaredAspects = new ArrayList<OdmaClass>();
+        declaredProperties = new ArrayList<OdmaPropertyInfo>();
+        declaredProperties.add(getPropertyInfo(OdmaCommonNames.CLASS_EFFECTIVEACCESS, OdmaCommonNames.PROPERTY_READALLOWEDPRINCIPALS));
+        declaredProperties.add(getPropertyInfo(OdmaCommonNames.CLASS_EFFECTIVEACCESS, OdmaCommonNames.PROPERTY_READDENIEDPRINCIPALS));
+        ssc = new OdmaStaticSystemClassEffectiveAccess(null, getSubClasses(OdmaCommonNames.CLASS_EFFECTIVEACCESS), Collections.unmodifiableList(declaredAspects), Collections.unmodifiableList(declaredProperties), getRetrievable(OdmaCommonNames.CLASS_EFFECTIVEACCESS), getSearchable(OdmaCommonNames.CLASS_EFFECTIVEACCESS), getFullTextSearchable(OdmaCommonNames.CLASS_EFFECTIVEACCESS));
+        registerRootAspect(ssc);
+        classInfos.put(OdmaCommonNames.CLASS_EFFECTIVEACCESS, ssc);
+
+        declaredAspects = new ArrayList<OdmaClass>();
+        declaredProperties = new ArrayList<OdmaPropertyInfo>();
+        declaredProperties.add(getPropertyInfo(OdmaCommonNames.CLASS_TYPEBASEDACCESS, OdmaCommonNames.PROPERTY_INSTANCEREADALLOWEDPRINCIPALS));
+        declaredProperties.add(getPropertyInfo(OdmaCommonNames.CLASS_TYPEBASEDACCESS, OdmaCommonNames.PROPERTY_INSTANCEREADDENIEDPRINCIPALS));
+        declaredProperties.add(getPropertyInfo(OdmaCommonNames.CLASS_TYPEBASEDACCESS, OdmaCommonNames.PROPERTY_INSTANCEACCESSEVALUATIONMODE));
+        ssc = new OdmaStaticSystemClassTypeBasedAccess(null, getSubClasses(OdmaCommonNames.CLASS_TYPEBASEDACCESS), Collections.unmodifiableList(declaredAspects), Collections.unmodifiableList(declaredProperties), getRetrievable(OdmaCommonNames.CLASS_TYPEBASEDACCESS), getSearchable(OdmaCommonNames.CLASS_TYPEBASEDACCESS), getFullTextSearchable(OdmaCommonNames.CLASS_TYPEBASEDACCESS));
+        registerRootAspect(ssc);
+        classInfos.put(OdmaCommonNames.CLASS_TYPEBASEDACCESS, ssc);
+
+        declaredAspects = new ArrayList<OdmaClass>();
+        declaredProperties = new ArrayList<OdmaPropertyInfo>();
+        declaredProperties.add(getPropertyInfo(OdmaCommonNames.CLASS_SEARCHTEMPLATE, OdmaCommonNames.PROPERTY_SEARCHTEMPLATENAME));
+        declaredProperties.add(getPropertyInfo(OdmaCommonNames.CLASS_SEARCHTEMPLATE, OdmaCommonNames.PROPERTY_SEARCHTEMPLATEDESCRIPTION));
+        declaredProperties.add(getPropertyInfo(OdmaCommonNames.CLASS_SEARCHTEMPLATE, OdmaCommonNames.PROPERTY_PORTABLESEARCHTEMPLATE));
+        ssc = new OdmaStaticSystemClassSearchTemplate(null, getSubClasses(OdmaCommonNames.CLASS_SEARCHTEMPLATE), Collections.unmodifiableList(declaredAspects), Collections.unmodifiableList(declaredProperties), getRetrievable(OdmaCommonNames.CLASS_SEARCHTEMPLATE), getSearchable(OdmaCommonNames.CLASS_SEARCHTEMPLATE), getFullTextSearchable(OdmaCommonNames.CLASS_SEARCHTEMPLATE));
+        registerRootAspect(ssc);
+        classInfos.put(OdmaCommonNames.CLASS_SEARCHTEMPLATE, ssc);
+
         OdmaClass propertyInfoClass = getClassInfo(OdmaCommonNames.CLASS_PROPERTYINFO);
         Iterator<OdmaStaticSystemPropertyInfo> itPropertyInfos = propertyInfos.values().iterator();
         while(itPropertyInfos.hasNext())
@@ -648,6 +806,7 @@ public class OdmaStaticClassHierarchy {
         getPropertyInfo(OdmaCommonNames.CLASS_REPOSITORY, OdmaCommonNames.PROPERTY_ROOTCLASS).patchReferenceClass(getClassInfo(OdmaCommonNames.CLASS_CLASS));
         getPropertyInfo(OdmaCommonNames.CLASS_REPOSITORY, OdmaCommonNames.PROPERTY_ROOTASPECTS).patchReferenceClass(getClassInfo(OdmaCommonNames.CLASS_CLASS));
         getPropertyInfo(OdmaCommonNames.CLASS_REPOSITORY, OdmaCommonNames.PROPERTY_ROOTFOLDER).patchReferenceClass(getClassInfo(OdmaCommonNames.CLASS_FOLDER));
+        getPropertyInfo(OdmaCommonNames.CLASS_REPOSITORY, OdmaCommonNames.PROPERTY_ALLLEGALHOLDS).patchReferenceClass(getClassInfo(OdmaCommonNames.CLASS_LEGALHOLD));
         getPropertyInfo(OdmaCommonNames.CLASS_DOCUMENT, OdmaCommonNames.PROPERTY_VERSIONCOLLECTION).patchReferenceClass(getClassInfo(OdmaCommonNames.CLASS_VERSIONCOLLECTION));
         getPropertyInfo(OdmaCommonNames.CLASS_DOCUMENT, OdmaCommonNames.PROPERTY_CONTENTELEMENTS).patchReferenceClass(getClassInfo(OdmaCommonNames.CLASS_CONTENTELEMENT));
         getPropertyInfo(OdmaCommonNames.CLASS_DOCUMENT, OdmaCommonNames.PROPERTY_PRIMARYCONTENTELEMENT).patchReferenceClass(getClassInfo(OdmaCommonNames.CLASS_CONTENTELEMENT));
@@ -663,6 +822,20 @@ public class OdmaStaticClassHierarchy {
         getPropertyInfo(OdmaCommonNames.CLASS_CONTAINABLE, OdmaCommonNames.PROPERTY_CONTAINEDINASSOCIATIONS).patchReferenceClass(getClassInfo(OdmaCommonNames.CLASS_ASSOCIATION));
         getPropertyInfo(OdmaCommonNames.CLASS_ASSOCIATION, OdmaCommonNames.PROPERTY_CONTAINER).patchReferenceClass(getClassInfo(OdmaCommonNames.CLASS_CONTAINER));
         getPropertyInfo(OdmaCommonNames.CLASS_ASSOCIATION, OdmaCommonNames.PROPERTY_CONTAINABLE).patchReferenceClass(getClassInfo(OdmaCommonNames.CLASS_CONTAINABLE));
+        getPropertyInfo(OdmaCommonNames.CLASS_COMPOSITEDOCUMENT, OdmaCommonNames.PROPERTY_COMPONENTS).patchReferenceClass(getClassInfo(OdmaCommonNames.CLASS_DOCUMENT));
+        getPropertyInfo(OdmaCommonNames.CLASS_COMPOSITEDOCUMENT, OdmaCommonNames.PROPERTY_COMPONENTLINKS).patchReferenceClass(getClassInfo(OdmaCommonNames.CLASS_COMPONENTLINK));
+        getPropertyInfo(OdmaCommonNames.CLASS_COMPONENTLINK, OdmaCommonNames.PROPERTY_PARENTCOMPOSITE).patchReferenceClass(getClassInfo(OdmaCommonNames.CLASS_COMPOSITEDOCUMENT));
+        getPropertyInfo(OdmaCommonNames.CLASS_COMPONENTLINK, OdmaCommonNames.PROPERTY_COMPONENT).patchReferenceClass(getClassInfo(OdmaCommonNames.CLASS_DOCUMENT));
+        getPropertyInfo(OdmaCommonNames.CLASS_LEGALHOLD, OdmaCommonNames.PROPERTY_HOLDOBJECTS).patchReferenceClass(getClassInfo(OdmaCommonNames.CLASS_HOLDABLE));
+        getPropertyInfo(OdmaCommonNames.CLASS_LEGALHOLD, OdmaCommonNames.PROPERTY_HOLDLINKS).patchReferenceClass(getClassInfo(OdmaCommonNames.CLASS_HOLDLINK));
+        getPropertyInfo(OdmaCommonNames.CLASS_HOLDLINK, OdmaCommonNames.PROPERTY_LEGALHOLD).patchReferenceClass(getClassInfo(OdmaCommonNames.CLASS_LEGALHOLD));
+        getPropertyInfo(OdmaCommonNames.CLASS_HOLDLINK, OdmaCommonNames.PROPERTY_HOLDOBJECT).patchReferenceClass(getClassInfo(OdmaCommonNames.CLASS_HOLDABLE));
+        getPropertyInfo(OdmaCommonNames.CLASS_HOLDABLE, OdmaCommonNames.PROPERTY_APPLIEDLEGALHOLDS).patchReferenceClass(getClassInfo(OdmaCommonNames.CLASS_LEGALHOLD));
+        getPropertyInfo(OdmaCommonNames.CLASS_HOLDABLE, OdmaCommonNames.PROPERTY_LEGALHOLDLINKS).patchReferenceClass(getClassInfo(OdmaCommonNames.CLASS_HOLDLINK));
+        getPropertyInfo(OdmaCommonNames.CLASS_COMMENTABLE, OdmaCommonNames.PROPERTY_NOTES).patchReferenceClass(getClassInfo(OdmaCommonNames.CLASS_NOTE));
+        getPropertyInfo(OdmaCommonNames.CLASS_ANNOTATION, OdmaCommonNames.PROPERTY_ANNOTATEDCONTENT).patchReferenceClass(getClassInfo(OdmaCommonNames.CLASS_CONTENTELEMENT));
+        getPropertyInfo(OdmaCommonNames.CLASS_ANNOTATABLE, OdmaCommonNames.PROPERTY_ANNOTATIONS).patchReferenceClass(getClassInfo(OdmaCommonNames.CLASS_ANNOTATION));
+        getPropertyInfo(OdmaCommonNames.CLASS_RENDITIONABLE, OdmaCommonNames.PROPERTY_RENDITIONS).patchReferenceClass(getClassInfo(OdmaCommonNames.CLASS_RENDITION));
     }
 
 }

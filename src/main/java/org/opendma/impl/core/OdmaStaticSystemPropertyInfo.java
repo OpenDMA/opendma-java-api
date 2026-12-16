@@ -76,7 +76,7 @@ public class OdmaStaticSystemPropertyInfo extends OdmaStaticSystemObject impleme
      * Shortcut for <code>getProperty(OdmaTypes.PROPERTY_NAMESPACE).getString()</code>.
      * 
      * <p>Property opendma:<b>Namespace</b>: String<br/>
-     * [SingleValue] [Writable] [Optional]<br/>
+     * [SingleValue] [Writable] [Required]<br/>
      * The qualified name is a technical identifier that typically has some restrictions, e.g. for database table names. The DisplayName in contrast is tailored for end users.</p>
      * 
      * @return The namespace part of the qualified name of this property
@@ -98,7 +98,7 @@ public class OdmaStaticSystemPropertyInfo extends OdmaStaticSystemObject impleme
      * Shortcut for <code>getProperty(OdmaTypes.PROPERTY_NAMESPACE).setValue(value)</code>.
      * 
      * <p>Property opendma:<b>Namespace</b>: String<br/>
-     * [SingleValue] [Writable] [Optional]<br/>
+     * [SingleValue] [Writable] [Required]<br/>
      * The qualified name is a technical identifier that typically has some restrictions, e.g. for database table names. The DisplayName in contrast is tailored for end users.</p>
      * 
      * @param newValue
@@ -216,13 +216,13 @@ public class OdmaStaticSystemPropertyInfo extends OdmaStaticSystemObject impleme
     }
 
     /**
-     * Returns The opendma:Class values of the property described by this object must be an instance of if and only if the data type is "Reference" (8), null otherwise.<br>
+     * Returns The opendma:Class values of the property described by this object must be an instance of if and only if the data type is "Reference" (10), null otherwise.<br>
      * Shortcut for <code>getProperty(OdmaTypes.PROPERTY_REFERENCECLASS).getReference()</code>.
      * 
      * <p>Property opendma:<b>ReferenceClass</b>: Reference to Class (opendma)<br/>
      * [SingleValue] [Writable] [Optional]</p>
      * 
-     * @return The opendma:Class values of the property described by this object must be an instance of if and only if the data type is "Reference" (8), null otherwise
+     * @return The opendma:Class values of the property described by this object must be an instance of if and only if the data type is "Reference" (10), null otherwise
      */
     public OdmaClass getReferenceClass() {
         try {
@@ -240,14 +240,14 @@ public class OdmaStaticSystemPropertyInfo extends OdmaStaticSystemObject impleme
     }
 
     /**
-     * Sets The opendma:Class values of the property described by this object must be an instance of if and only if the data type is "Reference" (8), null otherwise.<br>
+     * Sets The opendma:Class values of the property described by this object must be an instance of if and only if the data type is "Reference" (10), null otherwise.<br>
      * Shortcut for <code>getProperty(OdmaTypes.PROPERTY_REFERENCECLASS).setValue(value)</code>.
      * 
      * <p>Property opendma:<b>ReferenceClass</b>: Reference to Class (opendma)<br/>
      * [SingleValue] [Writable] [Optional]</p>
      * 
      * @param newValue
-     *             The new value for The opendma:Class values of the property described by this object must be an instance of if and only if the data type is "Reference" (8), null otherwise
+     *             The new value for The opendma:Class values of the property described by this object must be an instance of if and only if the data type is "Reference" (10), null otherwise
      * 
      * @throws OdmaAccessDeniedException
      *             If this OdmaProperty is read-only or cannot be set by the current user

@@ -166,6 +166,9 @@ public class OdmaCommonNames {
     /** qualified name of the OpenDMA system property <code>RootFolder</code> */
     public static final OdmaQName PROPERTY_ROOTFOLDER = new OdmaQName("opendma", "RootFolder");
 
+    /** qualified name of the OpenDMA system property <code>AllLegalHolds</code> */
+    public static final OdmaQName PROPERTY_ALLLEGALHOLDS = new OdmaQName("opendma", "AllLegalHolds");
+
     // -----< class AuditStamped >------------------------------------------------------------------
 
     /** qualified name of the OpenDMA system class <code>AuditStamped</code> */
@@ -318,6 +321,181 @@ public class OdmaCommonNames {
 
     /** qualified name of the OpenDMA system property <code>Containable</code> */
     public static final OdmaQName PROPERTY_CONTAINABLE = new OdmaQName("opendma", "Containable");
+
+    // -----< class CompositeDocument >-------------------------------------------------------------
+
+    /** qualified name of the OpenDMA system class <code>CompositeDocument</code> */
+    public static final OdmaQName CLASS_COMPOSITEDOCUMENT = new OdmaQName("opendma", "CompositeDocument");
+
+    /** qualified name of the OpenDMA system property <code>Components</code> */
+    public static final OdmaQName PROPERTY_COMPONENTS = new OdmaQName("opendma", "Components");
+
+    /** qualified name of the OpenDMA system property <code>ComponentLinks</code> */
+    public static final OdmaQName PROPERTY_COMPONENTLINKS = new OdmaQName("opendma", "ComponentLinks");
+
+    // -----< class ComponentLink >-----------------------------------------------------------------
+
+    /** qualified name of the OpenDMA system class <code>ComponentLink</code> */
+    public static final OdmaQName CLASS_COMPONENTLINK = new OdmaQName("opendma", "ComponentLink");
+
+    /** qualified name of the OpenDMA system property <code>ParentComposite</code> */
+    public static final OdmaQName PROPERTY_PARENTCOMPOSITE = new OdmaQName("opendma", "ParentComposite");
+
+    /** qualified name of the OpenDMA system property <code>Component</code> */
+    public static final OdmaQName PROPERTY_COMPONENT = new OdmaQName("opendma", "Component");
+
+    /** qualified name of the OpenDMA system property <code>ComponentOrder</code> */
+    public static final OdmaQName PROPERTY_COMPONENTORDER = new OdmaQName("opendma", "ComponentOrder");
+
+    // -----< class LegalHold >---------------------------------------------------------------------
+
+    /** qualified name of the OpenDMA system class <code>LegalHold</code> */
+    public static final OdmaQName CLASS_LEGALHOLD = new OdmaQName("opendma", "LegalHold");
+
+    /** qualified name of the OpenDMA system property <code>HoldTitle</code> */
+    public static final OdmaQName PROPERTY_HOLDTITLE = new OdmaQName("opendma", "HoldTitle");
+
+    /** qualified name of the OpenDMA system property <code>HoldDescription</code> */
+    public static final OdmaQName PROPERTY_HOLDDESCRIPTION = new OdmaQName("opendma", "HoldDescription");
+
+    /** qualified name of the OpenDMA system property <code>HoldObjects</code> */
+    public static final OdmaQName PROPERTY_HOLDOBJECTS = new OdmaQName("opendma", "HoldObjects");
+
+    /** qualified name of the OpenDMA system property <code>HoldLinks</code> */
+    public static final OdmaQName PROPERTY_HOLDLINKS = new OdmaQName("opendma", "HoldLinks");
+
+    // -----< class HoldLink >----------------------------------------------------------------------
+
+    /** qualified name of the OpenDMA system class <code>HoldLink</code> */
+    public static final OdmaQName CLASS_HOLDLINK = new OdmaQName("opendma", "HoldLink");
+
+    /** qualified name of the OpenDMA system property <code>LegalHold</code> */
+    public static final OdmaQName PROPERTY_LEGALHOLD = new OdmaQName("opendma", "LegalHold");
+
+    /** qualified name of the OpenDMA system property <code>HoldObject</code> */
+    public static final OdmaQName PROPERTY_HOLDOBJECT = new OdmaQName("opendma", "HoldObject");
+
+    // -----< class Holdable >----------------------------------------------------------------------
+
+    /** qualified name of the OpenDMA system class <code>Holdable</code> */
+    public static final OdmaQName CLASS_HOLDABLE = new OdmaQName("opendma", "Holdable");
+
+    /** qualified name of the OpenDMA system property <code>AppliedLegalHolds</code> */
+    public static final OdmaQName PROPERTY_APPLIEDLEGALHOLDS = new OdmaQName("opendma", "AppliedLegalHolds");
+
+    /** qualified name of the OpenDMA system property <code>LegalHoldLinks</code> */
+    public static final OdmaQName PROPERTY_LEGALHOLDLINKS = new OdmaQName("opendma", "LegalHoldLinks");
+
+    // -----< class Note >--------------------------------------------------------------------------
+
+    /** qualified name of the OpenDMA system class <code>Note</code> */
+    public static final OdmaQName CLASS_NOTE = new OdmaQName("opendma", "Note");
+
+    /** qualified name of the OpenDMA system property <code>NoteText</code> */
+    public static final OdmaQName PROPERTY_NOTETEXT = new OdmaQName("opendma", "NoteText");
+
+    /** qualified name of the OpenDMA system property <code>NoteOrder</code> */
+    public static final OdmaQName PROPERTY_NOTEORDER = new OdmaQName("opendma", "NoteOrder");
+
+    // -----< class Commentable >-------------------------------------------------------------------
+
+    /** qualified name of the OpenDMA system class <code>Commentable</code> */
+    public static final OdmaQName CLASS_COMMENTABLE = new OdmaQName("opendma", "Commentable");
+
+    /** qualified name of the OpenDMA system property <code>Notes</code> */
+    public static final OdmaQName PROPERTY_NOTES = new OdmaQName("opendma", "Notes");
+
+    // -----< class Annotation >--------------------------------------------------------------------
+
+    /** qualified name of the OpenDMA system class <code>Annotation</code> */
+    public static final OdmaQName CLASS_ANNOTATION = new OdmaQName("opendma", "Annotation");
+
+    /** qualified name of the OpenDMA system property <code>AnnotatedContent</code> */
+    public static final OdmaQName PROPERTY_ANNOTATEDCONTENT = new OdmaQName("opendma", "AnnotatedContent");
+
+    /** qualified name of the OpenDMA system property <code>AnnotationData</code> */
+    public static final OdmaQName PROPERTY_ANNOTATIONDATA = new OdmaQName("opendma", "AnnotationData");
+
+    /** qualified name of the OpenDMA system property <code>AnnotationFormat</code> */
+    public static final OdmaQName PROPERTY_ANNOTATIONFORMAT = new OdmaQName("opendma", "AnnotationFormat");
+
+    /** qualified name of the OpenDMA system property <code>PortableAnnotation</code> */
+    public static final OdmaQName PROPERTY_PORTABLEANNOTATION = new OdmaQName("opendma", "PortableAnnotation");
+
+    // -----< class Annotatable >-------------------------------------------------------------------
+
+    /** qualified name of the OpenDMA system class <code>Annotatable</code> */
+    public static final OdmaQName CLASS_ANNOTATABLE = new OdmaQName("opendma", "Annotatable");
+
+    /** qualified name of the OpenDMA system property <code>Annotations</code> */
+    public static final OdmaQName PROPERTY_ANNOTATIONS = new OdmaQName("opendma", "Annotations");
+
+    // -----< class Renditionable >-----------------------------------------------------------------
+
+    /** qualified name of the OpenDMA system class <code>Renditionable</code> */
+    public static final OdmaQName CLASS_RENDITIONABLE = new OdmaQName("opendma", "Renditionable");
+
+    /** qualified name of the OpenDMA system property <code>Renditions</code> */
+    public static final OdmaQName PROPERTY_RENDITIONS = new OdmaQName("opendma", "Renditions");
+
+    // -----< class Rendition >---------------------------------------------------------------------
+
+    /** qualified name of the OpenDMA system class <code>Rendition</code> */
+    public static final OdmaQName CLASS_RENDITION = new OdmaQName("opendma", "Rendition");
+
+    /** qualified name of the OpenDMA system property <code>RenditionData</code> */
+    public static final OdmaQName PROPERTY_RENDITIONDATA = new OdmaQName("opendma", "RenditionData");
+
+    /** qualified name of the OpenDMA system property <code>RenditionContentType</code> */
+    public static final OdmaQName PROPERTY_RENDITIONCONTENTTYPE = new OdmaQName("opendma", "RenditionContentType");
+
+    /** qualified name of the OpenDMA system property <code>RenditionName</code> */
+    public static final OdmaQName PROPERTY_RENDITIONNAME = new OdmaQName("opendma", "RenditionName");
+
+    /** qualified name of the OpenDMA system property <code>RenditionOnLine</code> */
+    public static final OdmaQName PROPERTY_RENDITIONONLINE = new OdmaQName("opendma", "RenditionOnLine");
+
+    /** qualified name of the OpenDMA system property <code>RenditionFailed</code> */
+    public static final OdmaQName PROPERTY_RENDITIONFAILED = new OdmaQName("opendma", "RenditionFailed");
+
+    // -----< class EffectiveAccess >---------------------------------------------------------------
+
+    /** qualified name of the OpenDMA system class <code>EffectiveAccess</code> */
+    public static final OdmaQName CLASS_EFFECTIVEACCESS = new OdmaQName("opendma", "EffectiveAccess");
+
+    /** qualified name of the OpenDMA system property <code>ReadAllowedPrincipals</code> */
+    public static final OdmaQName PROPERTY_READALLOWEDPRINCIPALS = new OdmaQName("opendma", "ReadAllowedPrincipals");
+
+    /** qualified name of the OpenDMA system property <code>ReadDeniedPrincipals</code> */
+    public static final OdmaQName PROPERTY_READDENIEDPRINCIPALS = new OdmaQName("opendma", "ReadDeniedPrincipals");
+
+    // -----< class TypeBasedAccess >---------------------------------------------------------------
+
+    /** qualified name of the OpenDMA system class <code>TypeBasedAccess</code> */
+    public static final OdmaQName CLASS_TYPEBASEDACCESS = new OdmaQName("opendma", "TypeBasedAccess");
+
+    /** qualified name of the OpenDMA system property <code>InstanceReadAllowedPrincipals</code> */
+    public static final OdmaQName PROPERTY_INSTANCEREADALLOWEDPRINCIPALS = new OdmaQName("opendma", "InstanceReadAllowedPrincipals");
+
+    /** qualified name of the OpenDMA system property <code>InstanceReadDeniedPrincipals</code> */
+    public static final OdmaQName PROPERTY_INSTANCEREADDENIEDPRINCIPALS = new OdmaQName("opendma", "InstanceReadDeniedPrincipals");
+
+    /** qualified name of the OpenDMA system property <code>InstanceAccessEvaluationMode</code> */
+    public static final OdmaQName PROPERTY_INSTANCEACCESSEVALUATIONMODE = new OdmaQName("opendma", "InstanceAccessEvaluationMode");
+
+    // -----< class SearchTemplate >----------------------------------------------------------------
+
+    /** qualified name of the OpenDMA system class <code>SearchTemplate</code> */
+    public static final OdmaQName CLASS_SEARCHTEMPLATE = new OdmaQName("opendma", "SearchTemplate");
+
+    /** qualified name of the OpenDMA system property <code>SearchTemplateName</code> */
+    public static final OdmaQName PROPERTY_SEARCHTEMPLATENAME = new OdmaQName("opendma", "SearchTemplateName");
+
+    /** qualified name of the OpenDMA system property <code>SearchTemplateDescription</code> */
+    public static final OdmaQName PROPERTY_SEARCHTEMPLATEDESCRIPTION = new OdmaQName("opendma", "SearchTemplateDescription");
+
+    /** qualified name of the OpenDMA system property <code>PortableSearchTemplate</code> */
+    public static final OdmaQName PROPERTY_PORTABLESEARCHTEMPLATE = new OdmaQName("opendma", "PortableSearchTemplate");
 
     /**
      * Empty private constructor to prevent instantiation of this class.

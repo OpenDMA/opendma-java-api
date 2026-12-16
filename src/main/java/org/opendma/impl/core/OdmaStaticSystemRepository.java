@@ -7,6 +7,7 @@ import org.opendma.api.OdmaCommonNames;
 import org.opendma.api.OdmaFolder;
 import org.opendma.api.OdmaGuid;
 import org.opendma.api.OdmaId;
+import org.opendma.api.OdmaLegalHold;
 import org.opendma.api.OdmaProperty;
 import org.opendma.api.OdmaQName;
 import org.opendma.api.OdmaRepository;
@@ -19,7 +20,7 @@ import org.opendma.impl.OdmaPropertyImpl;
 
 public class OdmaStaticSystemRepository extends OdmaStaticSystemObject implements OdmaRepository {
 
-    protected OdmaStaticSystemRepository(Map<OdmaQName, OdmaProperty> externalProperties, String name, String displayName, OdmaId repositoryId, OdmaId repositoryObjectId, OdmaClass rootClass, Iterable<OdmaClass> rootAspects) throws OdmaInvalidDataTypeException, OdmaAccessDeniedException {
+    protected OdmaStaticSystemRepository(Map<OdmaQName, OdmaProperty> externalProperties, String name, String displayName, OdmaId repositoryId, OdmaId repositoryObjectId, OdmaClass rootClass, Iterable<OdmaClass> rootAspects, Iterable<OdmaLegalHold> allLegalHolds) throws OdmaInvalidDataTypeException, OdmaAccessDeniedException {
         properties = externalProperties;
         properties.put(OdmaCommonNames.PROPERTY_NAME,OdmaPropertyImpl.fromValue(OdmaCommonNames.PROPERTY_NAME,name,OdmaType.STRING,false,true));
         properties.put(OdmaCommonNames.PROPERTY_DISPLAYNAME,OdmaPropertyImpl.fromValue(OdmaCommonNames.PROPERTY_DISPLAYNAME,displayName,OdmaType.STRING,false,true));
@@ -30,6 +31,7 @@ public class OdmaStaticSystemRepository extends OdmaStaticSystemObject implement
         properties.put(OdmaCommonNames.PROPERTY_GUID,OdmaPropertyImpl.fromValue(OdmaCommonNames.PROPERTY_GUID,new OdmaGuid(repositoryObjectId, repositoryId),OdmaType.GUID,false,true));
         properties.put(OdmaCommonNames.PROPERTY_REPOSITORY,OdmaPropertyImpl.fromValue(OdmaCommonNames.PROPERTY_REPOSITORY,this,OdmaType.REFERENCE,false,true));
         properties.put(OdmaCommonNames.PROPERTY_REPOSITORYID,OdmaPropertyImpl.fromValue(OdmaCommonNames.PROPERTY_REPOSITORYID,repositoryId,OdmaType.ID,false,true));
+        properties.put(OdmaCommonNames.PROPERTY_ALLLEGALHOLDS,OdmaPropertyImpl.fromValue(OdmaCommonNames.PROPERTY_ALLLEGALHOLDS,allLegalHolds,OdmaType.REFERENCE,true,true));
     }
 
     // ----- Object specific property access -------------------------------------------------------
@@ -217,6 +219,31 @@ public class OdmaStaticSystemRepository extends OdmaStaticSystemObject implement
     public OdmaFolder getRootFolder() {
         try {
             return (OdmaFolder)getProperty(OdmaCommonNames.PROPERTY_ROOTFOLDER).getReference();
+        }
+        catch(ClassCastException cce) {
+            throw new OdmaRuntimeException("Invalid data type of system property",cce);
+        }
+        catch(OdmaInvalidDataTypeException oidte) {
+            throw new OdmaRuntimeException("Invalid data type of system property",oidte);
+        }
+        catch(OdmaPropertyNotFoundException oonfe) {
+            throw new OdmaRuntimeException("Predefined system property missing",oonfe);
+        }
+    }
+
+    /**
+     * Returns Set of all legal holds defined in this repository.<br>
+     * Shortcut for <code>getProperty(OdmaTypes.PROPERTY_ALLLEGALHOLDS).getReferenceIterable()</code>.
+     * 
+     * <p>Property opendma:<b>AllLegalHolds</b>: Reference to LegalHold (opendma)<br/>
+     * [MultiValue] [ReadOnly] [Optional]</p>
+     * 
+     * @return Set of all legal holds defined in this repository
+     */
+     @SuppressWarnings("unchecked")
+    public Iterable<OdmaLegalHold> getAllLegalHolds() {
+        try {
+            return (Iterable<OdmaLegalHold>)getProperty(OdmaCommonNames.PROPERTY_ALLLEGALHOLDS).getReferenceIterable();
         }
         catch(ClassCastException cce) {
             throw new OdmaRuntimeException("Invalid data type of system property",cce);

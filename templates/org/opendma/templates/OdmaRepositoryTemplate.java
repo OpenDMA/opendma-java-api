@@ -9,6 +9,7 @@ import org.opendma.api.OdmaId;
 import org.opendma.exceptions.OdmaAccessDeniedException;
 import org.opendma.api.OdmaClass;
 import org.opendma.api.OdmaFolder;
+import org.opendma.api.OdmaLegalHold;
 
 /**
  * Template implementation of the interface <code>{@link OdmaRepository}</code>.<p>
@@ -202,6 +203,31 @@ public class OdmaRepositoryTemplate extends OdmaObjectTemplate implements OdmaRe
     public OdmaFolder getRootFolder() {
         try {
             return (OdmaFolder)getProperty(OdmaCommonNames.PROPERTY_ROOTFOLDER).getReference();
+        }
+        catch(ClassCastException cce) {
+            throw new OdmaRuntimeException("Invalid data type of system property",cce);
+        }
+        catch(OdmaInvalidDataTypeException oidte) {
+            throw new OdmaRuntimeException("Invalid data type of system property",oidte);
+        }
+        catch(OdmaPropertyNotFoundException oonfe) {
+            throw new OdmaRuntimeException("Predefined system property missing",oonfe);
+        }
+    }
+
+    /**
+     * Returns Set of all legal holds defined in this repository.<br>
+     * Shortcut for <code>getProperty(OdmaTypes.PROPERTY_ALLLEGALHOLDS).getReferenceIterable()</code>.
+     * 
+     * <p>Property opendma:<b>AllLegalHolds</b>: Reference to LegalHold (opendma)<br/>
+     * [MultiValue] [ReadOnly] [Optional]</p>
+     * 
+     * @return Set of all legal holds defined in this repository
+     */
+     @SuppressWarnings("unchecked")
+    public Iterable<OdmaLegalHold> getAllLegalHolds() {
+        try {
+            return (Iterable<OdmaLegalHold>)getProperty(OdmaCommonNames.PROPERTY_ALLLEGALHOLDS).getReferenceIterable();
         }
         catch(ClassCastException cce) {
             throw new OdmaRuntimeException("Invalid data type of system property",cce);

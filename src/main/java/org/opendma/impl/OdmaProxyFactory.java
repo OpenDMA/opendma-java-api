@@ -19,6 +19,20 @@ import org.opendma.api.OdmaContainer;
 import org.opendma.api.OdmaFolder;
 import org.opendma.api.OdmaContainable;
 import org.opendma.api.OdmaAssociation;
+import org.opendma.api.OdmaCompositeDocument;
+import org.opendma.api.OdmaComponentLink;
+import org.opendma.api.OdmaLegalHold;
+import org.opendma.api.OdmaHoldLink;
+import org.opendma.api.OdmaHoldable;
+import org.opendma.api.OdmaNote;
+import org.opendma.api.OdmaCommentable;
+import org.opendma.api.OdmaAnnotation;
+import org.opendma.api.OdmaAnnotatable;
+import org.opendma.api.OdmaRenditionable;
+import org.opendma.api.OdmaRendition;
+import org.opendma.api.OdmaEffectiveAccess;
+import org.opendma.api.OdmaTypeBasedAccess;
+import org.opendma.api.OdmaSearchTemplate;
 
 import java.lang.reflect.Proxy;
 import java.util.ArrayList;
@@ -46,6 +60,20 @@ public class OdmaProxyFactory {
         INTERFACE_MAP.put(OdmaCommonNames.CLASS_FOLDER, OdmaFolder.class);
         INTERFACE_MAP.put(OdmaCommonNames.CLASS_CONTAINABLE, OdmaContainable.class);
         INTERFACE_MAP.put(OdmaCommonNames.CLASS_ASSOCIATION, OdmaAssociation.class);
+        INTERFACE_MAP.put(OdmaCommonNames.CLASS_COMPOSITEDOCUMENT, OdmaCompositeDocument.class);
+        INTERFACE_MAP.put(OdmaCommonNames.CLASS_COMPONENTLINK, OdmaComponentLink.class);
+        INTERFACE_MAP.put(OdmaCommonNames.CLASS_LEGALHOLD, OdmaLegalHold.class);
+        INTERFACE_MAP.put(OdmaCommonNames.CLASS_HOLDLINK, OdmaHoldLink.class);
+        INTERFACE_MAP.put(OdmaCommonNames.CLASS_HOLDABLE, OdmaHoldable.class);
+        INTERFACE_MAP.put(OdmaCommonNames.CLASS_NOTE, OdmaNote.class);
+        INTERFACE_MAP.put(OdmaCommonNames.CLASS_COMMENTABLE, OdmaCommentable.class);
+        INTERFACE_MAP.put(OdmaCommonNames.CLASS_ANNOTATION, OdmaAnnotation.class);
+        INTERFACE_MAP.put(OdmaCommonNames.CLASS_ANNOTATABLE, OdmaAnnotatable.class);
+        INTERFACE_MAP.put(OdmaCommonNames.CLASS_RENDITIONABLE, OdmaRenditionable.class);
+        INTERFACE_MAP.put(OdmaCommonNames.CLASS_RENDITION, OdmaRendition.class);
+        INTERFACE_MAP.put(OdmaCommonNames.CLASS_EFFECTIVEACCESS, OdmaEffectiveAccess.class);
+        INTERFACE_MAP.put(OdmaCommonNames.CLASS_TYPEBASEDACCESS, OdmaTypeBasedAccess.class);
+        INTERFACE_MAP.put(OdmaCommonNames.CLASS_SEARCHTEMPLATE, OdmaSearchTemplate.class);
     }
     
     @SuppressWarnings("unchecked")

@@ -71,14 +71,14 @@ public class OdmaFolderTemplate extends OdmaContainerTemplate implements OdmaFol
     }
 
     /**
-     * Returns the set of Folder objects that contain this folder in their opendma:Parent property.<br>
+     * Returns Set of folders considered subfolders of this folder.<br>
      * Shortcut for <code>getProperty(OdmaTypes.PROPERTY_SUBFOLDERS).getReferenceIterable()</code>.
      * 
      * <p>Property opendma:<b>SubFolders</b>: Reference to Folder (opendma)<br/>
      * [MultiValue] [ReadOnly] [Optional]<br/>
-     * Using this property for a tree walk is safe. A folder is guaranteed to be loop free. It is neither defined if this set of objects is also part of the opendma:Containees property nor if there are corresponding association objects in opendma:Associations for each folder in this set.</p>
+     * Folders whose opendma:Parent references this folder should appear in this set. It may also contain folders with a different opendma:Parent to represent secondary or alternative parent relationships. The graph formed by all opendma:SubFolders references must be acyclic: no folder may be reachable from itself by following these references. A traversal may encounter the same folder through multiple paths. It is undefined whether these folders also appear in opendma:Containees or have corresponding association objects in opendma:Associations.</p>
      * 
-     * @return the set of Folder objects that contain this folder in their opendma:Parent property
+     * @return Set of folders considered subfolders of this folder
      */
      @SuppressWarnings("unchecked")
     public Iterable<OdmaFolder> getSubFolders() {

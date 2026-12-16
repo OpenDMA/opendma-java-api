@@ -112,4 +112,15 @@ public interface OdmaRepository extends OdmaObject {
      */
     OdmaFolder getRootFolder();
 
+    /**
+     * Returns Set of all legal holds defined in this repository.<br/>
+     * Shortcut for <code>getProperty(OdmaTypes.PROPERTY_ALLLEGALHOLDS).getReferenceIterable()</code>.
+     * 
+     * <p>Property opendma:<b>AllLegalHolds</b>: Reference to LegalHold (opendma)<br/>
+     * [MultiValue] [ReadOnly] [Optional]</p>
+     * 
+     * @return Set of all legal holds defined in this repository
+     */
+    Iterable<OdmaLegalHold> getAllLegalHolds();
+
 }
