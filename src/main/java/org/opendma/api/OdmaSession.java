@@ -15,7 +15,7 @@ public interface OdmaSession {
     public static final OdmaQName QUERY_LANG_FULL_TEXT_SEARCH_EXPRESSION = new OdmaQName("opendma", "ftse");
 
     /** qualified name of the OpenDMA Object Search Expression as defined in Section III.2 */
-    public static final OdmaQName QUERY_OBJECT_SEARCH_EXPRESSION = new OdmaQName("opendma", "ose");
+    public static final OdmaQName QUERY_LANG_OBJECT_SEARCH_EXPRESSION = new OdmaQName("opendma", "ose");
 
     /**
      * Returns a list of repository <code>{@link OdmaId}</code>s the account has access to.
