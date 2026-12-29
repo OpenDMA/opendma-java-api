@@ -5,7 +5,7 @@
 
     <groupId>org.opendma</groupId>
     <artifactId>opendma-api</artifactId>
-    <version>0.9</version>
+    <version>0.10-SNAPSHOT</version>
     <name>OpenDMA API</name>
     <description>Java API for OpenDMA</description>
     <url>https://opendma.org</url>
@@ -21,7 +21,7 @@
         <connection>scm:git:https://github.com/OpenDMA/opendma-java-api.git</connection>
         <developerConnection>scm:git:https://github.com/OpenDMA/opendma-java-api.git</developerConnection>
         <url>https://github.com/OpenDMA/opendma-java-api</url>
-        <tag>0.9</tag>
+        <tag>HEAD</tag>
     </scm>
 
     <issueManagement>
